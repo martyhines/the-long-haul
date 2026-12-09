@@ -1975,8 +1975,8 @@ body .def-title,body .col-name,body .ut-cash,body .stat-num,body .ship-name,body
 .db-card-head svg{color:var(--accent)}
 .modal-close{color:var(--ink-dim);font-size:20px}
 .modal-close:hover{color:var(--sf-dark);background:var(--accent)}
-.discovery-name{color:var(--ink) !important;letter-spacing:.14em;font-size:16px !important}
-.discovery-tag{color:var(--accent) !important;font-weight:700;letter-spacing:.2em}
+.discovery-name{color:var(--ink);letter-spacing:.14em;font-size:16px !important}
+.discovery-tag{color:var(--accent);font-weight:700;letter-spacing:.2em}
 .discovery-visual svg{filter:none !important}
 .discovery-card{box-shadow:none !important;padding-top:30px !important}
 #hullPanel .hull-window{aspect-ratio:1/1;display:flex;align-items:flex-end;padding:0 8px 8px;box-sizing:border-box}
@@ -2043,6 +2043,7 @@ body .def-title,body .col-name,body .ut-cash,body .stat-num,body .ship-name,body
 .ship-time-value{font-size:15px;font-weight:700;letter-spacing:.06em;color:var(--accent-2);white-space:nowrap}
 @media (max-width:560px){.ship-time{display:flex !important;border-left:0;padding-left:0;flex-direction:row;align-items:baseline;gap:8px}}
 @media (max-width:700px){.header{padding:18px 14px}.panel{padding:16px 14px 12px}}
+@media (max-width:600px){.title{white-space:normal !important;line-height:1.25}}
 /* ===== 8-bit additions: Alien Life habitat, surveys, bounty hunt ===== */
 body .px-font, body .px-font *{font-family:'Press Start 2P',ui-monospace,monospace !important;letter-spacing:0 !important}
 .px-canvas,.px-img{image-rendering:pixelated;image-rendering:crisp-edges}
@@ -2686,7 +2687,7 @@ function exportSave() {
     const blob = new Blob([JSON.stringify(state)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'sanctuary-board-save-' + new Date().toISOString().slice(0, 10) + '.json';
+    a.download = 'sanctuary-board-save-' + isoDate(new Date()) + '.json';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 3000);
     showFeatureToast('Save exported. Keep the file somewhere safe.');
@@ -5937,6 +5938,7 @@ function setTheme(themeId) {
   playUIClick('confirm');
   const p = document.getElementById('themePanel');
   if (p) p.classList.remove('open');
+  saveState();
   render();
 }
 function themeSwatchesHtml() {
@@ -7050,6 +7052,10 @@ function closeRules() { rulesOpen = false; playUIClick('close'); render(); }
 let resetConfirmOpen = false;
 function openResetConfirm() { resetConfirmOpen = true; playUIClick('open'); render(); }
 function closeResetConfirm() { resetConfirmOpen = false; playUIClick('close'); render(); }
+let cycleConfirmOpen = false;
+function openCycleConfirm() { cycleConfirmOpen = true; playUIClick('open'); render(); }
+function closeCycleConfirm() { cycleConfirmOpen = false; playUIClick('close'); render(); }
+function confirmResetWeekNow() { cycleConfirmOpen = false; resetWeekNow(); }
 /* Wipes everything back to a fresh install — XP, credits, discoveries,
    loot, mods, streak, contraband, the works. Cannot be undone, hence the
    confirmation step before this ever runs. */
@@ -7103,7 +7109,9 @@ function getMonday(d) {
   date.setHours(0,0,0,0);
   return date;
 }
-function isoDate(d) { return d.toISOString().slice(0,10); }
+function isoDate(d) {
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
 
 function freshCategories() {
   return DEFAULT_CATEGORIES.map(c => ({
@@ -7177,6 +7185,8 @@ function defaultState() {
     starSysV2: true,
     lootTaskKeys: [],       // "catId:taskId" keys secretly chosen as this cycle's standard-loot tasks
     lootClaimedKeys: [],    // keys already rewarded this cycle, so unchecking/rechecking can't farm loot
+    lootCycleTarget: randInt(10, 14), // target secret-loot count for the current cycle
+    repairedTaskKeys: [],   // keys that already granted +1 hull/fuel repair this cycle
     contrabandClaimedKeys: [], // keys already rolled for contraband this cycle (post black-market-discovery only)
     contrabandStrikes: 0, // every 3rd time you're caught selling, an extra 500-credit fine hits
     contrabandStash: [], // stowed contraband, held to sell later when the Undertow isn't watched
@@ -7184,7 +7194,7 @@ function defaultState() {
     blackMarketRollCount: 0, // consecutive missed discovery rolls since level 8; pity-guarantees the black market by the 25th
     blackMarketName: '',
     blackMarketStatus: 'open', // 'open' (can sell) or 'watch' (must turn in) — re-rolled each cycle
-    cycle: { creditsEarned: 0, resolved: true, interestActiveMultiplier: 1, interestPending: false },
+    cycle: { creditsEarned: 0, resolved: false, interestActiveMultiplier: 1, interestPending: false },
     pirate: { active: false, deadline: null, taskKeys: [], nextAttackTimes: [], attackDay: null }
   };
 }
@@ -7410,6 +7420,8 @@ async function loadState() {
   }
   if (!Array.isArray(state.lootTaskKeys)) state.lootTaskKeys = [];
   if (!Array.isArray(state.lootClaimedKeys)) state.lootClaimedKeys = [];
+  if (typeof state.lootCycleTarget !== 'number' || state.lootCycleTarget < 1) state.lootCycleTarget = randInt(10, 14);
+  if (!Array.isArray(state.repairedTaskKeys)) state.repairedTaskKeys = [];
   if (!Array.isArray(state.contrabandClaimedKeys)) state.contrabandClaimedKeys = [];
   if (typeof state.contrabandStrikes !== 'number') state.contrabandStrikes = 0;
   if (!Array.isArray(state.contrabandStash)) state.contrabandStash = [];
@@ -7423,7 +7435,8 @@ async function loadState() {
   }
   if (state.blackMarketStatus !== 'open' && state.blackMarketStatus !== 'watch') state.blackMarketStatus = 'open';
   if (state.blackMarketFound && state.blackMarketStatus === 'watch' && Math.random() < 0.6) state.blackMarketStatus = 'open';   // fresh sessions often find it open
-  if (!state.cycle || typeof state.cycle !== 'object') state.cycle = { creditsEarned: 0, resolved: true, interestActiveMultiplier: 1, interestPending: false };
+  if (!state.cycle || typeof state.cycle !== 'object') state.cycle = { creditsEarned: 0, resolved: false, interestActiveMultiplier: 1, interestPending: false };
+  if (state.cycleCount === 0 && totalCounts().total === 0 && (state.xp || 0) === 0) state.cycle.resolved = false;
   if (typeof state.cycle.interestActiveMultiplier !== 'number') state.cycle.interestActiveMultiplier = 1;
   if (typeof state.cycle.interestPending !== 'boolean') state.cycle.interestPending = false;
   if (!state.pirate || typeof state.pirate !== 'object') state.pirate = { active: false, deadline: null, taskKeys: [], nextAttackTimes: [], attackDay: null };
@@ -7528,7 +7541,9 @@ function rerollSecretTasks() {
   let pool = allTaskKeys();
 
   state.lootClaimedKeys = [];
-  const lootCount = Math.min(pool.length, randInt(10, 14));
+  state.repairedTaskKeys = [];
+  state.lootCycleTarget = randInt(10, 14);
+  const lootCount = Math.min(pool.length, state.lootCycleTarget);
   const lootPicked = pickRandomN(pool, lootCount);
   state.lootTaskKeys = lootPicked.map(k => k.key);
   pool = pool.filter(k => !state.lootTaskKeys.includes(k.key));
@@ -7649,16 +7664,20 @@ async function toggleTask(catId, taskId, event) {
   if (state.xp < 0) state.xp = 0;
   playUIClick(task.done ? 'check' : 'uncheck');
   if (task.done) {
-    // A one-way repair — unchecking a task later doesn't undo the work
-    // already done on the ship, so this never reverts like XP does.
-    if (typeof state.hull !== 'number') state.hull = 100;
-    if (typeof state.fuel !== 'number') state.fuel = 100;
-    state.hull = Math.min(100, state.hull + 1);
-    state.fuel = Math.min(100, state.fuel + 1);
+    // Each task repairs hull and fuel once per cycle, so unchecking/rechecking
+    // a single task can't be used to heal the ship to 100% for free.
+    const key = catId + ':' + taskId;
+    if (!Array.isArray(state.repairedTaskKeys)) state.repairedTaskKeys = [];
+    if (!state.repairedTaskKeys.includes(key)) {
+      state.repairedTaskKeys.push(key);
+      if (typeof state.hull !== 'number') state.hull = 100;
+      if (typeof state.fuel !== 'number') state.fuel = 100;
+      state.hull = Math.min(100, state.hull + 1);
+      state.fuel = Math.min(100, state.fuel + 1);
+    }
     maybeClaimLoot(catId, taskId);
     maybeClaimContraband(catId, taskId);
     if (state.pirate.active) {
-      const key = catId + ':' + taskId;
       if (state.pirate.taskKeys.includes(key)) {
         const allDone = state.pirate.taskKeys.every(k => { const t = findTaskByKey(k); return t && t.done; });
         if (allDone) resolvePirateAttack(true);
@@ -7666,8 +7685,6 @@ async function toggleTask(catId, taskId, event) {
     }
   }
   checkForNewDiscoveries();
-  const { total, done } = totalCounts();
-  if (!(total > 0 && done === total)) state.cycle.resolved = false;
   if (becomingDone) justCompletedKey = catId + ':' + taskId; else justCompletedKey = null;
   render();
   saveState();
@@ -7697,7 +7714,13 @@ async function deleteTask(catId, taskId) {
 async function addTask(catId, text) {
   if (!text || !text.trim()) return;
   const list = getTaskList(catId);
-  list.push({ id: uid(), text: text.trim(), done: false });
+  const task = { id: uid(), text: text.trim(), done: false };
+  list.push(task);
+  const target = (typeof state.lootCycleTarget === 'number' && state.lootCycleTarget > 0) ? state.lootCycleTarget : 12;
+  if (!Array.isArray(state.lootTaskKeys)) state.lootTaskKeys = [];
+  if (state.lootTaskKeys.length < target && (state.lootTaskKeys.length === 0 || Math.random() < 0.45)) {
+    state.lootTaskKeys.push(catId + ':' + task.id);
+  }
   playUIClick('add');
   render();
   saveState();
@@ -9235,7 +9258,14 @@ function lifeAssignPlanet(d, pool) {
 function lifeMigrate() {
   if (!state.surveysDone || typeof state.surveysDone !== 'object') state.surveysDone = {};
   const okIds = new Set(lifePlanets().map(p => p.id));
-  state.discoveries.forEach(d => { if (d.category === 'alienLife' && (d.planetId === undefined || (d.planetId && !okIds.has(d.planetId)) || (d.planetId === null && okIds.size))) d.planetId = lifeAssignPlanet(d); });
+  state.discoveries.forEach(d => {
+    if (d.category !== 'alienLife') return;
+    if (!SURVEY_KINDS.includes(d.kind)) {
+      const m = ALIEN_TYPES.find(t => t.type === d.type);
+      d.kind = m ? m.kind : 'Microbe';
+    }
+    if (d.planetId === undefined || (d.planetId && !okIds.has(d.planetId)) || (d.planetId === null && okIds.size)) d.planetId = lifeAssignPlanet(d);
+  });
 }
 function lifeSpeciesOn(planetId) { return state.discoveries.filter(d => d.category === 'alienLife' && (planetId === null ? !d.planetId : d.planetId === planetId)); }
 function lifeSurveyProgress(planetId) {
@@ -9366,7 +9396,7 @@ function habFungus(c, bp, t, ph, u) {
   const h = bp.hue, glow = 0.5 + 0.5 * Math.sin(t * 2.4 + ph);
   c.save(); c.scale(u, u); c.lineCap = 'round';
   c.fillStyle = 'rgba(0,0,0,.4)'; c.beginPath(); c.ellipse(0, 0.5, 7, 1.6, 0, 0, 7); c.fill();
-  bp.caps.forEach(cp => {
+  (bp.caps || []).forEach(cp => {
     const cy = -cp.stem, R = cp.w / 2;
     c.fillStyle = hhsl(45, 20, 78); c.beginPath(); c.roundRect(cp.dx - 0.2, cy, 1.5, cp.stem, 0.6); c.fill(); c.fillStyle = 'rgba(0,0,0,.28)'; c.fillRect(cp.dx + 0.7, cy, 0.7, cp.stem);
     c.fillStyle = habRg(c, cp.dx - R * 0.3, cy - R * 0.5, 0.5, cp.dx, cy, R * 1.1, [[0, hhsl(h, 65, 58)], [1, hhsl(h, 55, 18)]]);
@@ -9571,16 +9601,16 @@ function habDrawItem(x, it, t) {
   const d = it.d, bp = it.bp, sel = habPick === d.id, k = habK(it.y), sunH = hab.biome.sunH;
   x.save(); x.translate(Math.round(it.x * 2) / 2, it.y - (it.hop || 0));
   if (it.kind === 'Fauna') { if (it.vx) it.dir = it.vx < 0 ? -1 : 1; x.scale((it.dir || 1) * k, k); habFauna(x, bp, t + it.ph, it.vx ? 1 : 0, sunH, 0.62); }
-  else if (it.kind === 'Microbe') { x.translate(0, Math.sin(t * 2 + it.ph) * 2); x.scale(k, k); habMicrobe(x, bp, t + it.ph, it.ph, 0.95); }
   else if (it.kind === 'Flora') { x.scale(k, k); habFlora(x, bp, t, it.ph, 2.3); }
-  else { x.scale(k, k); habFungus(x, bp, t, it.ph, 2.1); if (Math.random() < 0.05) hab.parts.push({ x: it.x + (Math.random() - 0.5) * 8, y: it.y - 12 - Math.random() * 8, vx: (Math.random() - 0.5) * 5, vy: -(5 + Math.random() * 7), life: 2.6, h: bp.hue }); }
+  else if (it.kind === 'Fungus') { x.scale(k, k); habFungus(x, bp, t, it.ph, 2.1); if (Math.random() < 0.05) hab.parts.push({ x: it.x + (Math.random() - 0.5) * 8, y: it.y - 12 - Math.random() * 8, vx: (Math.random() - 0.5) * 5, vy: -(5 + Math.random() * 7), life: 2.6, h: bp.hue }); }
+  else { x.translate(0, Math.sin(t * 2 + it.ph) * 2); x.scale(k, k); habMicrobe(x, bp, t + it.ph, it.ph, 0.95); }
   x.restore();
   if (sel) {
     const bx = habSpecimenBox(it), ax = it.x - bx.ox - 3, ay = it.y - bx.oy - 3, bw = bx.w + 6, bh = bx.h + 6, blink = Math.floor(t * 3) % 2;
     x.strokeStyle = blink ? 'rgba(255,170,50,.95)' : 'rgba(255,120,30,.7)'; x.lineWidth = 0.9; x.beginPath();
     [[ax, ay, 1, 1], [ax + bw, ay, -1, 1], [ax, ay + bh, 1, -1], [ax + bw, ay + bh, -1, -1]].forEach(([px, py, sx, sy]) => { x.moveTo(px + sx * 5, py); x.lineTo(px, py); x.lineTo(px, py + sy * 5); }); x.stroke();
   }
-  if (it.say > 0) { const bx = habSpecimenBox(it); x.fillStyle = 'rgba(240,215,170,.95)'; x.font = '700 9px Rajdhani,sans-serif'; x.textAlign = 'center'; x.fillText('!', it.x + bx.w / 2, it.y - bx.h - 4); x.textAlign = 'left'; }
+  if (it.say > 0) { const bx = habSpecimenBox(it); x.fillStyle = 'rgba(240,215,170,.95)'; x.font = '700 9px Oxanium,sans-serif'; x.textAlign = 'center'; x.fillText('!', it.x + bx.w / 2, it.y - bx.h - 4); x.textAlign = 'left'; }
 }
 function habFrame(ts) {
   habRaf = requestAnimationFrame(habFrame);
@@ -9781,7 +9811,7 @@ function sceneBg(id){if(huntBgCache[id])return huntBgCache[id];const cv=document
   let g=c.createRadialGradient(480,330,120,480,330,210);g.addColorStop(0,'#3a3f48');g.addColorStop(.9,'#1a1e26');g.addColorStop(1,'rgba(20,26,40,0)');c.save();c.beginPath();c.rect(200,40,560,150);c.clip();c.fillStyle=g;c.beginPath();c.arc(480,330,215,0,7);c.fill();c.strokeStyle='rgba(180,200,220,.35)';c.lineWidth=2;c.beginPath();c.arc(480,330,212,3.5,5.9);c.stroke();c.restore();
   c.strokeStyle='#3a434d';c.lineWidth=7;c.strokeRect(200,40,560,150);c.lineWidth=5;[387,573].forEach(x=>{c.beginPath();c.moveTo(x,40);c.lineTo(x,190);c.stroke()});
   [[0,150],[810,150]].forEach(([x,w])=>{c.fillStyle=hLin(c,x,0,x+w,0,[[0,'#1a2028'],[1,'#2b343e']]);c.fillRect(x,0,w,HHZ);for(let y=20;y<HHZ;y+=44){c.strokeStyle='rgba(0,0,0,.5)';c.lineWidth=2;c.strokeRect(x+10,y,w-20,36);c.fillStyle='rgba(255,255,255,.12)';[[x+14,y+4],[x+w-18,y+4],[x+14,y+32],[x+w-18,y+32]].forEach(p=>c.fillRect(p[0],p[1],2,2))}});
-  c.fillStyle='#07090c';c.fillRect(30,62,100,46);c.strokeStyle='#4a535d';c.lineWidth=2;c.strokeRect(30,62,100,46);c.fillStyle='#7a5a24';c.font='700 18px Rajdhani,sans-serif';c.fillText('GATE 1',50,92);
+  c.fillStyle='#07090c';c.fillRect(30,62,100,46);c.strokeStyle='#4a535d';c.lineWidth=2;c.strokeRect(30,62,100,46);c.fillStyle='#7a5a24';c.font='700 18px Oxanium,sans-serif';c.fillText('GATE 1',50,92);
   c.fillStyle='#07090c';c.fillRect(830,62,100,46);c.strokeRect(830,62,100,46);c.fillText('GATE 2',850,92);
   c.fillStyle='#1c2128';c.fillRect(0,HHZ-16,HW,16);for(let x=-20;x<HW;x+=40){c.fillStyle='#a8842a';c.beginPath();c.moveTo(x,HHZ-16);c.lineTo(x+20,HHZ-16);c.lineTo(x+10,HHZ);c.lineTo(x-10,HHZ);c.fill()}c.fillStyle='rgba(0,0,0,.35)';c.fillRect(0,HHZ-16,HW,16);
   c.fillStyle=hLin(c,0,HHZ,0,HH,[[0,'#2c333b'],[1,'#101419']]);c.fillRect(0,HHZ,HW,HH-HHZ);hFloorLines(c,'rgba(0,0,0,.45)',480,HHZ,24,10);
@@ -9802,7 +9832,7 @@ function sceneBg(id){if(huntBgCache[id])return huntBgCache[id];const cv=document
   for(let x=0;x<HW;x+=120){c.fillStyle=hLin(c,x,0,x+34,0,[[0,'#3a2a20'],[.5,'#4a362a'],[1,'#22160f']]);c.fillRect(x+40,0,34,HHZ)}
   c.fillStyle='#8a6a2a';c.fillRect(0,18,HW,3);c.fillRect(0,HHZ-26,HW,3);
   [[330],[480],[630]].forEach(([x])=>{c.fillStyle='#07090e';c.fillRect(x-45,40,90,150);const g=hLin(c,0,40,0,190,[[0,'#10151f'],[1,'#3a3028']]);c.fillStyle=g;c.fillRect(x-42,43,84,144);for(let i=0;i<14;i++){c.fillStyle='rgba(220,170,90,.35)';c.fillRect(x-38+R()*76,140+R()*44,2,2+R()*4)}c.strokeStyle='#8a6a2a';c.lineWidth=4;c.strokeRect(x-45,40,90,150);c.beginPath();c.moveTo(x,40);c.lineTo(x,190);c.stroke()});
-  c.fillStyle='#4a3220';c.fillRect(50,170,230,60);c.fillStyle='#6a4a2c';c.fillRect(44,160,242,12);c.fillStyle='rgba(0,0,0,.35)';c.fillRect(50,200,230,30);c.fillStyle='#8a6a2a';c.font='700 18px Rajdhani,sans-serif';c.fillText('RECEPTION',112,148);
+  c.fillStyle='#4a3220';c.fillRect(50,170,230,60);c.fillStyle='#6a4a2c';c.fillRect(44,160,242,12);c.fillStyle='rgba(0,0,0,.35)';c.fillRect(50,200,230,30);c.fillStyle='#8a6a2a';c.font='700 18px Oxanium,sans-serif';c.fillText('RECEPTION',112,148);
   c.fillStyle='#2a2028';c.fillRect(800,70,110,160);c.fillStyle='#8a6a2a';c.fillRect(800,70,110,4);c.fillStyle='#1a1418';c.fillRect(806,78,98,150);c.fillStyle='#050506';c.fillRect(846,56,30,12);
   c.fillStyle=hLin(c,0,HHZ,0,HH,[[0,'#3a2a2c'],[1,'#120d0e']]);c.fillRect(0,HHZ,HW,HH-HHZ);
   for(let y=HHZ,k=0;y<HH;k++){const y2=HHZ+Math.pow((k+1)/9,1.7)*(HH-HHZ);for(let x=((k%2)*1)*60-60;x<HW;x+=120){c.fillStyle='rgba(0,0,0,.28)';c.fillRect(x,y,60,y2-y-1)}y=y2}
@@ -9822,21 +9852,21 @@ function sceneFx(id,c,t){
  if(id==='terminal'){
   const sc=(t%18)/18;if(sc<.9){c.save();c.beginPath();c.rect(200,40,560,150);c.clip();const x=740-sc/.9*520;c.fillStyle='rgba(120,130,140,.9)';c.fillRect(x,110,46,9);c.fillRect(x+8,104,20,7);c.fillStyle='rgba(255,150,60,.9)';c.fillRect(x+46,112,5,3);c.restore()}
   for(let i=0;i<3;i++){const x=200+i*280,fl=.55+.15*Math.sin(t*2+i*2)+(Math.sin(t*23+i)>.96?-.35:0);const g=c.createLinearGradient(0,0,0,HHZ+130);g.addColorStop(0,`rgba(190,210,235,${.22*fl})`);g.addColorStop(1,'rgba(190,210,235,0)');c.fillStyle=g;c.beginPath();c.moveTo(x-14,0);c.lineTo(x+14,0);c.lineTo(x+110,HHZ+130);c.lineTo(x-110,HHZ+130);c.fill()}
-  c.globalCompositeOperation='source-over';const msgs=['GATE 1  KEPLER  ON TIME','GATE 2  VEGA  DELAYED','GATE 3  TAU CETI  BOARDING','ALL PASSENGERS REMAIN ALERT'],k=Math.floor(t/3)%4;c.font='700 16px Rajdhani,sans-serif';c.fillStyle=k===1&&Math.floor(t*2)%2?'#a03a30':'#8a6a2a';c.textAlign='center';c.fillText(msgs[k],480,28);c.textAlign='left';c.fillStyle=Math.floor(t*2)%2?'#3a9a5a':'#1a3a24';c.fillRect(134,66,5,5);
+  c.globalCompositeOperation='source-over';const msgs=['GATE 1  KEPLER  ON TIME','GATE 2  VEGA  DELAYED','GATE 3  TAU CETI  BOARDING','ALL PASSENGERS REMAIN ALERT'],k=Math.floor(t/3)%4;c.font='700 16px Oxanium,sans-serif';c.fillStyle=k===1&&Math.floor(t*2)%2?'#a03a30':'#8a6a2a';c.textAlign='center';c.fillText(msgs[k],480,28);c.textAlign='left';c.fillStyle=Math.floor(t*2)%2?'#3a9a5a':'#1a3a24';c.fillRect(134,66,5,5);
  }else if(id==='club'){
   const cols=['rgba(150,60,110,','rgba(50,120,150,','rgba(110,60,160,','rgba(150,130,50,'];
   for(let k=0;k<4;k++){const a=Math.sin(t*.9+k*1.6)*.55,x0=200+k*190;const g=c.createLinearGradient(x0,0,x0+Math.sin(a)*300,HH);g.addColorStop(0,cols[k]+'.28)');g.addColorStop(1,cols[k]+'0)');c.fillStyle=g;c.beginPath();c.moveTo(x0-6,0);c.lineTo(x0+6,0);c.lineTo(x0+Math.sin(a)*420+90,HH);c.lineTo(x0+Math.sin(a)*420-90,HH);c.fill()}
   const beat=Math.floor(t*2);for(let r=0;r<7;r++)for(let q=0;q<14;q++){const on=((r+q+beat)%3)===0;if(!on)continue;c.fillStyle=cols[(r+q)%4]+(.10+.07*Math.sin(t*6))+')';const y0=HHZ+Math.pow(r/7,1.6)*(HH-HHZ),y1=HHZ+Math.pow((r+1)/7,1.6)*(HH-HHZ);c.fillRect(q*69,y0,67,y1-y0-3)}
   c.globalCompositeOperation='source-over';let g=c.createRadialGradient(480,40,1,480,40,24);g.addColorStop(0,'#b8b8c4');g.addColorStop(1,'#3a3a48');c.fillStyle=g;c.beginPath();c.arc(480,40,22,0,7);c.fill();c.fillStyle='rgba(255,255,255,.14)';for(let i=0;i<12;i++){c.fillRect(480+Math.cos(i*.9+t)*17,40+Math.sin(i*.9)*17,3,2)}c.strokeStyle='#2a2a34';c.beginPath();c.moveTo(480,0);c.lineTo(480,18);c.stroke();
-  c.globalAlpha=Math.sin(t*9)>-.7?.85:.35;c.font='700 40px Rajdhani,sans-serif';c.fillStyle='#8a3a74';c.textAlign='center';c.fillText('NEBULA',480,128);c.globalAlpha=1;c.textAlign='left';
+  c.globalAlpha=Math.sin(t*9)>-.7?.85:.35;c.font='700 40px Oxanium,sans-serif';c.fillStyle='#8a3a74';c.textAlign='center';c.fillText('NEBULA',480,128);c.globalAlpha=1;c.textAlign='left';
  }else if(id==='casino'){
   for(let i=0;i<9;i++){const x=22+i*104;for(let k=0;k<4;k++){const on=Math.floor(t*7+i*2+k*3)%5;const cc=['#7a3a3a','#3a7a52','#3a5a7a','#7a6a2a','#6a3a7a'][on];c.globalCompositeOperation='source-over';c.fillStyle=cc;c.fillRect(x+12+k*16,92,12,28)}}
   c.globalCompositeOperation='lighter';[[300,0],[660,0]].forEach(([x],i)=>{const fl=.8+.2*Math.sin(t*3+i);const g=c.createRadialGradient(x,60,2,x,60,200);g.addColorStop(0,`rgba(230,170,90,${.34*fl})`);g.addColorStop(1,'rgba(230,170,90,0)');c.fillStyle=g;c.fillRect(x-220,0,440,HHZ+100)});
-  c.globalCompositeOperation='source-over';c.globalAlpha=Math.sin(t*7)>-.75?.9:.3;c.font='700 44px Rajdhani,sans-serif';c.fillStyle='#9a7a2c';c.textAlign='center';c.fillText('LUCKY NOVA',480,52);c.globalAlpha=1;c.textAlign='left';
+  c.globalCompositeOperation='source-over';c.globalAlpha=Math.sin(t*7)>-.75?.9:.3;c.font='700 44px Oxanium,sans-serif';c.fillStyle='#9a7a2c';c.textAlign='center';c.fillText('LUCKY NOVA',480,52);c.globalAlpha=1;c.textAlign='left';
  }else if(id==='hotel'){
   const fl=.85+.15*Math.sin(t*2.6);let g=c.createRadialGradient(480,40,2,480,40,300);g.addColorStop(0,'rgba(230,175,100,'+(.36*fl)+')');g.addColorStop(1,'rgba(230,175,100,0)');c.fillStyle=g;c.fillRect(0,0,HW,HHZ+180);
   c.globalCompositeOperation='source-over';const sw=Math.sin(t*1.1)*3;c.strokeStyle='#8a6a2a';c.lineWidth=2;c.beginPath();c.moveTo(480,0);c.lineTo(480,24);c.stroke();for(let k=-4;k<=4;k++){const px=480+k*10+sw,py=30+Math.abs(k)*3;c.fillStyle=Math.floor(t*4+k)%4?'rgba(250,225,170,.85)':'rgba(190,150,80,.8)';c.beginPath();c.arc(px,py,2.6,0,7);c.fill()}
-  const open=(Math.floor(t/5)%2)?18:0;c.fillStyle='#8a8590';c.fillRect(806,78,49-open,150);c.fillRect(855+open,78,49-open,150);if(open){c.fillStyle='rgba(250,230,170,.5)';c.fillRect(855-open,78,open*2,150)}c.fillStyle='#a8742a';c.font='700 14px Rajdhani,sans-serif';c.fillText('FLOOR '+(1+Math.floor(t/2)%9),826,52);
+  const open=(Math.floor(t/5)%2)?18:0;c.fillStyle='#8a8590';c.fillRect(806,78,49-open,150);c.fillRect(855+open,78,49-open,150);if(open){c.fillStyle='rgba(250,230,170,.5)';c.fillRect(855-open,78,open*2,150)}c.fillStyle='#a8742a';c.font='700 14px Oxanium,sans-serif';c.fillText('FLOOR '+(1+Math.floor(t/2)%9),826,52);
  }else if(id==='bazaar'){
   c.globalCompositeOperation='lighter';for(let i=0;i<20;i++){const lx=30+i*47,ly=84+Math.sin(i*.9)*8+Math.abs(i-10)*1.5,fl=.7+.3*Math.sin(t*6+i*2);const g=c.createRadialGradient(lx,ly,0,lx,ly,34);g.addColorStop(0,'rgba(240,150,60,'+(.5*fl)+')');g.addColorStop(1,'rgba(240,150,60,0)');c.fillStyle=g;c.fillRect(lx-34,ly-34,68,68)}
   for(let i=0;i<14;i++){const age=(t*.7+i*.31)%3;c.fillStyle='rgba(210,200,190,'+Math.max(0,.18-age*.06)+')';c.beginPath();c.arc(560+Math.sin(age*3+i)*10,HHZ+60-age*40,4+age*4,0,7);c.fill()}
@@ -9996,7 +10026,7 @@ function huntFrame(ts) {
   const MP = [0, 1, 3, 4, 5];
   H.persons.slice().sort((a, b) => a.y - b.y).forEach(p => {
     const k = huntK(p.y), dd = (p.y * 2 - HHZ) / (HH - HHZ), bob = p.bounce ? -1.1 : 0;
-    huntShadow(x, p.x * 2, p.y * 2, k * 1.1);
+    huntShadow(x, p.x, p.y, k * 0.55);
     x.save(); x.translate(p.x, p.y + bob * k); x.scale(p.face * k * 0.25, k * 0.25); x.globalAlpha = p.cleared ? 0.5 : 0.9 + 0.1 * Math.max(0, Math.min(1, dd)); x.drawImage(huntSprite(p.tr, MP[p.pose] || 0), -25.5 * 2.2, -68 * 2.2); x.restore(); x.globalAlpha = 1;
     if (p.cleared) { const cy = p.y - 38 * k; x.strokeStyle = '#a03a30'; x.lineWidth = 1.3; x.beginPath(); x.moveTo(p.x - 3, cy - 3); x.lineTo(p.x + 3, cy + 3); x.moveTo(p.x + 3, cy - 3); x.lineTo(p.x - 3, cy + 3); x.stroke(); }
   });
@@ -10168,12 +10198,12 @@ function render() {
     html += '<button class="reward-btn reward-cashin" onclick="claimCycleReward(\'cashin\')">Cash In<span>credits → 0.5× XP</span></button>';
     html += '<button class="reward-btn reward-save" onclick="claimCycleReward(\'save\')">Save<span>keep for next cycle</span></button>';
     html += '</div></div>';
-    html += '<button class="ghost-btn" onclick="resetWeekNow()">Force new cycle ▸</button>';
+    html += '<button class="ghost-btn" onclick="openCycleConfirm()">Force new cycle ▸</button>';
     html += '</div>';
   } else {
     html += '<div class="week-bar">';
     html += '<div class="week-bar-left">Auto-reset on Monday 00:00. <b>' + done + ' / ' + total + '</b> cleared this cycle.</div>';
-    html += '<button class="ghost-btn" onclick="resetWeekNow()">Force new cycle ▸</button>';
+    html += '<button class="ghost-btn" onclick="openCycleConfirm()">Force new cycle ▸</button>';
     html += '</div>';
   }
 
@@ -10492,6 +10522,24 @@ function render() {
     html += '</div></div></div>';
   }
 
+  // Force-new-cycle confirmation
+  if (cycleConfirmOpen) {
+    const allDone = total > 0 && done === total;
+    const unclaimed = allDone && !state.cycle.resolved;
+    let cyDesc = 'This unchecks every task on the board, logs this cycle in your Captain\'s Log, and rolls secret loot tasks for a new cycle. ';
+    if (allDone) cyDesc += unclaimed ? 'Note: you haven\'t claimed your Cycle Complete reward yet — forcing a new cycle now will skip it.' : 'All tasks are cleared, so your streak will grow by +1.';
+    else cyDesc += 'Only ' + done + ' of ' + total + ' tasks are cleared, so forcing a new cycle now will reset your streak to 0.';
+    html += '<div class="db-overlay" onclick="closeCycleConfirm()">';
+    html += '<div class="discovery-card contraband-flash" style="max-width:400px" onclick="event.stopPropagation()">';
+    html += '<div class="discovery-tag" style="color:var(--accent-danger)">// confirm cycle rollover</div>';
+    html += '<div class="discovery-name" style="color:var(--accent-danger); text-shadow:0 0 10px rgba(var(--glow-danger),0.7)">FORCE NEW CYCLE?</div>';
+    html += '<div class="discovery-desc">' + escapeHtml(cyDesc) + '</div>';
+    html += '<div class="contraband-btn-row">';
+    html += '<button class="ghost-btn contraband-btn" onclick="closeCycleConfirm()">Cancel<span>stay on this cycle</span></button>';
+    html += '<button class="ghost-btn contraband-btn contraband-btn-risk" onclick="confirmResetWeekNow()">Start New Cycle<span>reset task checkmarks</span></button>';
+    html += '</div></div></div>';
+  }
+
   // Popup queue — level-ups, loot pickups, pirate events, cycle-reward
   // outcomes. Rendered one at a time (oldest first) so a multi-level jump
   // or a big cash-in shows a separate pop-up for every single reward.
@@ -10539,11 +10587,11 @@ function render() {
       html += '<div class="discovery-name">' + (d.success ? 'SHIELDS HELD' : 'SHIELDS BREACHED') + '</div>';
       if (d.success) {
         const fs = currentFlagship();
-        html += '<div class="discovery-desc">Countermeasures finished in time — the breach attempt was locked out and ' + escapeHtml(pirateCaptainFullName()) + ' disengaged. ' + shipName() + ' is safe' + (fs ? (', and the ' + escapeHtml(fs.name) + ' rides out the all-clear alongside her') : '') + '. Nice work, Capt. ' + escapeHtml(state.captainCallsign) + '.</div>';
+        html += '<div class="discovery-desc">Countermeasures finished in time — the breach attempt was locked out and ' + escapeHtml(pirateCaptainFullName()) + ' disengaged. ' + escapeHtml(shipName()) + ' is safe' + (fs ? (', and the ' + escapeHtml(fs.name) + ' rides out the all-clear alongside her') : '') + '. Nice work, Capt. ' + escapeHtml(state.captainCallsign) + '.</div>';
       } else {
         let desc = 'The firewall gave out before the countermeasures finished. ' + escapeHtml(pirateCaptainFullName()) + '\'s boarders came through. ';
-        desc += d.stolenShip ? ('They made off with the ' + d.stolenShip.name + '. ') : 'The fleet held together this time. ';
-        if (d.killedCrew.length) desc += 'Lost in the raid: ' + d.killedCrew.map(c => c.name).join(', ') + '.';
+        desc += d.stolenShip ? ('They made off with the ' + escapeHtml(d.stolenShip.name) + '. ') : 'The fleet held together this time. ';
+        if (d.killedCrew.length) desc += 'Lost in the raid: ' + d.killedCrew.map(c => escapeHtml(c.name)).join(', ') + '.';
         else desc += 'No crew were aboard to lose.';
         html += '<div class="discovery-desc">' + desc + '</div>';
       }
@@ -10556,7 +10604,7 @@ function render() {
       const raidFs = currentFlagship();
       const raidShipLine = raidFs ? (' The ' + escapeHtml(raidFs.name) + (d.success ? ' slips back into dock unscathed.' : ' limped home taking fire.')) : '';
       html += '<div class="discovery-desc">' + (d.success
-        ? ('Doubled this cycle\'s earnings — gained an extra ' + fmtCredits(d.bonus) + '.')
+        ? ('Raid succeeded (+50% of this cycle\'s earnings) — gained an extra ' + fmtCredits(d.bonus) + '.')
         : ('Lost ' + fmtCredits(d.lost) + ' from the bank in the counter-attack.')) + raidShipLine + (d.fighters === 0 ? ' Recruit some Interceptors to raise your odds.' : '') + '</div>';
       html += '<button class="ghost-btn discovery-dismiss" onclick="dismissPopup()">Acknowledge ▸</button>';
     } else if (p.type === 'cashInResult') {
@@ -10649,7 +10697,7 @@ function render() {
       html += '<div class="discovery-tag">// entering sector ' + d.sector + '</div>';
       html += '<div class="discovery-visual" style="color:var(--accent-2)">' + ICONS.fleet + '</div>';
       html += '<div class="discovery-name">' + escapeHtml(d.sectorName) + '</div>';
-      html += '<div class="discovery-desc">' + shipName() + ' crosses into a new stretch of the frontier. Word is ' + escapeHtml(d.outgoingCaptain) + ' was finally run off — or moved on to easier targets. ' + escapeHtml(d.newCaptain) + ' is said to work these lanes now, and ' + escapeHtml(AUTHORITIES_NAME) + ' has reassigned ' + escapeHtml(d.newOfficer) + ' to patrol the sector.</div>';
+      html += '<div class="discovery-desc">' + escapeHtml(shipName()) + ' crosses into a new stretch of the frontier. Word is ' + escapeHtml(d.outgoingCaptain) + ' was finally run off — or moved on to easier targets. ' + escapeHtml(d.newCaptain) + ' is said to work these lanes now, and ' + escapeHtml(AUTHORITIES_NAME) + ' has reassigned ' + escapeHtml(d.newOfficer) + ' to patrol the sector.</div>';
       html += '<button class="ghost-btn discovery-dismiss" onclick="dismissPopup()">Acknowledge ▸</button>';
     } else if (p.type === 'contrabandChoice') {
       const item = p.data.item;
@@ -10699,7 +10747,8 @@ function render() {
       html += '<div class="discovery-name">' + escapeHtml(p.data.name) + '</div>';
       html += '<div class="discovery-desc">Drifting, dark, no response to hails. Sensors show intact cargo, but the hull\'s been through something. Salvage what\'s easy to reach, or send a team in for a proper look.</div>';
       html += '<div class="contraband-btn-row">';
-      html += '<button class="ghost-btn contraband-btn" onclick="resolveDerelict(\'salvage\')">Salvage<span>guaranteed +' + fmtCredits(50) + '–' + fmtCredits(150) + '</span></button>';
+      const sMin = Math.round(25 * salvageRigMult()), sMax = Math.round(70 * salvageRigMult());
+      html += '<button class="ghost-btn contraband-btn" onclick="resolveDerelict(\'salvage\')">Salvage<span>guaranteed +' + fmtCredits(sMin) + '–' + fmtCredits(sMax) + '</span></button>';
       html += '<button class="ghost-btn contraband-btn contraband-btn-risk" onclick="resolveDerelict(\'investigate\')">Investigate<span>50% odds: big payout + a discovery, else lose 10% of your bank</span></button>';
       html += '</div>';
     } else if (p.type === 'derelictResult') {
@@ -11108,24 +11157,8 @@ function initSidePanels() {
 }
 
 /* ============================================================
-   SHIP STATUS — "The Sanctuary" live readings
-   Each stat drifts on its own randomized timer (not a shared tick)
-   so the panel feels alive/sporadic rather than a synced sweep.
+   SHIP STATUS — live readings derived from game state
    ============================================================ */
-const SHIP_STATS = [
-  { id: 'shields',    label: 'Shields',    value: 92, min: 55, max: 100, alertBelow: 40 },
-  { id: 'engine',     label: 'Engine',     value: 96, min: 60, max: 100, alertBelow: 45 },
-  { id: 'armaments',  label: 'Armaments',  value: 84, min: 40, max: 100, alertBelow: 35 },
-  { id: 'cargo',       label: 'Cargo',      value: 100, min: 70, max: 100, alertBelow: 50 },
-  { id: 'lifeSupport',label: 'Life Supp.', value: 97, min: 65, max: 100, alertBelow: 45 },
-  { id: 'waste',      label: 'Waste',      value: 18, min: 0,  max: 100, alertBelow: -1, alertAbove: 80, invert: true },
-  { id: 'oxH2O',      label: 'Ox/H2O',     value: 91, min: 55, max: 100, alertBelow: 40 },
-];
-
-function shipStatAlert(s) {
-  if (typeof s.alertAbove === 'number' && s.value > s.alertAbove) return true;
-  return s.value < s.alertBelow;
-}
 /* Ship Status — every row is a real reading taken from the game state.
    shipReadings() computes them; shipReadingsHtml() draws them and
    shipStatusRefresh() updates the same rows in place on a timer, so
@@ -11199,7 +11232,7 @@ function shipStatusRefresh() {
   } catch (e) {}
 }
 /* A bold, standalone meter — deliberately not styled like the thin
-   SHIP_STATS rows above, so morale reads as its own distinct system, not
+   ship status rows above, so morale reads as its own distinct system, not
    just another cosmetic gauge. Lives in the Ship Status panel head, right
    next to the title. 10 blocky segments, color-tiered, with a pulsing
    glow at critically low morale. */
@@ -11216,31 +11249,6 @@ function moraleMeterHtml() {
     '<span class="morale-meter-track">' + segs + '</span>' +
     '<span class="morale-meter-pct tier-' + tier + '">' + Math.round(morale) + '%</span>' +
     '</div>';
-}
-
-function stepShipStat(stat) {
-  // Small sporadic drift, occasionally a bigger jolt, clamped to its realistic range
-  const jolt = Math.random() < 0.18 ? (Math.random() * 14 - 7) : (Math.random() * 5 - 2.5);
-  let next = stat.value + jolt;
-  next = Math.max(stat.min, Math.min(stat.max, next));
-  stat.value = Math.round(next * 10) / 10;
-
-  const bar = document.getElementById('shipBar-' + stat.id);
-  const val = document.getElementById('shipVal-' + stat.id);
-  const row = document.getElementById('shipRow-' + stat.id);
-  const alert = shipStatAlert(stat);
-  if (bar) { bar.style.width = stat.value + '%'; bar.classList.toggle('alert', alert); }
-  if (val) { val.textContent = Math.round(stat.value) + '%'; val.classList.toggle('alert', alert); }
-  if (row) {
-    row.classList.remove('pulse');
-    void row.offsetWidth; // restart animation
-    row.classList.add('pulse');
-  }
-
-  // Reschedule this stat on its own slow, randomized cadence so changes
-  // only happen every few minutes rather than as a constant flicker.
-  const nextDelay = 120000 + Math.random() * 180000; // 2–5 minutes
-  stat._timer = setTimeout(() => stepShipStat(stat), nextDelay);
 }
 
 function startShipReadings() {
@@ -11330,6 +11338,20 @@ function startCommsTicker() {
   commsTickerTimer = setInterval(tick, 11000);
 }
 
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  const tag = e.target && e.target.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+  if (tour || document.getElementById('shipNameOverlay') || document.getElementById('condOverlay') ||
+      document.getElementById('defOverlay') || document.getElementById('mtOverlay') ||
+      document.getElementById('huntOverlay') || document.getElementById('colOverlay') ||
+      document.getElementById('armOverlay') || document.getElementById('utOverlay')) return;
+  if (cycleConfirmOpen) closeCycleConfirm();
+  else if (resetConfirmOpen) closeResetConfirm();
+  else if (crewCardId) closeCrewCard();
+  else if (rulesOpen) closeRules();
+  else if (openDatabaseCat) closeDatabase();
+});
 initStarfield();
 initTopoScan();
 initPowerGrid();
@@ -11341,333 +11363,5 @@ startHeaderClock();
 loadState();
 setInterval(() => { try { if (ensureBounties(false) && !document.getElementById('huntOverlay')) render(); } catch (e) {} }, 60000);
 </script>
-<script data-pplx-inline-edit>
-(function () {
-  if (window === window.top) return;
-
-  const allowedParentOrigins = ["https://www.perplexity.ai","https://perplexity.ai","https://testing.perplexity.ai","https://staging.perplexity.ai","https://*.preview.i.perplexity.ai","http://perplexity.localhost","http://localhost:1420","http://127.0.0.1:1420","http://localhost:3000","http://127.0.0.1:3000","http://localhost:5173","http://127.0.0.1:5173"];
-  const MAX_FONT_BYTES = 500 * 1024;
-  const MAX_TOTAL_FONT_BYTES = 2 * 1024 * 1024;
-  let scrollForwarding = false;
-  let scrollRaf = 0;
-  let trustedTopOrigin = null;
-
-  // Allow entries like "https://*.preview.i.perplexity.ai" — the wildcard
-  // matches a single DNS label (no dots), so "https://*.foo" cannot stretch
-  // across multiple labels.
-  function matchesAllowedOrigin(origin) {
-    if (!origin) return false;
-    for (const entry of allowedParentOrigins) {
-      if (!entry.includes("*")) {
-        if (entry === origin) return true;
-        continue;
-      }
-      const pattern = new RegExp(
-        "^" +
-          entry.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^.]+") +
-          "$",
-      );
-      if (pattern.test(origin)) return true;
-    }
-    return false;
-  }
-
-  // Trust decision: when the sender is same-origin-visible (event.origin is a
-  // real origin like https://www.perplexity.ai) we trust event.origin directly.
-  // When event.origin is "null" (opaque broker srcdoc), we fall back to the
-  // broker's stamped `parentOrigin` to identify the top window. The fallback
-  // is claim-only — we rely on the browser's native `targetOrigin` enforcement
-  // on the response path (see postToTrustedTop) to ensure replies can't be
-  // delivered to anyone but the actual top window of that claimed origin.
-  function getTrustedParentOrigin(event) {
-    const forwardedParentOrigin =
-      typeof event.data.parentOrigin === "string" ? event.data.parentOrigin : null;
-    const parentOrigin = event.origin === "null" ? forwardedParentOrigin : event.origin;
-    return matchesAllowedOrigin(parentOrigin) ? parentOrigin : null;
-  }
-
-  // All responses go to window.top with targetOrigin = the allowlisted origin.
-  // An attacker that iframes us inside their own null-origin broker can claim
-  // any parentOrigin they like, but the browser will drop the reply whenever
-  // the real top's origin doesn't match — so the screenshot never leaves.
-  function postToTrustedTop(message) {
-    if (!trustedTopOrigin) return;
-    try {
-      window.top.postMessage(message, trustedTopOrigin);
-    } catch (_error) {}
-  }
-
-  function inlineAll(original, clone) {
-    if (original.nodeType !== 1 || clone.nodeType !== 1) return;
-
-    try {
-      const computedStyle = getComputedStyle(original);
-      // cssText on a computed style is the serialized declaration in modern
-      // Chromium/Safari — a single read beats enumerating ~400 longhand
-      // properties. Firefox returns "" here, so we fall back on empty.
-      const serialized = computedStyle.cssText;
-      if (serialized) {
-        clone.style.cssText = serialized;
-      } else {
-        const parts = new Array(computedStyle.length);
-        for (let index = 0; index < computedStyle.length; index += 1) {
-          const property = computedStyle[index];
-          parts[index] = `${property}:${computedStyle.getPropertyValue(property)};`;
-        }
-        clone.style.cssText = parts.join("");
-      }
-    } catch (_error) {}
-
-    const originalChildren = original.children;
-    const clonedChildren = clone.children;
-    for (
-      let index = 0;
-      index < originalChildren.length && index < clonedChildren.length;
-      index += 1
-    ) {
-      inlineAll(originalChildren[index], clonedChildren[index]);
-    }
-  }
-
-  function extractFontUrl(srcValue) {
-    const matches = [
-      ...srcValue.matchAll(
-        /url\(["']?([^"')]+)["']?\)(?:\s*format\(["']?([^"')]+)["']?\))?/gi,
-      ),
-    ];
-    if (matches.length === 0) return null;
-    const woff2 = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff2"));
-    if (woff2) return woff2[1];
-    const woff = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff"));
-    if (woff) return woff[1];
-    return matches[0][1];
-  }
-
-  // Cache resolved font URL -> data URI across captures. Fonts on a page
-  // essentially never change, and a batch run emits multiple captures back to
-  // back — without this we'd refetch + re-base64 every time.
-  const fontDataUriCache = new Map();
-  const SRC_DECLARATION_RE = /src\s*:\s*[^;}]+/i;
-
-  async function fetchAsDataUri(url) {
-    if (fontDataUriCache.has(url)) return fontDataUriCache.get(url);
-    let dataUri = null;
-    try {
-      const response = await fetch(url, { mode: "cors", credentials: "omit" });
-      if (response.ok) {
-        const blob = await response.blob();
-        if (blob.size <= MAX_FONT_BYTES) {
-          dataUri = await new Promise((resolve) => {
-            const reader = new FileReader();
-            reader.onloadend = () =>
-              resolve(typeof reader.result === "string" ? reader.result : null);
-            reader.onerror = () => resolve(null);
-            reader.readAsDataURL(blob);
-          });
-        }
-      }
-    } catch (_error) {
-      dataUri = null;
-    }
-    fontDataUriCache.set(url, dataUri);
-    return dataUri;
-  }
-
-  function collectFontFaceRuleTexts() {
-    const rules = [];
-    for (const sheet of document.styleSheets) {
-      let cssRules;
-      try {
-        cssRules = sheet.cssRules;
-      } catch (_error) {
-        continue;
-      }
-      if (!cssRules) continue;
-      for (const rule of cssRules) {
-        const cssText = rule.cssText || "";
-        if (cssText.startsWith("@font-face")) rules.push(cssText);
-      }
-    }
-    return rules;
-  }
-
-  async function buildInlinedFontCss() {
-    const ruleTexts = collectFontFaceRuleTexts();
-    if (ruleTexts.length === 0) return null;
-
-    const resolved = ruleTexts.map((cssText) => {
-      if (!SRC_DECLARATION_RE.test(cssText)) return null;
-      const srcMatch = cssText.match(/src\s*:\s*([^;}]+)[;}]/i);
-      if (!srcMatch) return null;
-      const url = extractFontUrl(srcMatch[1]);
-      if (!url) return null;
-      try {
-        return { cssText, url: new URL(url, document.baseURI).href };
-      } catch (_error) {
-        return null;
-      }
-    });
-
-    const dataUris = await Promise.all(
-      resolved.map((entry) => (entry ? fetchAsDataUri(entry.url) : Promise.resolve(null))),
-    );
-
-    const inlined = [];
-    let totalBytes = 0;
-    for (let index = 0; index < resolved.length; index += 1) {
-      const entry = resolved[index];
-      const dataUri = dataUris[index];
-      if (!entry || !dataUri) continue;
-      const approxBytes = dataUri.length * 0.75;
-      if (totalBytes + approxBytes > MAX_TOTAL_FONT_BYTES) break;
-      totalBytes += approxBytes;
-      inlined.push(entry.cssText.replace(SRC_DECLARATION_RE, `src: url("${dataUri}")`));
-    }
-    return inlined.length > 0 ? inlined.join("\n") : null;
-  }
-
-  function stripExternal(clone) {
-    const images = clone.querySelectorAll("img");
-    for (let index = 0; index < images.length; index += 1) {
-      const src = images[index].getAttribute("src");
-      if (src && !src.startsWith("data:")) images[index].removeAttribute("src");
-    }
-
-    const elements = clone.querySelectorAll("*");
-    for (let index = 0; index < elements.length; index += 1) {
-      const style = elements[index].style.cssText;
-      if (style && style.includes("url(")) {
-        elements[index].style.cssText = style.replace(
-          /url\(["']?(?!data:)[^)"']*["']?\)/gi,
-          "none",
-        );
-      }
-    }
-  }
-
-  function emitScroll() {
-    scrollRaf = 0;
-    if (!scrollForwarding) return;
-    postToTrustedTop({
-      type: "INLINE_EDIT_SCROLL",
-      scrollX: window.scrollX,
-      scrollY: window.scrollY,
-    });
-  }
-
-  window.addEventListener(
-    "scroll",
-    function () {
-      if (!scrollForwarding || scrollRaf) return;
-      scrollRaf = requestAnimationFrame(emitScroll);
-    },
-    { passive: true, capture: true },
-  );
-
-  async function handleCaptureRequest(event) {
-    const requestId = event.data.requestId;
-    const scrollX = window.scrollX;
-    const scrollY = window.scrollY;
-    const width = window.innerWidth;
-    const height = window.innerHeight;
-
-    function postResult(dataUrl) {
-      postToTrustedTop({
-        type: "INLINE_EDIT_SCREENSHOT_RESULT",
-        requestId,
-        dataUrl,
-        scrollX,
-        scrollY,
-      });
-    }
-
-    try {
-      // Wait for any pending web fonts to resolve so both inline metrics and
-      // the @font-face inlining below see the same loaded faces.
-      if (document.fonts && document.fonts.ready) {
-        try {
-          await document.fonts.ready;
-        } catch (_error) {}
-      }
-
-      const clone = document.documentElement.cloneNode(true);
-      inlineAll(document.documentElement, clone);
-
-      const removedNodes = clone.querySelectorAll("script,link[rel=\"stylesheet\"],style");
-      for (let index = 0; index < removedNodes.length; index += 1) {
-        removedNodes[index].remove();
-      }
-
-      stripExternal(clone);
-
-      // Re-embed web fonts as data-URI @font-face rules so the SVG rasterizer
-      // can resolve them — external font URLs aren't fetched during
-      // foreignObject rendering, which would otherwise force a fallback face
-      // and change text metrics.
-      const inlinedFontCss = await buildInlinedFontCss();
-      if (inlinedFontCss) {
-        const styleEl = document.createElement("style");
-        styleEl.textContent = inlinedFontCss;
-        const head = clone.querySelector("head");
-        if (head) head.appendChild(styleEl);
-        else clone.insertBefore(styleEl, clone.firstChild);
-      }
-
-      const html = new XMLSerializer().serializeToString(clone);
-      const svg =
-        `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">` +
-        '<foreignObject width="100%" height="100%">' +
-        `<div xmlns="http://www.w3.org/1999/xhtml" style="width:${width}px;height:${height}px;overflow:hidden">` +
-        `<div style="position:relative;left:-${scrollX}px;top:-${scrollY}px">` +
-        html +
-        "</div></div></foreignObject></svg>";
-      const svgUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
-      const image = new Image();
-      image.onload = function () {
-        const canvas = document.createElement("canvas");
-        canvas.width = width;
-        canvas.height = height;
-        canvas.getContext("2d").drawImage(image, 0, 0);
-        postResult(canvas.toDataURL("image/png"));
-      };
-      image.onerror = function () {
-        postResult(null);
-      };
-      image.src = svgUrl;
-    } catch (_error) {
-      postResult(null);
-    }
-  }
-
-  window.addEventListener("message", function (event) {
-    if (!event.data) return;
-    // Only accept messages from the direct parent frame. Blocks sibling /
-    // unrelated-window postMessage senders that could otherwise reach us.
-    if (event.source !== window.parent) return;
-
-    const trustedParentOrigin = getTrustedParentOrigin(event);
-    if (!trustedParentOrigin) return;
-    trustedTopOrigin = trustedParentOrigin;
-
-    if (event.data.type === "INLINE_EDIT_SCROLL_START") {
-      scrollForwarding = true;
-      emitScroll();
-      return;
-    }
-
-    if (event.data.type === "INLINE_EDIT_SCROLL_STOP") {
-      scrollForwarding = false;
-      if (scrollRaf) cancelAnimationFrame(scrollRaf);
-      scrollRaf = 0;
-      return;
-    }
-
-    if (event.data.type !== "INLINE_EDIT_CAPTURE_REQUEST") return;
-
-    handleCaptureRequest(event);
-  });
-})();
-
-
-</script></body>
+</body>
 </html>
