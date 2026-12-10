@@ -847,9 +847,9 @@
   .mt-card .db-card-head svg { color: var(--accent); }
   .mt-stage { position: relative; width: 100%; aspect-ratio: 840 / 520; border: 3px solid #1b1f23; border-radius: 8px; box-shadow: 0 0 0 1px var(--line-bright), inset 0 0 30px rgba(0,0,0,0.8), 0 0 18px rgba(var(--glow),0.18); overflow: hidden; background: #000; cursor: none; touch-action: none; user-select: none; flex-shrink: 1; }
   .mt-stage canvas { width: 100%; height: 100%; display: block; }
-  .mt-over { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+  .mt-over { position: absolute; inset: 0; z-index: 25; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(4,8,12,0.84); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); overflow-y: auto; pointer-events: auto; }
   .mt-over:empty { display: none; }
-  .mt-panel { pointer-events: auto; cursor: default; background: rgba(6,9,8,0.9); border: 1px solid var(--accent-dim); box-shadow: 0 0 24px rgba(var(--glow),0.25); padding: 20px 26px; max-width: 460px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .mt-panel { pointer-events: auto; cursor: default; background: rgba(8,13,18,0.96); border: 1px solid var(--accent-dim); box-shadow: 0 0 24px rgba(var(--glow),0.25); padding: 18px 22px; max-width: 440px; width: 100%; margin: auto; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
   .mt-panel .ghost-btn { cursor: var(--cursor-pointer, pointer); min-width: 150px; }
   .mt-go { border-color: var(--accent); color: var(--accent); }
   .mt-ptag { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-faint); font-family: 'Share Tech Mono', monospace; }
@@ -875,7 +875,19 @@
   .mt-thint { font-size: 10px; color: var(--ink-faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .mt-tcount { font-size: 10px; color: var(--ink-faint); white-space: nowrap; flex-shrink: 0; letter-spacing: 0.05em; }
   .mt-tcount.ok { color: var(--accent-2); }
-  @media (max-width: 760px) { .mt-tools { grid-template-columns: 1fr; } }
+  @media (max-width: 760px) {
+    .mt-tools { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+    .mt-tool { flex-direction: column; align-items: center; text-align: center; padding: 8px 4px; gap: 4px; }
+    .mt-tico { width: 26px; height: 26px; }
+    .mt-ttxt { align-items: center; }
+    .mt-tname { font-size: 10px; letter-spacing: 0.04em; white-space: normal; line-height: 1.15; }
+    .mt-tname i, .mt-thint { display: none; }
+    .mt-foot { flex-direction: column; gap: 4px; font-size: 10px; }
+    .mt-panel { padding: 16px 14px; gap: 8px; }
+    .mt-ptitle { font-size: 14px; }
+    .mt-ptext { font-size: 12px; line-height: 1.45; }
+    .mt-panel .ghost-btn { width: 100%; padding: 10px 14px; }
+  }
   /* Colony-attack chip pops into the empty space to the left of the Mining box without shifting anything. */
   .stat-chip-row { position: relative; }
   .stat-chip-row .alien-alert { position: absolute; right: calc(100% + 8px); top: 0; bottom: 0; margin: 0; white-space: nowrap; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; }
@@ -2133,7 +2145,7 @@ body .px-font, body .px-font *{font-family:'Press Start 2P',ui-monospace,monospa
 .loot-dock-note{font-size:12px;color:var(--gold);margin:-2px 0 8px;opacity:.9}
 /* hunt overlay */
 .hunt-overlay{position:fixed;inset:0;z-index:9000;background:rgba(3,5,12,.88);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:12px}
-.hunt-card{display:flex;gap:12px;width:min(1180px,100%);max-height:100%;border:2px solid var(--accent);background:var(--panel,#0e1324);padding:12px}
+.hunt-card{position:relative;display:flex;gap:12px;width:min(1180px,100%);max-height:100%;border:2px solid var(--accent);background:var(--panel,#0e1324);padding:12px}
 .hunt-side{width:220px;flex:none;display:flex;flex-direction:column;gap:7px;font-size:13px;overflow:auto}
 .hunt-wanted{font-size:22px;font-weight:700;color:var(--accent-danger);text-align:center;letter-spacing:.2em}
 .hunt-poster{background:#16120d;border:1px solid #4a3d2c;padding:6px;display:flex;justify-content:center}.hunt-poster canvas{width:100%;height:auto;image-rendering:auto}
@@ -2147,11 +2159,26 @@ body .px-font, body .px-font *{font-family:'Press Start 2P',ui-monospace,monospa
 .hunt-scene-name{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}.hunt-scene-name em{font-style:normal;text-transform:none;letter-spacing:.02em;opacity:.55;font-size:12px;margin-left:8px}
 .hunt-view{position:relative;line-height:0;border:2px solid var(--line-bright);background:#000;cursor:crosshair}
 .hunt-view canvas{width:100%;height:auto;aspect-ratio:480/270;display:block}
-.hunt-result{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(4,6,16,.82);line-height:1.4;text-align:center;padding:16px}
+.hunt-result{position:absolute;inset:0;z-index:25;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(4,6,16,.9);backdrop-filter:blur(4px);line-height:1.4;text-align:center;padding:18px;overflow-y:auto}
 .hunt-result.show{display:flex}.hunt-result .hunt-btn{font-family:var(--sf-font) !important}
 .hr-title{font-size:38px;font-weight:700;letter-spacing:.12em}.hr-title.win{color:var(--gold)}.hr-title.lose{color:var(--accent-danger)}.hr-line{font-size:15px;max-width:440px;line-height:1.4}
 .hr-rewards{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}.hr-rewards b{font-weight:700;font-size:14px;letter-spacing:.06em;border:1px solid var(--line-bright);padding:6px 10px}.hr-rewards .gold{color:var(--gold)}.hr-rewards .red{color:var(--accent-danger)}.hr-note{font-size:12px;opacity:.6}
-@media(max-width:820px){.hunt-card{flex-direction:column;overflow:auto}.hunt-side{width:auto}.dock-tiers{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:820px){
+  .hunt-card{flex-direction:column;overflow:auto;padding:10px;gap:10px}
+  .hunt-side{width:auto;display:grid;grid-template-columns:76px minmax(0,1fr);gap:6px 10px;align-items:center;overflow:visible}
+  .hunt-wanted{grid-column:1/-1;font-size:14px;text-align:left;letter-spacing:.18em}
+  .hunt-poster{grid-row:2/span 3;width:76px;padding:3px}
+  .hunt-alias{text-align:left;font-size:14px;margin:0}
+  .hunt-crime{text-align:left;font-size:11px;margin:0}
+  .hunt-meta{display:none}
+  .hunt-strikes,.hunt-time{display:flex;align-items:center;gap:8px}
+  .hunt-strikes div{margin-top:0}
+  .hunt-strikes i{width:20px;height:20px}
+  .hunt-time b{display:inline;font-size:15px;margin-top:0}
+  .hunt-side .hunt-btn{grid-column:1/-1;padding:8px 12px}
+  .hr-title{font-size:26px}
+  .dock-tiers{grid-template-columns:repeat(3,1fr)}
+}
 
 .hunt-fx{position:absolute;inset:0;pointer-events:none;overflow:hidden;line-height:1.2}
 .hunt-bub{position:absolute;transform:translate(-50%,-100%);background:#fff;color:#222;font-weight:700;font-size:13px;letter-spacing:.06em;padding:2px 7px}.hunt-bub.red{color:#d02020}
@@ -2727,12 +2754,12 @@ body::before {
     grid-column: 1 / -1;
     display: grid !important;
     grid-template-columns: 128px minmax(0, 1fr);
-    grid-template-rows: auto auto;
+    grid-template-rows: auto auto auto;
     column-gap: 14px;
     align-items: center;
   }
   body.mob-tab-bridge #hullPanel .hull-window {
-    grid-row: 1 / span 2;
+    grid-row: 1 / span 3;
     width: 128px;
     height: 128px;
   }
@@ -2990,7 +3017,21 @@ body::before {
   .week-bar.cycle-ready { flex-direction: column; align-items: stretch !important; }
   .week-bar.cycle-ready .ghost-btn { width: 100%; text-align: center; }
   .grid { grid-template-columns: 1fr !important; gap: 12px !important; }
+  /* Mobile mini-game ergonomics: Power Conduit + Alien Defense */
+  .cond-card { padding: 14px 10px 14px; }
+  .cond-wrap { padding: 0 46px; --ts: min(52px, calc((100vw - 156px) / var(--n))); }
+  .cond-port { width: 40px; height: 48px; }
+  .cond-port svg { width: 20px; height: 20px; }
+  .cond-port span { font-size: 6px; letter-spacing: 0.04em; }
+  .cond-lead.src { left: 40px; width: 8px; }
+  .cond-lead.dst { right: 40px; width: 8px; }
+  .cond-result { padding: 14px; overflow-y: auto; }
+  .def-head { flex-wrap: wrap; }
+  .def-music-tog { margin-left: 0; margin-right: auto; }
+  .def-result { z-index: 25; overflow-y: auto; padding: 16px; }
 }
+.tele-tap-hint { margin-top: 6px; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); opacity: 0.85; }
+#hullPanel .tele-tap-hint { margin-top: 4px; text-align: left; }
 </style>
 </head>
 <body class="mob-tab-board">
@@ -3038,6 +3079,7 @@ body::before {
   </div>
   <div class="pg-gap"><span class="pg-error" id="pgError">ERROR</span></div>
   <div class="side-readout" id="readoutPower">OUTPUT —<br>LOAD —</div>
+  <div class="tele-tap-hint" id="pgHint">▸ Ship mods</div>
 </div>
 
 <div class="side-panel col-panel" id="colonyPanel" onclick="openColonies()" title="Open Colonies">
@@ -3047,6 +3089,7 @@ body::before {
   </div>
   <div class="pg-gap"><span class="pg-error" id="colError">ATTACK</span></div>
   <div class="side-readout" id="readoutTopo">ELEV —<br>GRID —</div>
+  <div class="tele-tap-hint">▸ Colonies</div>
 </div>
 
 <div class="side-panel" id="hullPanel" onclick="openMaintenance()" title="Hull maintenance run">
@@ -3056,6 +3099,7 @@ body::before {
   </div>
   <div class="pg-gap"><span class="pg-error" id="hullFoul">DEBRIS</span></div>
   <div class="side-readout" id="readoutLeft">O2 —<br>PWR —<br>HULL —</div>
+  <div class="tele-tap-hint">▸ Clean hull</div>
 </div>
 </div>
 
@@ -5129,9 +5173,10 @@ function openMaintenance() {
   const lvl = Math.round(state.debris || 0);
   ov.innerHTML = '<div class="db-card mt-card" onclick="event.stopPropagation()"><button class="modal-close" onclick="closeMaintenance()" aria-label="Close">×</button>' +
     '<div class="db-card-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 0-5 5L3 18l3 3 6.5-6.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z"/></svg><div><div class="db-card-title">Hull Maintenance</div><div class="db-card-sub">Exterior cam · take your time · no penalties</div></div></div>' +
-    '<div class="mt-stage" id="mtStage"><canvas id="mtCanvas" width="' + MT_W + '" height="' + MT_H + '"></canvas><div class="mt-over" id="mtOver"></div></div>' +
+    '<div class="mt-stage" id="mtStage"><canvas id="mtCanvas" width="' + MT_W + '" height="' + MT_H + '"></canvas></div>' +
     '<div class="mt-tools" id="mtTools">' + MT_TOOLS.map((t, i) => '<button class="mt-tool" data-i="' + i + '" onclick="mtPick(' + i + ')"><span class="mt-tico">' + t.svg + '</span><span class="mt-ttxt"><span class="mt-tname">' + t.name + ' <i>' + t.key + '</i></span><span class="mt-thint">' + t.hint + '</span></span><span class="mt-tcount" id="mtCnt' + i + '">—</span></button>').join('') + '</div>' +
-    '<div class="mt-foot"><span id="mtMsg">Hold the mouse to use the air-blaster and laser · click to set rivets</span><span id="mtLevel">Debris field ' + lvl + '%</span></div></div>';
+    '<div class="mt-foot"><span id="mtMsg">Hold &amp; drag for air-blaster / laser · tap pulsing sockets to set rivets</span><span id="mtLevel">Debris field ' + lvl + '%</span></div>' +
+    '<div class="mt-over" id="mtOver"></div></div>';
   document.body.appendChild(ov); positionModalOverlays(); playUIClick('open');
   mt = { theme: (mtLastTheme = (mtLastTheme + 1 + Math.floor(Math.random() * 4)) % 5), rng: seededRng((Date.now() ^ 0x5bd1e995) >>> 0), state: 'ready', raf: 0, last: 0, pos: { x: MT_W / 2, y: MT_H * 0.45 }, firing: false, fireNow: false, parts: [], level: lvl, pat: mtPatternCanvases(), glitchAt: 4, camT: 0, tool: 0, banked: false, progress: 0, uiT: 0 };
   const cv = document.getElementById('mtCanvas'), st = document.getElementById('mtStage');
@@ -5163,7 +5208,7 @@ function mtIntro() {
   const calm = mt.level < 10;
   ov.innerHTML = '<div class="mt-panel"><div class="mt-ptag">// exterior cam · hull maintenance</div><div class="mt-ptitle">' + (calm ? 'HULL LOOKS GOOD' : 'DEBRIS · CRACKS · BENT PANELS') + '</div>' +
     (calm ? '<div class="mt-ptext">There is nothing worth doing right now. Check back as debris builds up.</div>'
-    : '<div class="mt-ptext">A relaxed clean-up, no timer and no penalties. Pick a tool at the bottom, or press <b>1 2 3</b>.<br><b>1 · Air-blaster</b> — hold to blast off ice, carbon and slag.<br><b>2 · Laser welder</b> — hold and trace along dark cracks to weld them shut.<br><b>3 · Rivet gun</b> — click each pulsing socket to reseal bent panels.</div><button class="ghost-btn mt-go" onclick="mtStart()">▶ Start</button>') +
+    : '<div class="mt-ptext">A relaxed clean-up — no timer, no penalties. Pick a tool below:<br><b>1 · Air-blaster</b> — hold &amp; drag to clear debris.<br><b>2 · Laser welder</b> — trace along dark cracks to weld shut.<br><b>3 · Rivet gun</b> — tap each pulsing socket to reseal panels.</div><button class="ghost-btn mt-go" onclick="mtStart()">▶ Start</button>') +
     '<button class="ghost-btn" onclick="closeMaintenance()">' + (calm ? 'Close' : 'Not now') + '</button></div>';
   if (!mt.hull) mtPrepare();
 }
@@ -5532,14 +5577,14 @@ function openDefense(id) {
 
   const ov = document.createElement('div'); ov.id = 'defOverlay'; ov.className = 'def-overlay';
   let h = '<div class="def-card" oncontextmenu="return false"><div class="def-head"><div><div class="def-title">⚠ Alien incursion</div><div class="def-sub">// ' + escapeHtml(def.planet) + ' · camp LV ' + L + ' · ' + escapeHtml(docName) + (PW ? ' · threat +' + PW : '') + ' · orbital feed</div></div><label class="def-music-tog" title="Battle music on/off"><input type="checkbox" id="defMusicSwitch"' + (defMusicEnabled() ? ' checked' : '') + ' onchange="defMusicToggle(this.checked)"><span class="sw"></span><span id="defMusicLabel">' + (defMusicEnabled() ? 'MUSIC ON' : 'MUSIC OFF') + '</span></label><button class="cond-btn" onclick="closeDefense()">Retreat</button></div>';
-  h += '<div class="def-view"><canvas id="defCanvas" width="' + (DEF_W * DEF_PX) + '" height="' + (DEF_H * DEF_PX) + '"></canvas><div class="def-result" id="defResult"></div></div>';
+  h += '<div class="def-view"><canvas id="defCanvas" width="' + (DEF_W * DEF_PX) + '" height="' + (DEF_H * DEF_PX) + '"></canvas></div>';
   h += '<div class="def-hud"><div class="def-bar" id="defBar"><span>WALL</span><div class="trk"><i id="defWallFill"></i></div><b id="defWallTxt">100%</b></div><span>HOSTILES <b id="defLeft">' + totalLeft + '</b></span><span>TIME <b id="defTime">0:00</b></span></div>';
   if (clickTypes.length > 1 || (clickTypes.length === 1 && clickTypes[0] !== 'missile')) {
     h += '<div class="def-weps" id="defWeps">' + clickTypes.map((w, i) => '<button class="def-wchip' + (i === 0 ? ' sel' : '') + '" data-w="' + w + '" onclick="defSelect(\'' + w + '\')"><b>' + (i + 1) + '</b> ' + escapeHtml(DEF_WEAPONS[w].name) + ' <i id="defRdy_' + w + '"></i></button>').join('') + '</div>';
   }
   const autoN = turrets.filter(t => DEF_WEAPONS[t.w].mode === 'auto').length;
-  h += '<div class="def-foot">' + (clickTypes.length === 1 && clickTypes[0] === 'missile' && !autoN ? 'CLICK A HOSTILE TO LAUNCH A TURRET MISSILE · MISSILES BLAST NEARBY TARGETS TOO · IF THE WALL FALLS THE CAMP IS LOST'
-    : 'CLICK TO FIRE THE SELECTED WEAPON' + (clickTypes.length > 1 ? ' · KEYS 1–' + clickTypes.length + ' SWITCH' : '') + (clickTypes.indexOf('gatling') >= 0 ? ' · HOLD THE BUTTON TO SPRAY THE GATLING' : '') + (autoN ? ' · AUTO TURRETS FIRE ON THEIR OWN' : '') + ' · IF THE WALL FALLS THE CAMP IS LOST') + '</div></div>';
+  h += '<div class="def-foot">' + (clickTypes.length === 1 && clickTypes[0] === 'missile' && !autoN ? 'TAP A HOSTILE TO LAUNCH A TURRET MISSILE · MISSILES BLAST NEARBY TARGETS TOO · IF THE WALL FALLS THE CAMP IS LOST'
+    : 'TAP TO FIRE THE SELECTED WEAPON' + (clickTypes.length > 1 ? ' · KEYS 1–' + clickTypes.length + ' SWITCH' : '') + (clickTypes.indexOf('gatling') >= 0 ? ' · HOLD TO SPRAY THE GATLING' : '') + (autoN ? ' · AUTO TURRETS FIRE ON THEIR OWN' : '') + ' · IF THE WALL FALLS THE CAMP IS LOST') + '</div><div class="def-result" id="defResult"></div></div>';
   ov.innerHTML = h;
   ov.addEventListener('click', e => { if (e.target === ov && !def.over) closeDefense(); });
   document.body.appendChild(ov);
@@ -10895,7 +10940,7 @@ function huntShellHtml() {
   h += '<div class="hunt-meta"><span>HIRED BY</span><b>' + escapeHtml(o.stationName) + '</b></div><div class="hunt-meta"><span>THREAT</span><b>' + T.label + '</b></div><div class="hunt-meta"><span>REWARD</span><b class="gold">' + fmtCredits(o.reward) + '</b></div>';
   h += '<div class="hunt-strikes"><span>STRIKES</span><div id="huntStrikes"><i></i><i></i><i></i></div></div><div class="hunt-time"><span>TIME</span><b id="huntTime">0:00</b></div>';
   h += '<button class="hunt-btn" id="huntHintBtn" onclick="huntHint()">SCAN CROWD<small>-25% reward</small></button><button class="hunt-btn danger" id="huntAbortBtn" onclick="huntAbort()">ABORT HUNT</button></div>';
-  h += '<div class="hunt-stage"><div class="hunt-scene-name">' + escapeHtml(hunt.scene.name) + ' <em>· click the fugitive · 3 strikes and they escape</em></div><div class="hunt-view" id="huntView"><canvas id="huntCanvas" width="960" height="540"></canvas><div class="hunt-fx" id="huntFx"></div><div class="hunt-result" id="huntResult"></div></div></div></div>';
+  h += '<div class="hunt-stage"><div class="hunt-scene-name">' + escapeHtml(hunt.scene.name) + ' <em>· tap the fugitive · 3 strikes and they escape</em></div><div class="hunt-view" id="huntView"><canvas id="huntCanvas" width="960" height="540"></canvas><div class="hunt-fx" id="huntFx"></div></div></div><div class="hunt-result" id="huntResult"></div></div>';
   return h;
 }
 function huntClick(e) {
@@ -11836,6 +11881,8 @@ function render() {
     pgPanel.classList.toggle('pg-fault', fault);
     if (fault) { pgPanel.setAttribute('onclick', 'openConduit()'); pgPanel.title = 'Mods offline — click to reroute power'; }
     else { pgPanel.setAttribute('onclick', "openDatabase('mods')"); pgPanel.title = 'Open your ship mods'; }
+    const pgHint = document.getElementById('pgHint');
+    if (pgHint) pgHint.textContent = fault ? '▸ Repair fault' : '▸ Ship mods';
   }
   const stationPanel = document.getElementById('stationStatusPanel');
   if (stationPanel) {

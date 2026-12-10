@@ -1,5 +1,5 @@
 /* The Long Haul — Offline Service Worker (PWA only; skipped inside native Capacitor) */
-const CACHE_NAME = 'long-haul-pwa-v2';
+const CACHE_NAME = 'long-haul-pwa-v3';
 const CORE_ASSETS = [
   './',
   './index.html',
