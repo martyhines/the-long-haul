@@ -2,8 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a1118" id="metaThemeColor">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="The Long Haul">
 <title>Sanctuary Operational Matrix</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CjxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjEzIiBmaWxsPSIjMGMwYTA2Ii8+CjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjIxIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjlkMWMiIHN0cm9rZS13aWR0aD0iNCIvPgo8cGF0aCBkPSJNMzIgMTMgTDM1LjUgMjguNSBMNTEgMzIgTDM1LjUgMzUuNSBMMzIgNTEgTDI4LjUgMzUuNSBMMTMgMzIgTDI4LjUgMjguNSBaIiBmaWxsPSIjZmY5ZDFjIi8+Cjwvc3ZnPg==">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,7 +39,7 @@
     --glow-gold: 201,162,75;
   }
   * { box-sizing: border-box; }
-  html { background: #000; }
+  html { background: var(--bg, #0a1118); -webkit-text-size-adjust: 100%; }
   /* ============================================================
      STARFIELD — a subtle, theme-agnostic parallax backdrop. Three layers
      of plain CSS box-shadow "stars" (no canvas, no per-frame JS — just a
@@ -553,8 +560,10 @@
       radial-gradient(ellipse at 50% 0%, #1a1206 0%, var(--bg) 60%);
     color: var(--ink);
     font-family: 'JetBrains Mono', monospace;
-    padding: 28px 16px 70px;
+    padding: calc(28px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(86px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
     min-height: 100vh;
+    min-height: 100dvh;
+    -webkit-tap-highlight-color: transparent;
     text-shadow: 0 0 6px rgba(var(--glow),0.25);
   }
   .wrap { max-width: 920px; margin: 0 auto; }
@@ -1206,13 +1215,17 @@
 
   /* Mobile fallback dock */
   .db-dock {
-    position: fixed; bottom: 0; left: 0; right: 0; display: flex; justify-content: space-around;
-    background: var(--panel); border-top: 1px solid var(--line-bright); z-index: 6; padding: 6px 4px;
+    position: fixed; bottom: 0; left: 0; right: 0; display: flex; justify-content: space-around; align-items: stretch; gap: 2px;
+    background: var(--panel); border-top: 1px solid var(--line-bright); z-index: 60;
+    padding: 6px max(4px, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(4px, env(safe-area-inset-left));
+    overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
   }
+  .db-dock::-webkit-scrollbar { display: none; }
   @media (min-width: 1360px) { .db-dock { display: none; } }
   .dock-btn {
-    display: flex; flex-direction: column; align-items: center; gap: 2px; background: none; border: none;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: none; border: none;
     color: var(--ink-dim); cursor: var(--cursor-pointer, pointer); padding: 4px 8px; font-family: 'Share Tech Mono', monospace;
+    flex: 1 0 auto; min-width: 46px; min-height: 44px;
   }
   .dock-btn:hover { color: var(--accent); }
   .dock-btn svg { width: 22px; height: 22px; }
@@ -1638,8 +1651,10 @@
      bottom edge (top:100%, no gap) so the cursor can move straight from the
      button into the panel without crossing dead space and losing :hover. */
   .tag-dropdown { position: relative; }
-  .tag-dropdown:hover .theme-panel,
-  .tag-dropdown:hover .mix-panel { display: block; }
+  @media (hover: hover) and (pointer: fine) {
+    .tag-dropdown:hover .theme-panel,
+    .tag-dropdown:hover .mix-panel { display: block; }
+  }
 
   /* Theme picker */
   .theme-panel {
@@ -2303,6 +2318,34 @@ button:disabled,button:disabled *,[disabled],[disabled] *,.cond-tile.locked,.con
 .ship-name-btns button.primary{border-color:var(--accent);color:var(--accent)}
 .ship-name-btns button:hover{box-shadow:0 0 10px rgba(var(--glow),.35)}
 .header-title-frame .title.ship-name-click{cursor:pointer}
+
+/* ===== iPhone, PWA & Touch Ergonomics ===== */
+.db-overlay, .hunt-overlay, .cond-overlay, .def-overlay, .ship-name-overlay {
+  padding-top: max(16px, env(safe-area-inset-top));
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
+  padding-left: max(12px, env(safe-area-inset-left));
+  padding-right: max(12px, env(safe-area-inset-right));
+}
+.hunt-view canvas, .hab-wrap canvas, .cond-board, .mt-stage, .def-view canvas {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.dock-btn.dock-undertow { color: var(--gold); }
+.dock-btn.dock-undertow.status-watch { color: var(--accent-danger); }
+@media (max-width: 760px) {
+  input[type="text"], input[type="number"], textarea, select,
+  .add-row input, .task-edit-input, .cat-edit-input {
+    font-size: 16px !important;
+  }
+  .modal-close {
+    min-width: 40px; min-height: 40px;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .ambient-btn, .theme-btn { min-height: 32px; padding: 5px 10px; }
+  .theme-panel, .mix-panel { max-width: calc(100vw - 28px); }
+}
 </style>
 </head>
 <body>
@@ -2401,6 +2444,7 @@ button:disabled,button:disabled *,[disabled],[disabled] *,.cond-tile.locked,.con
   <button class="dock-btn" onclick="openDatabase('crew')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6"/></svg><span class="dock-btn-name">Crew</span></button>
   <button class="dock-btn" onclick="openDatabase('fleet')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12l6-2 3-5 3 5 6 2-6 2-3 5-3-5z"/></svg><span class="dock-btn-name">Fleet</span></button>
   <button class="dock-btn" onclick="openDatabase('loot')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 10l2-6h14l2 6"/><path d="M3 10h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 10v3a3 3 0 0 0 6 0v-3"/></svg><span class="dock-btn-name">Loot</span></button>
+  <button class="dock-btn dock-undertow" id="dockUndertow" style="display:none" onclick="openUndertow()" aria-label="The Undertow Black Market"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9" stroke-dasharray="3 2"/><path d="M12 5a7 7 0 0 0-7 7c0 2.2 1 4.2 2.7 5.4M12 19a7 7 0 0 0 7-7c0-2.2-1-4.2-2.7-5.4"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg><span class="dock-btn-name">Market</span></button>
   <button class="dock-btn" onclick="openDatabase('records')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span class="dock-btn-name">Records</span></button>
 </div>
 
@@ -2689,16 +2733,110 @@ function toggleCalmMode() {
   try { saveState(); } catch (e) {}
   render();
 }
-function exportSave() {
+/* ===== Native iOS (Capacitor) & PWA Bridge ===== */
+function isNativeApp() {
+  return !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
+}
+function capPlugin(name) {
+  return (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins[name]) || null;
+}
+function nativeHaptic(kind) {
+  if (!isNativeApp()) return;
+  const Haptics = capPlugin('Haptics');
+  if (!Haptics) return;
   try {
-    const blob = new Blob([JSON.stringify(state)], { type: 'application/json' });
+    if (kind === 'check') Haptics.impact({ style: 'LIGHT' }).catch(() => {});
+    else if (kind === 'confirm') Haptics.impact({ style: 'MEDIUM' }).catch(() => {});
+    else if (kind === 'delete') Haptics.notification({ type: 'WARNING' }).catch(() => {});
+    else if (kind === 'add' || kind === 'open') Haptics.selectionChanged().catch(() => {});
+  } catch (e) {}
+}
+function syncNativeTheme(bgHex) {
+  const meta = document.getElementById('metaThemeColor');
+  if (meta && bgHex) meta.setAttribute('content', bgHex);
+  if (!isNativeApp()) return;
+  const StatusBar = capPlugin('StatusBar');
+  if (!StatusBar) return;
+  try {
+    StatusBar.setStyle({ style: 'DARK' }).catch(() => {});
+    if (bgHex && StatusBar.setBackgroundColor) StatusBar.setBackgroundColor({ color: bgHex }).catch(() => {});
+  } catch (e) {}
+}
+let _nativeBgAmbient = false;
+function initNativeBridge() {
+  /* Unlock Web Audio cleanly on first touch on iOS */
+  document.addEventListener('touchstart', function iosAudioUnlock() {
+    try { ensureUiAudio(); } catch (e) {}
+    document.removeEventListener('touchstart', iosAudioUnlock);
+  }, { passive: true });
+
+  if (isNativeApp()) {
+    const Splash = capPlugin('SplashScreen');
+    if (Splash && Splash.hide) {
+      requestAnimationFrame(() => Splash.hide().catch(() => {}));
+    }
+    const CapApp = capPlugin('App');
+    if (CapApp && CapApp.addListener) {
+      CapApp.addListener('appStateChange', ({ isActive }) => {
+        if (!isActive) {
+          try { saveState(); } catch (e) {}
+          if (ambientMode) { _nativeBgAmbient = true; try { stopAmbient(); } catch (e) {} }
+        } else if (_nativeBgAmbient) {
+          _nativeBgAmbient = false;
+          try { startAmbient(); } catch (e) {}
+        }
+      });
+    }
+  } else if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+}
+
+async function exportSave() {
+  const filename = 'sanctuary-board-save-' + isoDate(new Date()) + '.json';
+  const payload = JSON.stringify(state);
+  try {
+    /* 1. Native iOS (Capacitor): write to cache and open native iOS Share Sheet */
+    if (isNativeApp()) {
+      const Filesystem = capPlugin('Filesystem');
+      const Share = capPlugin('Share');
+      if (Filesystem && Share) {
+        const res = await Filesystem.writeFile({
+          path: filename,
+          data: payload,
+          directory: 'CACHE',
+          encoding: 'utf8'
+        });
+        await Share.share({
+          title: 'The Long Haul Save Backup',
+          url: res.uri,
+          dialogTitle: 'Export Sanctuary Save'
+        });
+        showFeatureToast('Save ready to store in Files or iCloud.');
+        return;
+      }
+    }
+    /* 2. iOS Safari PWA / Mobile Web Share API */
+    const file = new File([payload], filename, { type: 'application/json' });
+    if (navigator.canShare && navigator.share && navigator.canShare({ files: [file] })) {
+      await navigator.share({ title: 'The Long Haul Save Backup', files: [file] });
+      showFeatureToast('Save exported. Keep the file somewhere safe.');
+      return;
+    }
+    /* 3. Desktop browser download fallback */
+    const blob = new Blob([payload], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'sanctuary-board-save-' + isoDate(new Date()) + '.json';
+    a.download = filename;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 3000);
     showFeatureToast('Save exported. Keep the file somewhere safe.');
-  } catch (e) { showFeatureToast('Export failed in this browser.'); }
+  } catch (e) {
+    if (e && (e.name === 'AbortError' || /cancel/i.test(String(e.message || '')))) return;
+    showFeatureToast('Export failed in this browser.');
+  }
 }
 function importSave() {
   const inp = document.createElement('input');
@@ -3161,6 +3299,7 @@ function applyTheme(themeId) {
   r.setProperty('--glow', t.glow); r.setProperty('--glow2', t.glow2);
   r.setProperty('--glow-danger', t.glowDanger); r.setProperty('--glow-gold', t.glowGold);
   updateCursorTheme(t);
+  syncNativeTheme(t.bg);
 }
 /* A small crosshair-reticle cursor, recolored to match whichever theme is
    active — gives the whole app a bit of that "targeting overlay" sci-fi
@@ -4748,6 +4887,7 @@ function openDefense(id) {
   try { defMusicStart(); } catch (e) { console.error('defense music', e); }
 }
 window.addEventListener('pointerup', () => { if (def) def.holding = false; });
+window.addEventListener('pointercancel', () => { if (def) def.holding = false; });
 window.addEventListener('blur', () => { if (def) def.holding = false; });
 function defSelect(w) {
   if (!def || def.over || def.clickTypes.indexOf(w) < 0) return;
@@ -5974,9 +6114,17 @@ function positionModalOverlays() {
 }
 window.addEventListener('resize', positionModalOverlays);
 
-function toggleThemePanel() {
+function toggleThemePanel(e) {
+  if (e && e.stopPropagation) e.stopPropagation();
   const p = document.getElementById('themePanel');
-  if (p) { p.classList.toggle('open'); playUIClick('open'); }
+  const m = document.getElementById('mixPanel');
+  if (m) m.classList.remove('open');
+  mixPanelOpen = false;
+  if (p) {
+    const open = p.classList.toggle('open');
+    tagMenu = open ? 'theme' : null;
+    playUIClick('open');
+  }
 }
 function setTheme(themeId) {
   if (!themeUnlocked(themeId)) { lockedThemeHint(themeId); return; }
@@ -7310,8 +7458,12 @@ function mixPanelHtml() {
   h += '</div>';
   return h;
 }
-function toggleMixPanel() {
+function toggleMixPanel(e) {
+  if (e && e.stopPropagation) e.stopPropagation();
+  const tp = document.getElementById('themePanel');
+  if (tp) tp.classList.remove('open');
   mixPanelOpen = !mixPanelOpen;
+  tagMenu = mixPanelOpen ? 'mix' : null;
   playUIClick('open');
   render();
 }
@@ -7321,13 +7473,31 @@ const tagMenuOf = el => {
   const d = el && el.closest ? el.closest('.tag-dropdown') : null;
   return d ? (d.querySelector('#themePanel') ? 'theme' : d.querySelector('#mixPanel') ? 'mix' : null) : null;
 };
-document.addEventListener('mouseover', e => { const n = tagMenuOf(e.target); if (n) tagMenu = n; });
+document.addEventListener('mouseover', e => {
+  if (window.matchMedia && !window.matchMedia('(hover: hover)').matches) return;
+  const n = tagMenuOf(e.target); if (n) tagMenu = n;
+});
 /* Only a real pointer movement closes the menu: re-rendering under a stationary pointer fires synthetic events that must not. */
 document.addEventListener('mousemove', e => {
+  if (window.matchMedia && !window.matchMedia('(hover: hover)').matches) return;
   if (!e.movementX && !e.movementY) return;
   const n = tagMenuOf(e.target); if (n === tagMenu) return;
   tagMenu = n;
   if (!n) document.querySelectorAll('#themePanel.open, #mixPanel.open').forEach(p => { if (!(p.id === 'mixPanel' && mixPanelOpen)) p.classList.remove('open'); });
+});
+/* Touch / click outside closes top-bar dropdowns cleanly on iPhone & desktop */
+document.addEventListener('pointerdown', e => {
+  if (tagMenuOf(e.target)) return;
+  let changed = false;
+  const tp = document.getElementById('themePanel');
+  if (tp && tp.classList.contains('open')) { tp.classList.remove('open'); changed = true; }
+  const mp = document.getElementById('mixPanel');
+  if (mixPanelOpen || (mp && mp.classList.contains('open'))) {
+    mixPanelOpen = false;
+    if (mp) mp.classList.remove('open');
+    changed = true;
+  }
+  if (changed) tagMenu = null;
 });
 let captainPanelOpen = false;
 function toggleCaptainPanel() {
@@ -8565,6 +8735,7 @@ function ensureUiAudio() {
   } catch (e) {}
 }
 function playUIClick(kind) {
+  nativeHaptic(kind);
   ensureUiAudio();
   if (!uiCtx) return;
   const now = uiCtx.currentTime;
@@ -8882,6 +9053,7 @@ function getEngineHumUrl() {
 function makeDeck() {
   const a = new Audio(getEngineHumUrl());
   a.preload = 'auto';
+  a.setAttribute('playsinline', '');
   a.volume = 0;
   return a;
 }
@@ -9017,6 +9189,7 @@ function startCommandCenterLoop() {
     if (commandCenterDeck) { try { commandCenterDeck.pause(); } catch (e) {} }
     const a = new Audio(getCommandCenterUrl());
     a.preload = 'auto';
+    a.setAttribute('playsinline', '');
     a.loop = true;
     a.volume = commandCenterVolume();
     commandCenterDeck = a;
@@ -10227,9 +10400,9 @@ function render() {
 
   let html = '';
   html += '<div class="crt-tag"><span>' + escapeHtml(shipName().toUpperCase()) + ' // SHIPBOARD SYSTEMS</span><span class="tag-right">';
-  html += '<span class="tag-dropdown"><button class="theme-btn">◐ Theme</button>';
+  html += '<span class="tag-dropdown"><button type="button" class="theme-btn" onclick="toggleThemePanel(event)">◐ Theme</button>';
   html += '<div class="theme-panel' + (tagMenu === 'theme' ? ' open' : '') + '" id="themePanel"><div class="theme-panel-title">// Color scheme</div><div class="theme-swatches">' + themeSwatchesHtml() + '</div><div class="theme-hint" id="themeHint"></div></div></span>';
-  html += '<span class="tag-dropdown"><button class="ambient-btn' + (ambientMode ? ' on' : '') + '">♪ Ambience' + (ambientMode ? ' · on' : ' · off') + '</button>';
+  html += '<span class="tag-dropdown"><button type="button" class="ambient-btn' + (ambientMode ? ' on' : '') + '" onclick="toggleMixPanel(event)">♪ Ambience' + (ambientMode ? ' · on' : ' · off') + '</button>';
   html += '<div class="mix-panel' + (mixPanelOpen || tagMenu === 'mix' ? ' open' : '') + '" id="mixPanel">' + mixPanelHtml() + '</div></span>';
   if (featureUnlocked('pirates') || state.calmMode) html += '<button class="ambient-btn calm-btn' + (state.calmMode ? ' on' : '') + '" onclick="toggleCalmMode()" title="Calm mode: no pirate attacks and no Raid losses">☾ Calm' + (state.calmMode ? ' · on' : ' · off') + '</button>';
   html += '<span class="blink">● LIVE</span></span></div>';
@@ -10932,6 +11105,16 @@ function render() {
     }
   }
 
+  const dockUt = document.getElementById('dockUndertow');
+  if (dockUt) {
+    if (state.blackMarketFound) {
+      dockUt.style.display = '';
+      dockUt.classList.toggle('status-watch', state.blackMarketStatus !== 'open');
+    } else {
+      dockUt.style.display = 'none';
+    }
+  }
+
   try { applyFeatureLocks(); } catch (e) { console.error('applyFeatureLocks', e); }
   if (state.pirate.active) restartPirateCountdown();
 
@@ -11524,6 +11707,7 @@ generateStarfield();
 startCommsTicker();
 startHeaderClock();
 loadState();
+initNativeBridge();
 setInterval(() => { try { if (ensureBounties(false) && !document.getElementById('huntOverlay')) render(); } catch (e) {} }, 60000);
 </script>
 </body>
