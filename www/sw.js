@@ -1,5 +1,5 @@
 /* The Long Haul — Offline Service Worker (PWA only; skipped inside native Capacitor) */
-const CACHE_NAME = 'long-haul-pwa-v4';
+const CACHE_NAME = 'long-haul-pwa-v5';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -12,7 +12,13 @@ const CORE_ASSETS = [
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(CORE_ASSETS))
+      .then(cache => Promise.all(
+        CORE_ASSETS.map(url =>
+          fetch(new Request(url, { cache: 'reload' }))
+            .then(res => (res && res.ok ? cache.put(url, res) : null))
+            .catch(() => null)
+        )
+      ))
       .then(() => self.skipWaiting())
   );
 });
@@ -30,11 +36,11 @@ self.addEventListener('fetch', event => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
 
-  // Navigation & HTML: network-first so updates land automatically when online,
-  // with instant offline fallback from cache.
+  // Navigation & HTML: bypass browser max-age HTTP cache with ETag revalidation
+  // so GitHub Pages updates appear immediately when online, with offline fallback.
   if (req.mode === 'navigate' || (url.origin === self.location.origin && url.pathname.endsWith('.html'))) {
     event.respondWith(
-      fetch(req)
+      fetch(new Request(req.url, { cache: 'no-cache', credentials: 'same-origin' }))
         .then(res => {
           if (res && res.ok) {
             const copy = res.clone();
@@ -47,7 +53,7 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // Same-origin assets & Google Fonts: cache-first / stale-while-revalidate.
+  // Same-origin assets & Google Fonts: stale-while-revalidate.
   const isSameOrigin = url.origin === self.location.origin;
   const isGoogleFont = url.origin === 'https://fonts.googleapis.com' || url.origin === 'https://fonts.gstatic.com';
   if (!isSameOrigin && !isGoogleFont) return;
