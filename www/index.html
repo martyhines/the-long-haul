@@ -2346,15 +2346,668 @@ button:disabled,button:disabled *,[disabled],[disabled] *,.cond-tile.locked,.con
   .ambient-btn, .theme-btn { min-height: 32px; padding: 5px 10px; }
   .theme-panel, .mix-panel { max-width: calc(100vw - 28px); }
 }
+
+/* =====================================================================
+   TACTICAL TABLET REDESIGN (NASA / Starfield Aesthetic + 4-Tab iPhone UI)
+   Preserves all 10 unlockable themes via CSS custom properties and keeps
+   the classic flanking sidebars on wide desktop (>= 1360px).
+   ===================================================================== */
+.orbital-watermark {
+  position: fixed;
+  right: -36px;
+  bottom: -18px;
+  width: min(380px, 72vw);
+  height: auto;
+  color: var(--accent-2);
+  opacity: 0.18;
+  pointer-events: none;
+  z-index: -1;
+}
+body::before {
+  background:
+    radial-gradient(ellipse 85% 48% at 50% -10%, rgba(var(--glow2), 0.14), transparent 72%),
+    radial-gradient(ellipse 65% 40% at 92% 96%, rgba(var(--glow), 0.08), transparent 68%),
+    linear-gradient(rgba(var(--glow2), 0.032) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, rgba(var(--glow2), 0.032) 1px, transparent 1px) 0 0 / 48px 48px !important;
+}
+
+/* Crisp NASA tactical frames & vertical luminous accent bars */
+:is(.header,.panel,.db-card,.discovery-card,.side-panel,.db-stack,.def-card,.mine-panel,.col-card,.ut-item,.ut-detail,.theme-panel,.mix-panel) {
+  background:
+    linear-gradient(225deg, transparent calc(50% - .6px), var(--line-bright) calc(50% - .6px), var(--line-bright) calc(50% + .6px), transparent calc(50% + .6px)) top right / var(--c) var(--c) no-repeat border-box,
+    linear-gradient(45deg, transparent calc(50% - .6px), var(--line-bright) calc(50% - .6px), var(--line-bright) calc(50% + .6px), transparent calc(50% + .6px)) bottom left / var(--c) var(--c) no-repeat border-box,
+    linear-gradient(180deg, rgba(255,255,255,0.03), transparent 38%),
+    var(--bgc) !important;
+}
+.header::before, .db-card::before, .discovery-card::before {
+  inset: auto !important;
+  top: 16px !important;
+  left: 0 !important;
+  width: 3px !important;
+  height: 36px !important;
+  border: 0 !important;
+  background: var(--accent) !important;
+  box-shadow: 0 0 10px rgba(var(--glow), 0.55) !important;
+}
+.panel::after { display: none !important; }
+.panel-head {
+  position: relative;
+  padding-left: 11px;
+  border-bottom: 1px solid rgba(var(--glow), 0.16) !important;
+}
+.panel-head::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 2px;
+  bottom: 10px;
+  width: 3px;
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(var(--glow), 0.45);
+}
+.header-stats {
+  gap: 0 !important;
+}
+.header-stats .stat {
+  padding: 0 14px;
+}
+.header-stats .stat:first-child { padding-left: 0; }
+.header-stats .stat:last-child { padding-right: 0; }
+.header-stats .stat + .stat {
+  border-left: 1px solid rgba(var(--glow), 0.18);
+}
+.xp-bar-track, .ship-row-track {
+  background: rgba(0, 0, 0, 0.42) !important;
+  border: 1px solid rgba(var(--glow), 0.24) !important;
+}
+.xp-bar-fill {
+  background: linear-gradient(90deg, var(--accent-dim), var(--accent)) !important;
+  box-shadow: 0 0 8px rgba(var(--glow), 0.35) !important;
+}
+.task-check {
+  width: 18px !important;
+  height: 18px !important;
+  border-radius: 2px !important;
+  clip-path: none !important;
+  border: 1.5px solid var(--ink-dim) !important;
+}
+.task-check.done {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  opacity: 1 !important;
+}
+.task-check.done::after {
+  border-color: var(--sf-dark) !important;
+  left: 5px;
+  top: 2px;
+}
+.pip-window {
+  position: relative;
+  border: 1px solid rgba(var(--glow2), 0.35) !important;
+  background: #03070c !important;
+}
+
+/* Desktop keeps classic flanking sidebars and hides mobile-only chrome */
+.mob-tabbar, .mob-page-head, .mob-alert-strip, .mob-db-shortcuts, .mob-systems-view {
+  display: none;
+}
+
+/* Mobile & Tablet 4-Tab Native iOS Cockpit (< 1360px) */
+@media (max-width: 1359px) {
+  body {
+    display: flex;
+    flex-direction: column;
+    padding-top: calc(14px + env(safe-area-inset-top));
+    padding-bottom: calc(86px + env(safe-area-inset-bottom));
+    padding-left: calc(12px + env(safe-area-inset-left));
+    padding-right: calc(12px + env(safe-area-inset-right));
+  }
+  #app.wrap {
+    order: 1;
+    width: 100%;
+    max-width: 920px;
+    margin: 0 auto;
+  }
+  .tele-right {
+    order: 2;
+    position: static;
+    width: 100%;
+    max-width: 920px;
+    margin: 12px auto 0;
+    max-height: none;
+    overflow: visible;
+    padding-right: 0;
+    z-index: 1;
+  }
+  .tele-left {
+    order: 3;
+    position: static;
+    width: 100%;
+    max-width: 920px;
+    margin: 12px auto 0;
+    max-height: none;
+    overflow: visible;
+    padding-right: 0;
+    z-index: 1;
+  }
+  .crt-tag {
+    margin-bottom: 10px;
+    padding-bottom: 7px;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  .crt-tag > span:first-child {
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+  .crt-tag .tag-right {
+    flex-wrap: nowrap;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .crt-tag .calm-btn { display: none !important; }
+  .crt-tag .theme-btn, .crt-tag .ambient-btn {
+    padding: 4px 8px;
+    min-height: 28px;
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+  .crt-tag span.blink {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+
+  /* Apple-HIG 4-Tab Frosted Bottom Bar */
+  .mob-tabbar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 90;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    background: color-mix(in srgb, var(--panel) 90%, #000);
+    backdrop-filter: blur(18px) saturate(1.2);
+    -webkit-backdrop-filter: blur(18px) saturate(1.2);
+    border-top: 1px solid var(--line-bright);
+    padding: 4px max(6px, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
+  }
+  .mob-tab-btn {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 48px;
+    padding: 4px 2px;
+    background: transparent;
+    border: 0;
+    color: var(--ink-faint);
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color 0.15s ease;
+  }
+  .mob-tab-btn svg { width: 21px; height: 21px; stroke-width: 1.7; }
+  .mob-tab-btn.active { color: var(--accent); }
+  .mob-tab-btn.active::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 34px;
+    height: 2.5px;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+  }
+  .mob-tab-dot {
+    position: absolute;
+    top: 5px;
+    right: calc(50% - 17px);
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    display: none;
+  }
+  .mob-tab-dot.warn { display: block; background: var(--gold); box-shadow: 0 0 6px var(--gold); }
+  .mob-tab-dot.alert { display: block; background: var(--accent-danger); box-shadow: 0 0 8px var(--accent-danger); }
+
+  /* Mobile Section Page Headers */
+  .mob-page-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px 10px 16px;
+    margin-bottom: 12px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), transparent), var(--panel);
+    border: 1px solid var(--line-bright);
+    border-left: 3px solid var(--accent);
+  }
+  .mob-page-title {
+    font-family: var(--sf-display) !important;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .mob-page-sub {
+    font-size: 10.5px;
+    color: var(--ink-dim);
+    margin-top: 2px;
+    letter-spacing: 0.06em;
+  }
+  .mob-page-clock {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent-2);
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+
+  /* One-tap Tactical Alert Strip on Board tab */
+  .mob-alert-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .mob-alert-pill {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 12px;
+    background: rgba(255, 75, 62, 0.14);
+    border: 1px solid var(--accent-danger);
+    border-left: 3px solid var(--accent-danger);
+    color: var(--ink);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-align: left;
+  }
+  .mob-alert-pill.warn {
+    background: rgba(var(--glow-gold), 0.12);
+    border-color: var(--gold);
+  }
+  .mob-alert-pill span { color: var(--accent-danger); font-weight: 700; white-space: nowrap; }
+  .mob-alert-pill.warn span { color: var(--gold); }
+
+  /* Board Tab (default) */
+  body.mob-tab-board .ship-panel,
+  body.mob-tab-board .rules-footer,
+  body.mob-tab-board .mob-page-head,
+  body.mob-tab-board .mob-db-shortcuts,
+  body.mob-tab-board .mob-systems-view,
+  body.mob-tab-board .tele-left,
+  body.mob-tab-board .tele-right { display: none !important; }
+
+  /* Bridge Tab — Ship Status + Live EXT. CAM + 2x2 Telemetry Monitors */
+  body.mob-tab-bridge .comms-ticker,
+  body.mob-tab-bridge .header,
+  body.mob-tab-bridge .week-bar,
+  body.mob-tab-bridge .grid,
+  body.mob-tab-bridge .bonus-head,
+  body.mob-tab-bridge .bonus-panel,
+  body.mob-tab-bridge .rules-footer,
+  body.mob-tab-bridge .mob-alert-strip,
+  body.mob-tab-bridge .mob-db-head,
+  body.mob-tab-bridge .mob-db-shortcuts,
+  body.mob-tab-bridge .mob-systems-view { display: none !important; }
+
+  body.mob-tab-bridge .tele-right { display: block !important; }
+  body.mob-tab-bridge .tele-right .db-stack { display: none !important; }
+  body.mob-tab-bridge #extCamPanel {
+    display: flex !important;
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    padding: 12px;
+  }
+  body.mob-tab-bridge #extCamPanel .pip-window {
+    width: 128px;
+    height: 128px;
+    flex-shrink: 0;
+  }
+  body.mob-tab-bridge #extCamPanel .side-readout {
+    flex: 1;
+    border-top: 0 !important;
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+    font-size: 12px;
+    line-height: 1.7;
+    text-align: left;
+  }
+  body.mob-tab-bridge #extCamPanel .pip-nav-btn {
+    width: 28px;
+    height: 28px;
+  }
+
+  body.mob-tab-bridge .tele-left {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    align-items: stretch;
+  }
+  body.mob-tab-bridge .tele-left .side-panel {
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    min-height: 0 !important;
+  }
+  body.mob-tab-bridge .tele-left .side-panel:active { transform: scale(0.985); }
+  body.mob-tab-bridge .tele-left .pip-window {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+  }
+  body.mob-tab-bridge .tele-left .pip-window canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  body.mob-tab-bridge #hullPanel {
+    order: 1;
+    grid-column: 1 / -1;
+    display: grid !important;
+    grid-template-columns: 128px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 14px;
+    align-items: center;
+  }
+  body.mob-tab-bridge #hullPanel .hull-window {
+    grid-row: 1 / span 2;
+    width: 128px;
+    height: 128px;
+  }
+  body.mob-tab-bridge #hullPanel .pg-gap {
+    margin: 0 0 4px;
+    text-align: left;
+  }
+  body.mob-tab-bridge #hullPanel .side-readout {
+    border-top: 0 !important;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    font-size: 12px;
+    line-height: 1.7;
+    text-align: left;
+  }
+  body.mob-tab-bridge #powerGridPanel { order: 2; }
+  body.mob-tab-bridge #colonyPanel { order: 3; }
+  body.mob-tab-bridge #stationStatusPanel {
+    order: 4;
+    grid-column: 1 / -1;
+  }
+
+  /* Database Tab — Clean 2-Column Tactical Archive Cards */
+  body.mob-tab-database .comms-ticker,
+  body.mob-tab-database .header,
+  body.mob-tab-database .pirate-banner,
+  body.mob-tab-database .ship-panel,
+  body.mob-tab-database .week-bar,
+  body.mob-tab-database .grid,
+  body.mob-tab-database .bonus-head,
+  body.mob-tab-database .bonus-panel,
+  body.mob-tab-database .rules-footer,
+  body.mob-tab-database .mob-alert-strip,
+  body.mob-tab-database .mob-bridge-head,
+  body.mob-tab-database .mob-systems-view,
+  body.mob-tab-database .tele-left { display: none !important; }
+
+  body.mob-tab-database .mob-db-shortcuts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .mob-shortcut-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    background: var(--panel);
+    border: 1px solid var(--line-bright);
+    border-left: 3px solid var(--accent);
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+    min-height: 54px;
+  }
+  .mob-shortcut-btn.gold { border-left-color: var(--gold); }
+  .mob-shortcut-btn.danger { border-left-color: var(--accent-danger); }
+  .mob-shortcut-btn svg { width: 22px; height: 22px; color: var(--accent); flex-shrink: 0; }
+  .mob-shortcut-btn.gold svg { color: var(--gold); }
+  .mob-shortcut-btn.danger svg { color: var(--accent-danger); }
+  .mob-shortcut-meta { display: flex; flex-direction: column; min-width: 0; }
+  .mob-shortcut-title { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); }
+  .mob-shortcut-sub { font-size: 10px; color: var(--ink-dim); margin-top: 2px; }
+
+  body.mob-tab-database .tele-right {
+    display: flex !important;
+    flex-direction: column;
+    gap: 14px;
+  }
+  body.mob-tab-database #extCamPanel { display: none !important; }
+  body.mob-tab-database .db-stack {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 12px;
+  }
+  body.mob-tab-database .db-label {
+    grid-column: 1 / -1;
+    margin: -12px -12px 4px !important;
+    padding: 7px 12px !important;
+    text-align: left;
+    font-size: 10px !important;
+  }
+  body.mob-tab-database .db-btn {
+    margin-bottom: 0;
+    padding: 14px 10px;
+    min-height: 78px;
+    justify-content: center;
+    gap: 5px;
+    border-left: 3px solid var(--accent-dim) !important;
+    background: rgba(255, 255, 255, 0.025) !important;
+  }
+  body.mob-tab-database .db-btn svg { width: 26px; height: 26px; color: var(--accent); }
+  body.mob-tab-database .db-btn-name { font-size: 10.5px !important; letter-spacing: 0.12em; color: var(--ink); }
+  body.mob-tab-database .db-btn-count { font-size: 11px !important; color: var(--gold); opacity: 1; font-weight: 700; }
+  body.mob-tab-database .db-stack .db-btn:last-child:nth-child(even) {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    gap: 12px;
+    min-height: 58px;
+  }
+
+  /* Systems Tab — Clean Ship Controls, Theme Grid, Ambience & Backups */
+  body.mob-tab-ship .comms-ticker,
+  body.mob-tab-ship .header,
+  body.mob-tab-ship .pirate-banner,
+  body.mob-tab-ship .ship-panel,
+  body.mob-tab-ship .week-bar,
+  body.mob-tab-ship .grid,
+  body.mob-tab-ship .bonus-head,
+  body.mob-tab-ship .bonus-panel,
+  body.mob-tab-ship .rules-footer,
+  body.mob-tab-ship .mob-alert-strip,
+  body.mob-tab-ship .mob-page-head,
+  body.mob-tab-ship .mob-db-shortcuts,
+  body.mob-tab-ship .tele-left,
+  body.mob-tab-ship .tele-right { display: none !important; }
+
+  body.mob-tab-ship .mob-systems-view {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .mob-sys-card {
+    --c: 12px;
+    --bgc: var(--panel);
+    padding: 16px;
+    border: 1px solid var(--line-bright);
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), transparent 40%), var(--panel);
+  }
+  .mob-sys-head {
+    position: relative;
+    padding-left: 11px;
+    padding-bottom: 9px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid rgba(var(--glow), 0.16);
+    font-family: var(--sf-display) !important;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .mob-sys-head::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 1px;
+    bottom: 9px;
+    width: 3px;
+    background: var(--accent);
+  }
+  .mob-sys-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px dashed rgba(var(--glow), 0.12);
+    font-size: 12.5px;
+  }
+  .mob-sys-row:last-child { border-bottom: 0; padding-bottom: 0; }
+  .mob-sys-k { color: var(--ink-dim); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .mob-sys-v { color: var(--ink); font-weight: 600; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  .mob-theme-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .mob-theme-grid .swatch {
+    flex-direction: row;
+    justify-content: flex-start;
+    padding: 10px 12px;
+    gap: 10px;
+    min-height: 40px;
+  }
+  .mob-theme-grid .swatch-dot { width: 10px; height: 10px; }
+  .mob-theme-grid .swatch-name { font-size: 10px; letter-spacing: 0.1em; color: var(--ink); }
+  .mob-theme-grid .swatch.locked .swatch-name { color: var(--ink-dim); }
+  .mob-mix-host .theme-panel-title { display: none; }
+  .mob-mix-host .mix-scroll { max-height: none; overflow: visible; padding-right: 0; }
+  .mob-mix-host .mix-slider-line input[type="range"] { height: 6px; }
+  .mob-mix-host .mix-slider-line input[type="range"]::-webkit-slider-thumb { width: 20px; height: 20px; }
+  .mob-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .mob-actions-grid .ghost-btn {
+    padding: 11px 10px;
+    font-size: 10.5px;
+    text-align: center;
+    min-height: 44px;
+  }
+  .mob-actions-grid .ghost-btn.danger-btn {
+    grid-column: 1 / -1;
+    border-color: var(--accent-danger) !important;
+    color: var(--accent-danger) !important;
+  }
+}
+
+/* Crisp iPhone Portrait Proportions (<= 680px) */
+@media (max-width: 680px) {
+  .crt-tag > span:first-child { font-size: 9px; letter-spacing: 0.12em; }
+  .crt-tag .mob-hide-lbl { display: none; }
+  .header {
+    display: grid !important;
+    grid-template-columns: 74px minmax(0, 1fr);
+    align-items: center;
+    padding: 14px 14px !important;
+    gap: 12px 14px !important;
+    margin-bottom: 12px !important;
+  }
+  .ring-wrap, .ring { width: 74px !important; height: 74px !important; }
+  .ring-inner { width: 56px !important; height: 56px !important; }
+  .ring-level { font-size: 14px !important; }
+  .ring-label { font-size: 8px !important; }
+  .header-mid { min-width: 0; }
+  .header-mid .status-chip-row { display: none !important; }
+  .header-mid .xp-bar-track { margin-top: 8px !important; }
+  .header-right {
+    grid-column: 1 / -1;
+    width: 100%;
+    align-items: stretch !important;
+    border-top: 1px solid rgba(var(--glow), 0.14);
+    padding-top: 10px;
+  }
+  .header-right .ship-clock-chip { display: none !important; }
+  .header-stats {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+  }
+  .header-stats .stat {
+    padding: 2px 6px !important;
+    text-align: center;
+  }
+  .stat-num { font-size: 16px !important; }
+  .stat-label { font-size: 8.5px !important; }
+  .task-row {
+    min-height: 42px;
+    padding: 8px 0 !important;
+  }
+  .task-text { font-size: 14px !important; line-height: 1.4; }
+  .week-bar {
+    flex-direction: row;
+    align-items: center !important;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px !important;
+  }
+  .week-bar .week-bar-left { font-size: 11px; line-height: 1.35; }
+  .week-bar .ghost-btn { flex-shrink: 0; padding: 8px 10px; font-size: 10px; }
+  .week-bar.cycle-ready { flex-direction: column; align-items: stretch !important; }
+  .week-bar.cycle-ready .ghost-btn { width: 100%; text-align: center; }
+  .grid { grid-template-columns: 1fr !important; gap: 12px !important; }
+}
 </style>
 </head>
-<body>
+<body class="mob-tab-board">
 <!-- Starfield backdrop — purely decorative, theme-agnostic. See
      generateStarfield() for how the box-shadow star coordinates are
      built, and the .starfield-layer rules above for the drift animation. -->
 <div class="starfield-layer layer-1" id="starfieldLayer1" aria-hidden="true"></div>
 <div class="starfield-layer layer-2" id="starfieldLayer2" aria-hidden="true"></div>
 <div class="starfield-layer layer-3" id="starfieldLayer3" aria-hidden="true"></div>
+<svg class="orbital-watermark" viewBox="0 0 360 360" fill="none" aria-hidden="true">
+  <circle cx="290" cy="290" r="150" stroke="currentColor" stroke-width="1" stroke-dasharray="3 5" opacity="0.55"/>
+  <circle cx="290" cy="290" r="112" stroke="currentColor" stroke-width="1.2" opacity="0.7"/>
+  <path d="M125 320 A195 195 0 0 1 330 120" stroke="currentColor" stroke-width="0.9" opacity="0.45"/>
+  <path d="M214 106 L217 120 L231 123 L217 126 L214 140 L211 126 L197 123 L211 120 Z" fill="currentColor" opacity="0.85"/>
+  <line x1="214" y1="62" x2="214" y2="184" stroke="currentColor" stroke-width="0.7" opacity="0.35"/>
+  <line x1="158" y1="123" x2="270" y2="123" stroke="currentColor" stroke-width="0.7" opacity="0.35"/>
+</svg>
 
 <!-- Ambient audio: "Sci-Fi Ambience: Soothing Spaceship Engine Sound Loop" by Cosmic-Scapes, via Pixabay.
      Free for commercial and noncommercial use under the Pixabay Content License.
@@ -2407,7 +3060,7 @@ button:disabled,button:disabled *,[disabled],[disabled] *,.cond-tile.locked,.con
 </div>
 
 <div class="tele-stack tele-right">
-<div class="side-panel">
+<div class="side-panel" id="extCamPanel">
   <div class="pip-window">
     <div class="pip-label" id="extCamLabel">EXT. CAM 04</div>
     <canvas id="starfieldCanvas" width="128" height="128"></canvas>
@@ -2436,17 +3089,27 @@ button:disabled,button:disabled *,[disabled],[disabled] *,.cond-tile.locked,.con
 
 </div>
 
-<!-- Mobile fallback dock -->
-<div class="db-dock">
-  <button class="dock-btn" onclick="openDatabase('starMap')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="7"/><ellipse cx="12" cy="12" rx="11" ry="4" transform="rotate(-25 12 12)"/></svg><span class="dock-btn-name">Star</span></button>
-  <button class="dock-btn" onclick="openDatabase('alienLife')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="9" r="4"/><path d="M8 9c-3 0-5 2-5 5"/><path d="M16 9c3 0 5 2 5 5"/><path d="M9 17c0 2 1 3 3 3s3-1 3-3"/></svg><span class="dock-btn-name">Life</span></button>
-  <button class="dock-btn" onclick="openDatabase('spaceStations')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4"/><path d="M2 12h4M18 12h4M12 2v4M12 18v4"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg><span class="dock-btn-name">Stations</span></button>
-  <button class="dock-btn" onclick="openDatabase('crew')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6"/></svg><span class="dock-btn-name">Crew</span></button>
-  <button class="dock-btn" onclick="openDatabase('fleet')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12l6-2 3-5 3 5 6 2-6 2-3 5-3-5z"/></svg><span class="dock-btn-name">Fleet</span></button>
-  <button class="dock-btn" onclick="openDatabase('loot')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 10l2-6h14l2 6"/><path d="M3 10h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 10v3a3 3 0 0 0 6 0v-3"/></svg><span class="dock-btn-name">Loot</span></button>
-  <button class="dock-btn dock-undertow" id="dockUndertow" style="display:none" onclick="openUndertow()" aria-label="The Undertow Black Market"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9" stroke-dasharray="3 2"/><path d="M12 5a7 7 0 0 0-7 7c0 2.2 1 4.2 2.7 5.4M12 19a7 7 0 0 0 7-7c0-2.2-1-4.2-2.7-5.4"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg><span class="dock-btn-name">Market</span></button>
-  <button class="dock-btn" onclick="openDatabase('records')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span class="dock-btn-name">Records</span></button>
-</div>
+<!-- Mobile / Tablet 4-Tab iOS Cockpit Navigation (< 1360px) -->
+<nav class="mob-tabbar" id="mobTabbar" aria-label="Main Navigation">
+  <button type="button" class="mob-tab-btn active" data-tab="board" onclick="setMobileTab('board')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M8.5 9.5l1.5 1.5 3-3M8.5 15h7"/></svg>
+    <span>Board</span>
+  </button>
+  <button type="button" class="mob-tab-btn" data-tab="bridge" onclick="setMobileTab('bridge')">
+    <i class="mob-tab-dot" id="tabDotBridge"></i>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l5.5-5.5M12 3v2M12 19v2M3 12h2M19 12h2"/></svg>
+    <span>Bridge</span>
+  </button>
+  <button type="button" class="mob-tab-btn" data-tab="database" onclick="setMobileTab('database')">
+    <i class="mob-tab-dot" id="tabDotDatabase"></i>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><ellipse cx="12" cy="12" rx="11" ry="4" transform="rotate(-25 12 12)"/></svg>
+    <span>Database</span>
+  </button>
+  <button type="button" class="mob-tab-btn" data-tab="ship" onclick="setMobileTab('ship')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.2" fill="var(--panel)"/><circle cx="15" cy="17" r="2.2" fill="var(--panel)"/></svg>
+    <span>Systems</span>
+  </button>
+</nav>
 
 <div class="wrap" id="app">
   <div class="loading">// INITIALIZING SANCTUARY OPERATIONAL MATRIX…</div>
@@ -3280,8 +3943,11 @@ function checkThemeUnlocks() {
   return any;
 }
 function lockedThemeHint(id) {
+  const msg = '🔒 ' + THEMES[id].name + ' — ' + THEME_UNLOCKS[id].label;
   const el = document.getElementById('themeHint');
-  if (el) el.textContent = '🔒 ' + THEMES[id].name + ' — ' + THEME_UNLOCKS[id].label;
+  if (el) el.textContent = msg;
+  const mel = document.getElementById('mobThemeHint');
+  if (mel) mel.textContent = msg;
   playUIClick('close');
 }
 
@@ -10388,6 +11054,87 @@ function stationsWindowHtml(info) {
 }
 
 
+/* ===== Mobile 4-Tab Cockpit State & Views ===== */
+let mobileTab = 'board';
+function setMobileTab(tab, quiet) {
+  if (!['board', 'bridge', 'database', 'ship'].includes(tab)) tab = 'board';
+  const changed = mobileTab !== tab;
+  mobileTab = tab;
+  if (document.body) {
+    document.body.classList.remove('mob-tab-board', 'mob-tab-bridge', 'mob-tab-database', 'mob-tab-ship');
+    document.body.classList.add('mob-tab-' + tab);
+  }
+  document.querySelectorAll('#mobTabbar .mob-tab-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.tab === tab);
+  });
+  if (typeof syncTelemetryVisibility === 'function') syncTelemetryVisibility(tab === 'bridge');
+  if (changed) {
+    if (typeof tour !== 'undefined' && tour && tab !== 'board') { try { endTour(false); } catch (e) {} }
+    if (!quiet) try { playUIClick('nav'); } catch (e) {}
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+}
+function mobAlertStripHtml() {
+  const pills = [];
+  if (state.modsOffline) {
+    pills.push('<button type="button" class="mob-alert-pill" onclick="openConduit()">⚡ Power conduit fault — mods offline <span>REPAIR ▸</span></button>');
+  }
+  const atk = mineAttackedId();
+  if (atk) {
+    pills.push('<button type="button" class="mob-alert-pill" onclick="openDefense(' + jsArg(atk) + ')">⚠ Colony under alien attack <span>DEFEND ▸</span></button>');
+  }
+  const deb = typeof state.debris === 'number' ? Math.round(state.debris) : 0;
+  if (deb >= 75) {
+    pills.push('<button type="button" class="mob-alert-pill warn" onclick="openMaintenance()">✦ Hull debris at ' + deb + '% <span>CLEAN ▸</span></button>');
+  }
+  if (!pills.length) return '';
+  return '<div class="mob-alert-strip">' + pills.join('') + '</div>';
+}
+function mobDbShortcutsHtml() {
+  let h = '<div class="mob-db-shortcuts">';
+  h += '<button type="button" class="mob-shortcut-btn" onclick="' + (state.modsOffline ? 'openConduit()' : "openDatabase('mods')") + '">' + ICONS.mods + '<span class="mob-shortcut-meta"><span class="mob-shortcut-title">Ship Mods</span><span class="mob-shortcut-sub">' + (state.modsOffline ? 'FAULT — Tap to repair' : (state.mods ? state.mods.length : 0) + ' installed') + '</span></span></button>';
+  h += '<button type="button" class="mob-shortcut-btn gold" onclick="openDatabase(\'progress\')">' + ICONS.achievements + '<span class="mob-shortcut-meta"><span class="mob-shortcut-title">Progression</span><span class="mob-shortcut-sub">Unlock roadmap</span></span></button>';
+  if (state.blackMarketFound) {
+    const clear = state.blackMarketStatus === 'open';
+    h += '<button type="button" class="mob-shortcut-btn ' + (clear ? 'gold' : 'danger') + '" style="grid-column:1/-1" onclick="openUndertow()">' + CONTRABAND_ICON + '<span class="mob-shortcut-meta"><span class="mob-shortcut-title">The Undertow · Black Market</span><span class="mob-shortcut-sub">' + (clear ? 'No surveillance — safe to trade' : 'Galactic Vanguard watch active') + '</span></span></button>';
+  }
+  h += '</div>';
+  return h;
+}
+function mobSystemsViewHtml() {
+  const flagship = currentFlagship();
+  let h = '<div class="mob-systems-view">';
+  h += '<div class="mob-sys-card"><div class="mob-sys-head">Ship Identity &amp; Command</div>';
+  h += '<div class="mob-sys-row"><span class="mob-sys-k">Vessel</span><span class="mob-sys-v">' + escapeHtml(shipName()) + ' <button type="button" class="ghost-btn" onclick="openShipNamer()">Rename</button></span></div>';
+  h += '<div class="mob-sys-row"><span class="mob-sys-k">Captain</span><span class="mob-sys-v">' + escapeHtml(state.captainCallsign) + ' <button type="button" class="ghost-btn" onclick="randomizeCallsign()">Random</button></span></div>';
+  if (flagship) h += '<div class="mob-sys-row"><span class="mob-sys-k">Flagship</span><span class="mob-sys-v">' + escapeHtml(flagship.name) + '</span></div>';
+  h += '<div class="mob-sys-row"><span class="mob-sys-k">Sector</span><span class="mob-sys-v">Sector ' + (state.sector || 1) + ' · ' + escapeHtml(state.sectorName || SECTOR_NAMES[0]) + '</span></div>';
+  h += '</div>';
+
+  h += '<div class="mob-sys-card"><div class="mob-sys-head">Display Theme</div>';
+  h += '<div class="mob-theme-grid">' + themeSwatchesHtml() + '</div>';
+  h += '<div class="theme-hint" id="mobThemeHint"></div></div>';
+
+  h += '<div class="mob-sys-card"><div class="mob-sys-head">Audio &amp; Ambience</div>';
+  h += '<div class="mob-mix-host">' + mixPanelHtml() + '</div>';
+  if (featureUnlocked('pirates') || state.calmMode) {
+    h += '<div class="mob-sys-row" style="margin-top:10px;border-top:1px dashed rgba(var(--glow),0.14);padding-top:12px"><span class="mob-sys-k">Calm Mode</span><span class="mob-sys-v"><button type="button" class="ghost-btn' + (state.calmMode ? ' on' : '') + '" onclick="toggleCalmMode()">' + (state.calmMode ? '☾ Active (No Raids)' : '☾ Off') + '</button></span></div>';
+  }
+  h += '</div>';
+
+  h += '<div class="mob-sys-card"><div class="mob-sys-head">Operations &amp; Backup</div>';
+  h += '<div class="mob-actions-grid">';
+  h += '<button type="button" class="ghost-btn" onclick="exportSave()">↓ Export Save</button>';
+  h += '<button type="button" class="ghost-btn" onclick="importSave()">↑ Import Save</button>';
+  h += '<button type="button" class="ghost-btn" onclick="openRules()">☰ Rules &amp; Manual</button>';
+  h += '<button type="button" class="ghost-btn" onclick="openDatabase(\'progress\')">▲ Progression</button>';
+  h += '<button type="button" class="ghost-btn" style="grid-column:1/-1" onclick="openCycleConfirm()">Force New Cycle ▸</button>';
+  h += '<button type="button" class="ghost-btn danger-btn" onclick="openResetConfirm()">Reset All Progress</button>';
+  h += '</div></div>';
+  h += '</div>';
+  return h;
+}
+
 function render() {
   try { lifeMigrate(); lifeCheckSurveys(); ensureBounties(false); } catch (e) { console.error(e); }
   const app = document.getElementById('app');
@@ -10399,10 +11146,10 @@ function render() {
   const levelCost = li.cost;
 
   let html = '';
-  html += '<div class="crt-tag"><span>' + escapeHtml(shipName().toUpperCase()) + ' // SHIPBOARD SYSTEMS</span><span class="tag-right">';
-  html += '<span class="tag-dropdown"><button type="button" class="theme-btn" onclick="toggleThemePanel(event)">◐ Theme</button>';
+  html += '<div class="crt-tag"><span>' + escapeHtml(shipName().toUpperCase()) + '<span class="mob-hide-lbl"> // SHIPBOARD SYSTEMS</span></span><span class="tag-right">';
+  html += '<span class="tag-dropdown"><button type="button" class="theme-btn" onclick="toggleThemePanel(event)">◐<span class="mob-hide-lbl"> Theme</span></button>';
   html += '<div class="theme-panel' + (tagMenu === 'theme' ? ' open' : '') + '" id="themePanel"><div class="theme-panel-title">// Color scheme</div><div class="theme-swatches">' + themeSwatchesHtml() + '</div><div class="theme-hint" id="themeHint"></div></div></span>';
-  html += '<span class="tag-dropdown"><button type="button" class="ambient-btn' + (ambientMode ? ' on' : '') + '" onclick="toggleMixPanel(event)">♪ Ambience' + (ambientMode ? ' · on' : ' · off') + '</button>';
+  html += '<span class="tag-dropdown"><button type="button" class="ambient-btn' + (ambientMode ? ' on' : '') + '" onclick="toggleMixPanel(event)">♪<span class="mob-hide-lbl"> Ambience' + (ambientMode ? ' · on' : ' · off') + '</span></button>';
   html += '<div class="mix-panel' + (mixPanelOpen || tagMenu === 'mix' ? ' open' : '') + '" id="mixPanel">' + mixPanelHtml() + '</div></span>';
   if (featureUnlocked('pirates') || state.calmMode) html += '<button class="ambient-btn calm-btn' + (state.calmMode ? ' on' : '') + '" onclick="toggleCalmMode()" title="Calm mode: no pirate attacks and no Raid losses">☾ Calm' + (state.calmMode ? ' · on' : ' · off') + '</button>';
   html += '<span class="blink">● LIVE</span></span></div>';
@@ -10467,6 +11214,12 @@ function render() {
     html += '</div>';
   }
 
+  // Mobile Bridge & Database section headers (hidden on desktop >= 1360px)
+  html += '<div class="mob-page-head mob-bridge-head"><div><div class="mob-page-title">Bridge Telemetry</div><div class="mob-page-sub">' + escapeHtml(shipName()) + ' · Live Systems &amp; Feeds</div></div><div class="mob-page-clock" id="mobBridgeClock">' + formatHeaderClock() + '</div></div>';
+  html += '<div class="mob-page-head mob-db-head"><div><div class="mob-page-title">Ship Databases</div><div class="mob-page-sub">Command Archives &amp; Galactic Discoveries</div></div></div>';
+  html += mobDbShortcutsHtml();
+  html += mobAlertStripHtml();
+
   // Ship status panel — live readings for The Sanctuary
   html += '<div class="panel ship-panel">';
   html += '<div class="panel-head ship-head"><div class="panel-name">' + escapeHtml(shipName()) + ' · Ship Status <button class="task-edit-btn ship-name-btn" onclick="openShipNamer()" aria-label="Rename ship" title="Rename your ship">\u270E</button></div><div class="ship-head-right">' + repairBayHtml() + moraleMeterHtml() + '</div></div>';
@@ -10526,6 +11279,7 @@ function render() {
 
   // Footer — a single RULES button replaces all the old inline footer text
   html += '<div class="rules-footer"><button class="rules-btn" onclick="openRules()">☰ Rules</button> <button class="rules-btn" onclick="openDatabase(\'progress\')">▲ Progress</button></div>';
+  html += mobSystemsViewHtml();
 
   // Database modal
   if (openDatabaseCat) {
@@ -11105,14 +11859,19 @@ function render() {
     }
   }
 
-  const dockUt = document.getElementById('dockUndertow');
-  if (dockUt) {
-    if (state.blackMarketFound) {
-      dockUt.style.display = '';
-      dockUt.classList.toggle('status-watch', state.blackMarketStatus !== 'open');
-    } else {
-      dockUt.style.display = 'none';
-    }
+  /* Update mobile 4-tab bar alert indicators */
+  const bridgeDot = document.getElementById('tabDotBridge');
+  if (bridgeDot) {
+    const crit = !!state.modsOffline || !!mineAttackedId();
+    const warn = !crit && (typeof state.debris === 'number' && state.debris >= 60);
+    bridgeDot.className = 'mob-tab-dot' + (crit ? ' alert' : warn ? ' warn' : '');
+  }
+  const dbDot = document.getElementById('tabDotDatabase');
+  if (dbDot) {
+    const smBtn = document.querySelector('.db-btn[onclick*="starMap"]');
+    const dbAlert = !!mineAttackedId() || (smBtn && smBtn.classList.contains('mine-alert'));
+    const dbWarn = !dbAlert && ((smBtn && smBtn.classList.contains('mine-flash')) || (state.bounties && state.bounties.active));
+    dbDot.className = 'mob-tab-dot' + (dbAlert ? ' alert' : dbWarn ? ' warn' : '');
   }
 
   try { applyFeatureLocks(); } catch (e) { console.error('applyFeatureLocks', e); }
@@ -11192,8 +11951,18 @@ function hasBlockingOverlay() {
     document.getElementById('colOverlay') || document.getElementById('armOverlay') ||
     document.getElementById('utOverlay') || document.getElementById('shipNameOverlay'));
 }
-let sidebarsVisible = (window.innerWidth || 0) >= 1360;
-window.addEventListener('resize', () => { sidebarsVisible = (window.innerWidth || 0) >= 1360; });
+let sidebarsVisible = (window.innerWidth || 0) >= 1360 || mobileTab === 'bridge';
+function syncTelemetryVisibility(forceDraw) {
+  sidebarsVisible = (window.innerWidth || 0) >= 1360 || mobileTab === 'bridge';
+  if (sidebarsVisible) {
+    if (forceDraw) {
+      const now = performance.now();
+      for (let i = 0; i < telemetryTasks.length; i++) telemetryTasks[i].step(now, 0.05, true);
+    }
+    startTelemetryLoop();
+  }
+}
+window.addEventListener('resize', () => { syncTelemetryVisibility(false); });
 function syncModalState() {
   const blocking = hasBlockingOverlay();
   if (document.body) document.body.classList.toggle('has-modal', blocking);
@@ -11659,10 +12428,13 @@ function formatHeaderClock() {
 }
 function startHeaderClock() {
   setInterval(() => {
+    const t = formatHeaderClock();
     const el = document.getElementById('headerClockValue');
-    if (el) el.innerHTML = formatHeaderClock();
+    if (el) el.innerHTML = t;
     const bx = document.getElementById('shipClockBoxValue');
-    if (bx) bx.innerHTML = formatHeaderClock();
+    if (bx) bx.innerHTML = t;
+    const mb = document.getElementById('mobBridgeClock');
+    if (mb) mb.innerHTML = t;
   }, 1000);
   const bx0 = document.getElementById('shipClockBoxValue'); if (bx0) bx0.innerHTML = formatHeaderClock();
 }
