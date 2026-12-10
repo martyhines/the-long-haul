@@ -3,7 +3,7 @@
   "appName": "The Long Haul",
   "webDir": "www",
   "ios": {
-    "backgroundColor": "#040910",
+    "backgroundColor": "#0a0c0b",
     "contentInset": "never",
     "allowsLinkPreview": false,
     "scrollEnabled": true
@@ -12,12 +12,12 @@
     "SplashScreen": {
       "launchShowDuration": 350,
       "launchAutoHide": true,
-      "backgroundColor": "#040910",
+      "backgroundColor": "#0a0c0b",
       "showSpinner": false
     },
     "StatusBar": {
       "style": "DARK",
-      "backgroundColor": "#040910",
+      "backgroundColor": "#0a0c0b",
       "overlaysWebView": true
     }
   }

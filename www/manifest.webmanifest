@@ -6,8 +6,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#040910",
-  "theme_color": "#040910",
+  "background_color": "#0a0c0b",
+  "theme_color": "#0a0c0b",
   "categories": ["productivity", "games"],
   "icons": [
     {

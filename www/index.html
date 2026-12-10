@@ -1887,558 +1887,578 @@
 </style>
 <style id="starfield-skin">
 /* ==========================================================
-   MOCKUP #1 — NASA / UNITED COLONIES TACTICAL TABLET SKIN
-   Jet-black-blue OLED glass, razor-thin blueprint schematic
-   lines, aerospace insignia & SYS bar, monospace technical
-   tasks with cross-check boxes, segmented ice-white gauges,
-   glowing vertical orange tabs, machined tablet bezel & LEDs.
-   All 10 unlockable themes recolor cleanly via CSS vars.
+   MOCKUP #2 — NOSTROMO INDUSTRIAL CRT BRIDGE COCKPIT SKIN
+   Armored panoramic bridge window looking out onto space,
+   weathered gunmetal steel CRT monitor housings with glowing
+   amber/crimson bezel LEDs, recessed curved phosphor-green
+   CRT screens with scanlines & bloom, and backlit amber/red
+   tactile mechanical console push-switches.
+   All 10 unlockable themes recolor the CRT phosphor cleanly.
    ========================================================== */
 :root{
-  --sf-paper:#dce9f5; --sf-dark:#040910; --sf-orange:#ff8a24; --sf-yellow:#f2b84b;
-  --sf-font:'JetBrains Mono','Share Tech Mono',ui-monospace,monospace;
-  --sf-display:'Oxanium','Syncopate',system-ui,sans-serif;
-  --sf-hazard:linear-gradient(180deg,var(--accent),var(--accent-dim));
+  --sf-paper:#7dff9e; --sf-dark:#040d07; --sf-orange:#ffae38; --sf-yellow:#ffcf66;
+  --sf-font:'Share Tech Mono','JetBrains Mono',ui-monospace,monospace;
+  --sf-display:'Oxanium','Share Tech Mono',ui-monospace,monospace;
+  --hw-metal-hi:#2d312d; --hw-metal:#191c1a; --hw-metal-lo:#0e100f; --hw-rim:#3d433e;
+  --hw-amber:#ffb63b; --hw-amber-hi:#fff0b8; --hw-red:#ff4130;
 }
-html{background:#03060a}
-body{background:var(--bg) !important;position:relative}
+html{background:#090a09}
+body{
+  background:
+    radial-gradient(ellipse 90% 45% at 50% 100%,rgba(255,158,42,.11),transparent 65%),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.012) 0 1px,transparent 1px 4px),
+    #0b0d0c !important;
+  position:relative;
+}
 body::before{
   content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:
-    radial-gradient(ellipse 80% 48% at 50% -6%,rgba(var(--glow2),.15),transparent 70%),
-    radial-gradient(ellipse 55% 45% at 96% 96%,rgba(var(--glow2),.10),transparent 65%),
-    radial-gradient(circle at 50% 50%,transparent 52%,rgba(0,0,0,.55) 100%),
-    linear-gradient(rgba(var(--glow2),.028) 1px,transparent 1px) 0 0/44px 44px,
-    linear-gradient(90deg,rgba(var(--glow2),.028) 1px,transparent 1px) 0 0/44px 44px;
+  background:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(var(--glow),.06),transparent 65%);
 }
 body,body *{font-family:var(--sf-font) !important;font-variant-numeric:tabular-nums}
-body *:not(.xp-bar-overlay):not(.xp-mult):not(.mine-float):not(.mine-float *){text-shadow:none !important}
 body .title,body .ring-level,body .discovery-name,body .db-card-title,body .cond-result h2,body .def-result h2,
-body .def-title,body .col-name,body .ut-cash,body .stat-num,body .ship-name,body .panel-name,body .uc-brand-top,body .mob-page-title,body .mob-sys-head{
+body .def-title,body .col-name,body .ut-cash,body .stat-num,body .ship-name,body .panel-name,body .mob-page-title,body .mob-sys-head{
   font-family:var(--sf-display) !important;font-weight:700;
 }
 
-/* ---------- Razor-thin blueprint schematic frames (NO chamfer clip-path, NO cream blocks) ---------- */
-:is(.header,.panel,.db-card,.discovery-card,.side-panel,.db-stack,.def-card,.mine-panel,.col-card,.ut-item,.ut-detail,.theme-panel,.mix-panel){
-  border:1px solid var(--line-bright) !important;
-  border-radius:3px !important;
-  background:linear-gradient(180deg,rgba(var(--glow2),.04),rgba(0,0,0,.18) 65%),color-mix(in srgb,var(--panel) 84%,transparent) !important;
-  clip-path:none !important;
-  box-shadow:inset 0 1px 0 rgba(var(--glow2),.12), 0 0 24px rgba(0,0,0,.35) !important;
-}
-:is(.mine-panel,.col-card,.ut-item,.ut-detail,.theme-panel,.mix-panel){
-  background:color-mix(in srgb,var(--panel-hi) 92%,transparent) !important;
-}
-.db-stack{border-color:var(--line-bright) !important}
-
-/* ---------- Machined Titanium Tablet Chassis Bezel + Glowing Amber Edge LEDs (Desktop >= 960px) ---------- */
+/* ---------- Desktop Cockpit Console Deck (>= 960px) ---------- */
 @media (min-width: 960px){
-  body{
-    background:
-      radial-gradient(ellipse 100% 80% at 50% 0%,#141a22 0%,#090c10 55%,#040608 100%) !important;
-    padding: 24px 20px 64px !important;
-  }
+  body{padding:18px 20px 64px !important}
   #app.wrap{
     position:relative;
-    max-width:980px;
-    background:
-      radial-gradient(ellipse 85% 42% at 50% 0%,rgba(var(--glow2),.14),transparent 65%),
-      linear-gradient(rgba(var(--glow2),.025) 1px,transparent 1px) 0 0/40px 40px,
-      linear-gradient(90deg,rgba(var(--glow2),.025) 1px,transparent 1px) 0 0/40px 40px,
-      var(--bg);
-    border:14px solid #161b21;
-    border-radius:18px;
-    padding:20px 26px 26px;
+    max-width:1010px;
+    background:linear-gradient(180deg,#111312 0%,#171a18 30%,#101211 100%);
+    border:3px solid #2c302c;
+    border-radius:10px;
+    padding:14px 18px 22px;
     box-shadow:
-      0 0 0 1px #2a333d,
-      0 0 0 4px #0b0e12,
-      0 26px 70px rgba(0,0,0,.85),
-      inset 0 0 0 1px rgba(var(--glow2),.28),
-      inset 0 0 54px rgba(0,0,0,.7);
-  }
-  /* Machined side hardware channel + 3 glowing amber edge LEDs on the right bezel */
-  .tablet-bezel-leds{
-    display:flex !important;
-    flex-direction:column;
-    gap:7px;
-    position:absolute;
-    top:34px;
-    right:-12px;
-    width:9px;
-    padding:5px 2px;
-    background:#090c10;
-    border:1px solid #28303a;
-    border-radius:2px;
-    z-index:80;
-    pointer-events:none;
-  }
-  .tablet-bezel-leds i{
-    display:block;
-    width:100%;
-    height:18px;
-    border-radius:1px;
-    background:linear-gradient(180deg,#ffcf6e,var(--accent));
-    box-shadow:0 0 10px var(--accent), 0 0 4px #fff3c4;
-  }
-  .tablet-bezel-leds i:nth-child(3){
-    opacity:0.65;
-    box-shadow:0 0 6px var(--accent);
+      0 0 0 1px #060706,
+      0 26px 70px rgba(0,0,0,.9),
+      inset 0 1px 0 rgba(255,255,255,.1),
+      inset 0 -18px 36px rgba(255,152,38,.08);
   }
 }
-.tablet-bezel-leds{display:none}
 
-/* ---------- Top UC Command Interface Strip (Mockup #1) ---------- */
+/* ---------- Top Armored Bulkhead Strip (Hardware Switches) ---------- */
 .crt-tag{
-  border-bottom:1px solid var(--line-bright);
-  padding:0 0 12px;
-  margin:0 0 18px;
+  border-bottom:2px solid #242825;
+  padding:0 0 10px;
+  margin:0 0 12px;
   color:var(--ink-dim);
-  letter-spacing:.12em;
-  font-size:10px;
-  align-items:center;
-  gap:12px;
-}
-.crt-tag > span:first-child::before{display:none !important}
-.uc-brand{
-  display:flex;
-  align-items:center;
-  gap:11px;
-  min-width:0;
-}
-.uc-insignia{
-  width:38px;
-  height:38px;
-  flex-shrink:0;
-  color:var(--ink);
-  opacity:0.92;
-}
-.uc-brand-lines{display:flex;flex-direction:column;line-height:1.25;min-width:0}
-.uc-brand-top{
-  font-size:11px;
-  letter-spacing:.2em;
-  color:var(--ink);
-  text-transform:uppercase;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
-.uc-brand-sub{
-  font-size:9px;
-  letter-spacing:.16em;
-  color:var(--ink-dim);
-  text-transform:uppercase;
-}
-.uc-sys-block{
-  display:flex;
-  flex-direction:column;
-  align-items:flex-end;
-  gap:4px;
-}
-.uc-sys-row{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  font-size:9.5px;
   letter-spacing:.14em;
-  color:var(--ink-dim);
-}
-.uc-sys-meter{
-  display:inline-block;
-  width:72px;
-  height:9px;
-  background:repeating-linear-gradient(-55deg,rgba(var(--glow2),.78) 0 4px,transparent 4px 7px);
-  border-right:16px solid rgba(var(--glow2),.18);
-}
-.uc-sys-meta{
-  display:flex;
+  font-size:10px;
   align-items:center;
   gap:10px;
-  font-size:10px;
-  color:var(--ink-dim);
-  letter-spacing:.12em;
 }
-.uc-edge-pips{
-  display:none;
-  align-items:center;
-  gap:3px;
+.crt-tag > span:first-child::before{display:none !important}
+.nost-tag-left{display:flex;align-items:center;gap:9px;min-width:0}
+.nost-led-cluster{display:inline-flex;align-items:center;gap:4px;flex-shrink:0}
+.nost-led-cluster i{
+  display:block;width:9px;height:6px;border-radius:1px;
+  background:linear-gradient(180deg,var(--hw-amber-hi),var(--hw-amber));
+  box-shadow:0 0 7px rgba(255,178,52,.75);
 }
-.uc-edge-pips i{
-  width:5px;
-  height:11px;
-  border-radius:1px;
-  background:linear-gradient(180deg,#ffcf6e,var(--accent));
-  box-shadow:0 0 6px var(--accent);
+.nost-led-cluster i.red{
+  background:linear-gradient(180deg,#ff9488,var(--hw-red));
+  box-shadow:0 0 7px rgba(255,65,48,.75);
 }
-.uc-edge-pips i:last-child{opacity:0.5}
-.crt-tag span.blink{color:var(--accent)}
+.nost-tag-name{
+  font-family:var(--sf-display) !important;
+  font-size:11px;font-weight:700;letter-spacing:.22em;color:#cfd4ce;
+  text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.nost-tag-ver{font-size:9px;color:#788078;letter-spacing:.16em}
 
-/* Crisp blueprint buttons (NO chamfered polygons, NO cream inversion) */
-.ambient-btn,.theme-btn,button.ghost-btn,.add-row button,.ut-tab,.mine-up,.mine-new,.mine-defend{
-  border-radius:2px !important;
-  background:rgba(var(--glow2),.05);
-  border:1px solid var(--line-bright);
-  color:var(--ink);
+/* ---------- Backlit Amber / Steel Mechanical Push-Switches (Mockup #2 lower desk keys) ---------- */
+.ambient-btn,.theme-btn,button.ghost-btn,.add-row button,.ut-tab,.mine-up,.mine-new,.mine-defend,.rules-btn{
+  border-radius:3px !important;
   clip-path:none !important;
-  font-weight:500;
-  letter-spacing:.12em;
-  box-shadow:none !important;
-  transition:border-color .15s,background .15s,color .15s,box-shadow .15s;
+  background:linear-gradient(180deg,#2c302c 0%,#1a1d1b 100%) !important;
+  border:1px solid #444a44 !important;
+  border-bottom:2px solid #0b0c0b !important;
+  color:#d9cca8 !important;
+  font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.15), 0 2px 5px rgba(0,0,0,.6) !important;
+  transition:filter .12s,box-shadow .15s,background .15s,color .15s;
 }
-.ambient-btn:hover,.theme-btn:hover,button.ghost-btn:hover,.add-row button:hover,.ut-tab:hover,
-.ambient-btn.on,.theme-btn.on,.ut-tab.on{
-  background:rgba(var(--glow),.16) !important;
+.ambient-btn:hover,.theme-btn:hover,button.ghost-btn:hover,.add-row button:hover,.ut-tab:hover,.rules-btn:hover,
+.ambient-btn.on,.theme-btn.on,.ut-tab.on,button.ghost-btn.hw-lit{
+  background:linear-gradient(180deg,#fff1bf 0%,#ffb73b 55%,#d47612 100%) !important;
+  border-color:#ffdb80 !important;
+  border-bottom-color:#8a4504 !important;
+  color:#170d02 !important;
+  text-shadow:none !important;
+  box-shadow:0 0 14px rgba(255,178,52,.65), inset 0 1px 0 rgba(255,255,255,.75) !important;
+}
+.add-row button{
+  background:linear-gradient(180deg,rgba(var(--glow),.24),rgba(var(--glow),.1)) !important;
+  border-color:var(--line-bright) !important;
   color:var(--ink) !important;
-  border-color:var(--accent) !important;
-  box-shadow:0 0 12px rgba(var(--glow),.24) !important;
 }
-.comms-ticker{
-  color:var(--ink-dim);
-  border-left:2px solid var(--accent);
-  padding-left:10px;
-  margin:-6px 0 14px;
-  font-size:10.5px;
+.add-row button:hover{
+  background:var(--accent) !important;
+  color:#031208 !important;
 }
-.comms-ticker .comms-ticker-tag{color:var(--accent);font-weight:700}
 
-/* ---------- Main Command Header (Mockup #1: Seamless transparent schematic band) ---------- */
-.header{
-  background:transparent !important;
-  border:0 !important;
-  border-bottom:1px solid var(--line-bright) !important;
-  border-radius:0 !important;
-  box-shadow:none !important;
-  padding:4px 0 18px !important;
-  margin-bottom:18px !important;
-  gap:22px;
-}
-.header::before{display:none !important}
-/* Thick segmented orbital Level Dial (Mockup #1) */
-.ring-wrap{width:96px;height:96px}
-.ring{
-  width:96px;height:96px;
-  filter:none !important;
+/* ---------- Panoramic Nostromo Spaceship Bridge Viewport (Mockup #2 Top Hero!) ---------- */
+.header.bridge-canopy{
+  position:relative;
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:space-between !important;
+  align-items:stretch !important;
+  min-height:232px;
+  padding:14px 16px 12px !important;
+  margin:0 0 14px !important;
+  gap:12px !important;
+  border:3px solid #2b302c !important;
+  border-radius:8px !important;
+  clip-path:none !important;
   background:
-    conic-gradient(
-      from -18deg,
-      var(--accent) 0% calc(var(--pct) * 1%),
-      rgba(var(--glow2),.36) calc(var(--pct) * 1%) calc(min(100, var(--pct) + 22) * 1%),
-      rgba(var(--glow2),.11) calc(min(100, var(--pct) + 22) * 1%) 100%
-    );
-  padding:11px;
-  box-shadow:0 0 0 1px rgba(var(--glow2),.28), 0 0 18px rgba(var(--glow),.15);
+    linear-gradient(180deg,rgba(5,7,6,.48) 0%,rgba(5,7,6,.08) 38%,rgba(6,8,7,.22) 66%,rgba(11,13,12,.95) 100%),
+    url('./assets/bridge-canopy.jpg') center 42% / cover no-repeat,
+    #080a09 !important;
+  box-shadow:inset 0 0 32px rgba(0,0,0,.7), 0 8px 24px rgba(0,0,0,.75) !important;
+  overflow:visible;
 }
-.ring-inner{
-  width:100%;height:100%;
-  background:var(--bg);
-  border:1px solid rgba(var(--glow2),.3);
-  box-shadow:inset 0 0 12px rgba(0,0,0,.75);
+.header.bridge-canopy::before{display:none !important}
+.canopy-hud-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:12px;
+  flex-wrap:wrap;
 }
-.ring-level{color:var(--ink);font-size:22px;letter-spacing:.04em;line-height:1}
-.ring-label{color:var(--ink-dim);font-size:8px;letter-spacing:.1em;margin-top:3px}
-
-.title{
+/* Translucent Nostromo Green-Phosphor Glass HUD Pills floating over the space window */
+.canopy-hud-card{
+  background:linear-gradient(180deg,rgba(3,18,9,.82),rgba(2,12,6,.9));
+  border:1px solid rgba(var(--glow),.55);
+  border-radius:5px;
+  padding:9px 13px;
+  box-shadow:0 0 18px rgba(0,0,0,.65), inset 0 0 12px rgba(var(--glow),.14);
+  backdrop-filter:blur(4px);
+  -webkit-backdrop-filter:blur(4px);
+  max-width:100%;
+}
+.canopy-hud-left{display:flex;align-items:center;gap:11px;min-width:0}
+.nost-emblem{width:34px;height:34px;flex-shrink:0;color:var(--accent);filter:drop-shadow(0 0 6px rgba(var(--glow),.55))}
+.canopy-hud-meta{min-width:0}
+.header.bridge-canopy .title{
+  margin:0;
   color:var(--ink) !important;
-  font-size:clamp(18px,2.5vw,25px) !important;
+  font-size:clamp(14px,2vw,19px) !important;
   letter-spacing:.14em !important;
   line-height:1.15;
+  text-shadow:0 0 10px rgba(var(--glow),.55) !important;
 }
-.header-divider{display:none !important}
-/* Clean un-boxed Rank Subtitle (Mockup #1 — replaces cream pill) */
-.rank-badge{
-  background:transparent !important;
-  color:var(--ink-dim) !important;
-  border:0 !important;
-  border-radius:0 !important;
-  clip-path:none !important;
-  box-shadow:none !important;
-  padding:0 !important;
-  margin:4px 0 6px !important;
-  font-size:12px !important;
-  font-weight:500 !important;
-  letter-spacing:.18em !important;
+.canopy-sys-line{
+  font-size:10px;letter-spacing:.12em;color:var(--ink-dim);text-transform:uppercase;margin-top:2px;
 }
-.rank-badge-lv{color:var(--accent) !important;font-weight:700}
+.canopy-sys-line b{color:var(--accent);font-weight:700}
+.canopy-sys-line.alert b{color:var(--accent-danger);text-shadow:0 0 8px rgba(255,75,58,.7) !important}
+.canopy-hud-right{
+  text-align:left;
+  min-width:220px;
+}
+.canopy-obj-label{
+  font-family:var(--sf-display) !important;
+  font-size:10px;font-weight:700;letter-spacing:.16em;color:var(--ink);text-transform:uppercase;
+}
+.canopy-obj-line{
+  font-size:11.5px;color:var(--ink);margin-top:3px;
+  text-shadow:0 0 8px rgba(var(--glow),.4) !important;
+}
+.canopy-obj-stats{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  margin-top:5px;padding-top:5px;border-top:1px solid rgba(var(--glow),.22);
+  font-size:10.5px;color:var(--ink-dim);
+}
+.canopy-obj-stats b{color:var(--accent2,var(--gold));font-weight:700}
+.canopy-bottom-bar{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  margin-top:auto;
+  padding-top:10px;
+}
+.canopy-chips{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between;
+}
+.canopy-chips .status-chip-row{margin:0;display:flex;flex-wrap:wrap;gap:6px}
 .status-chip,.db-clock{
-  border-radius:2px !important;
-  background:rgba(var(--glow2),.05) !important;
-  border:1px solid var(--line) !important;
+  border-radius:3px !important;
+  background:rgba(3,16,8,.82) !important;
+  border:1px solid rgba(var(--glow),.35) !important;
   border-left:2px solid var(--accent) !important;
 }
-.chip-clock,.db-clock{border-left-color:var(--accent-2) !important}
-.chip-label,.stat-label,.ship-sub,.db-card-sub{color:var(--ink-faint);font-weight:500;letter-spacing:.14em}
-.chip-value{font-weight:500}
-.chip-clock .chip-value,.db-clock-value{color:var(--accent-2) !important}
-
-/* Divided 3-Column Header Stat Readout (Mockup #1) */
-.header-stats{gap:0 !important;align-items:stretch}
-.header-stats .stat{padding:2px 18px;text-align:center}
-.header-stats .stat:first-child{padding-left:0}
-.header-stats .stat:last-child{padding-right:0}
-.header-stats .stat + .stat{border-left:1px solid var(--line-bright)}
-.stat-num{color:var(--ink) !important;font-size:21px !important;letter-spacing:.04em}
-.stat-credits{color:var(--ink) !important}
-.stat-label{font-size:9px !important;margin-top:4px;color:var(--ink-dim)}
-.stat-credits-rate{color:var(--ink-faint);font-size:8.5px;margin-top:3px}
-
-/* XP bar + clean text printed below track (Mockup #1) */
+.chip-label{color:var(--ink-faint);font-size:8px;letter-spacing:.12em}
+.chip-value{color:var(--ink);font-size:11px;font-weight:600}
+.canopy-xp-row{display:flex;align-items:center;gap:10px}
+.canopy-lv-pill{
+  font-family:var(--sf-display) !important;
+  font-size:11px;font-weight:700;letter-spacing:.12em;
+  color:#041208;background:var(--accent);
+  padding:2px 8px;border-radius:2px;white-space:nowrap;
+  box-shadow:0 0 10px rgba(var(--glow),.55);
+}
 .xp-bar-track{
-  border-radius:1px !important;
-  background:rgba(var(--glow2),.07) !important;
-  border:1px solid var(--line-bright) !important;
-  height:10px !important;
-  margin-top:10px;
+  flex:1;
+  border-radius:2px !important;
+  background:rgba(2,12,6,.85) !important;
+  border:1px solid rgba(var(--glow),.45) !important;
+  height:12px !important;
+  margin:0 !important;
   overflow:hidden;
 }
 .xp-bar-fill{
-  background:linear-gradient(90deg,var(--accent-dim),var(--accent) 75%,#ffbe66) !important;
-  box-shadow:0 0 10px rgba(var(--glow),.45) !important;
+  background:repeating-linear-gradient(90deg,var(--accent) 0 6px,rgba(var(--glow),.28) 6px 8px) !important;
+  box-shadow:0 0 12px rgba(var(--glow),.6) !important;
 }
 .xp-meta-line{
-  margin-top:6px;
-  font-size:10.5px;
-  letter-spacing:.06em;
+  font-size:10px;letter-spacing:.08em;color:var(--ink-dim);white-space:nowrap;
+  text-shadow:0 0 6px rgba(var(--glow),.35) !important;
+}
+.comms-ticker{
   color:var(--ink-dim);
+  border-left:2px solid var(--hw-amber);
+  padding:2px 0 2px 9px;
+  margin:0 0 12px;
+  font-size:10.5px;
+  background:rgba(3,14,7,.55);
 }
-.xp-meta-line .xp-mult{color:var(--accent-2)}
+.comms-ticker .comms-ticker-tag{color:var(--hw-amber);font-weight:700}
 
-/* ---------- Ship Status Telemetry Block (Mockup #1 ice-white segmented gauges) ---------- */
-.ship-panel{
-  background:transparent !important;
-  border:0 !important;
-  border-top:1px solid var(--line) !important;
-  border-bottom:1px solid var(--line-bright) !important;
-  border-radius:0 !important;
-  box-shadow:none !important;
-  padding:14px 0 16px !important;
-  margin-bottom:14px !important;
+/* ---------- Physical Weathered-Steel CRT Monitor Housings (Mockup #2) ---------- */
+:is(.panel,.side-panel,.db-stack){
+  position:relative;
+  border:2px solid var(--hw-rim) !important;
+  border-bottom:3px solid #090a09 !important;
+  border-radius:8px !important;
+  clip-path:none !important;
+  background:linear-gradient(180deg,var(--hw-metal-hi) 0%,var(--hw-metal) 14%,var(--hw-metal-lo) 92%,#090a09 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.14),
+    inset 0 -2px 4px rgba(0,0,0,.85),
+    0 10px 24px rgba(0,0,0,.78) !important;
+  padding:20px 10px 18px !important;
 }
-.ship-panel .panel-head{
-  border-bottom:1px solid var(--line) !important;
-  padding-bottom:8px;
-  margin-bottom:14px;
+/* Glowing warm amber & crimson LED status row embedded along top steel monitor bezel */
+:is(.panel,.side-panel,.db-stack)::before{
+  content:'';
+  position:absolute;
+  top:6px;
+  left:14px;
+  right:14px;
+  height:5px;
+  pointer-events:none;
+  background:
+    linear-gradient(90deg,
+      #ffcf66 0 14px, transparent 14px 20px,
+      #ff9824 20px 28px, transparent 28px 34px,
+      #ff4433 34px 40px, transparent 40px calc(100% - 26px),
+      #ffbe4f calc(100% - 26px) calc(100% - 10px), transparent calc(100% - 10px) calc(100% - 6px),
+      var(--accent) calc(100% - 6px) 100%);
+  filter:drop-shadow(0 0 4px rgba(255,175,55,.65));
+  opacity:0.92;
+}
+/* Lower CRT console warm glowing mechanical key indicator strip */
+.panel::after{
+  content:'' !important;
+  display:block !important;
+  position:absolute !important;
+  bottom:5px !important;
+  top:auto !important;
+  left:14px !important;
+  right:14px !important;
+  width:auto !important;
+  height:5px !important;
+  border:0 !important;
+  pointer-events:none;
+  background:
+    linear-gradient(90deg,
+      rgba(255,186,66,.85) 0 12px, transparent 12px 17px,
+      rgba(255,186,66,.85) 17px 29px, transparent 29px 34px,
+      rgba(255,70,50,.85) 34px 42px, transparent 42px calc(100% - 34px),
+      rgba(255,186,66,.55) calc(100% - 34px) calc(100% - 18px), transparent calc(100% - 18px) calc(100% - 12px),
+      rgba(255,186,66,.85) calc(100% - 12px) 100%);
+  filter:drop-shadow(0 0 4px rgba(255,175,55,.55));
+}
+
+/* Recessed Curved Phosphor CRT Glass Tube inside every monitor */
+.crt-glass{
+  position:relative;
+  border-radius:11px;
+  border:3px solid #070908;
+  padding:13px 14px 11px;
+  background:
+    repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px),
+    radial-gradient(ellipse 95% 75% at 50% 35%,color-mix(in srgb,var(--panel-hi) 92%,rgba(var(--glow),.14)) 0%,var(--panel) 65%,#010603 100%);
+  box-shadow:
+    inset 0 0 26px rgba(0,0,0,.92),
+    inset 0 0 12px rgba(var(--glow),.18),
+    0 1px 0 rgba(255,255,255,.08);
+  overflow:hidden;
+}
+.crt-glass *{text-shadow:0 0 7px rgba(var(--glow),.32)}
+.crt-glass .task-del,.crt-glass .task-edit-btn,.crt-glass input{text-shadow:none}
+
+/* CRT Monitor Headers & Segmented Phosphor Status Footers (Mockup #2) */
+.panel-head{
+  position:relative;
+  padding:0 0 8px 0;
+  margin-bottom:8px;
+  border-bottom:1px solid rgba(var(--glow),.34) !important;
+}
+.panel-head::before{display:none !important}
+.panel-name{
+  color:var(--ink) !important;
+  font-weight:700;
+  letter-spacing:.14em;
+  font-size:13px;
+  text-transform:uppercase;
+  text-shadow:0 0 10px rgba(var(--glow),.55) !important;
+}
+.panel-count{
+  color:var(--accent);
+  font-weight:700;
+  font-size:11px;
+  border:1px solid rgba(var(--glow),.45);
+  padding:1px 6px;
+  border-radius:2px;
+  background:rgba(var(--glow),.09);
+}
+
+/* Ship Status CRT Center Monitor + Wireframe Starship Schematic */
+.ship-panel{margin-bottom:14px !important}
+.ship-wireframe-wrap{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:4px 0 8px;
+  margin-bottom:8px;
+  border-bottom:1px dashed rgba(var(--glow),.24);
+}
+.ship-wireframe{
+  width:min(260px,78%);
+  height:auto;
+  color:var(--accent);
+  filter:drop-shadow(0 0 6px rgba(var(--glow),.55));
 }
 .ship-grid{
   display:grid !important;
-  grid-template-columns:repeat(4,minmax(0,1fr)) !important;
-  gap:10px 0 !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  gap:8px 18px !important;
 }
-@media (max-width: 900px){
-  .ship-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
-}
-@media (max-width: 480px){
-  .ship-grid{grid-template-columns:1fr !important}
-}
-.ship-row{
-  padding:2px 12px !important;
-  border-right:1px solid rgba(var(--glow2),.18);
-}
-.ship-row:nth-child(4n){border-right:0}
-@media (max-width: 900px){
-  .ship-row:nth-child(4n){border-right:1px solid rgba(var(--glow2),.18)}
-  .ship-row:nth-child(2n){border-right:0}
-}
-@media (max-width: 480px){.ship-row{border-right:0;padding:2px 0 !important}}
+@media (max-width: 520px){.ship-grid{grid-template-columns:1fr !important}}
+.ship-row{padding:2px 0 !important;border-right:0}
 .ship-row-track,.def-bar .trk,.ut-rep-track{
-  border-radius:1px !important;
-  background:rgba(var(--glow2),.08) !important;
-  border:1px solid var(--line-bright) !important;
-  height:9px !important;
+  border-radius:2px !important;
+  background:rgba(0,0,0,.55) !important;
+  border:1px solid rgba(var(--glow),.45) !important;
+  height:10px !important;
 }
 .ship-row-fill{
-  background:linear-gradient(90deg,rgba(var(--glow2),.72),#d8ecf8) !important;
+  background:repeating-linear-gradient(90deg,var(--accent) 0 5px,rgba(var(--glow),.22) 5px 7px) !important;
+  box-shadow:0 0 8px rgba(var(--glow),.45);
 }
-.ship-row-fill.alert{background:var(--accent-danger) !important}
-.ship-row-value{color:var(--ink) !important;font-weight:500;font-size:11px}
-.ship-row-label{color:var(--ink-dim);font-weight:500;font-size:10px;letter-spacing:.1em}
-.ship-name{color:var(--ink) !important;font-size:12px !important;letter-spacing:.16em}
+.ship-row-fill.alert{background:var(--accent-danger) !important;box-shadow:0 0 8px rgba(255,75,58,.6)}
+.ship-row-value{color:var(--ink) !important;font-weight:700;font-size:11px}
+.ship-row-label{color:var(--ink-dim);font-weight:600;font-size:10.5px;letter-spacing:.1em}
 
-/* ---------- Cycle Bar (Mockup #1 thin schematic frame) ---------- */
-.week-bar{
-  background:rgba(var(--glow2),.03) !important;
-  border:1px solid var(--line-bright) !important;
-  border-radius:2px !important;
-  padding:9px 14px !important;
-  margin-bottom:16px !important;
-}
-
-/* ---------- Task Category Cards (Mockup #1 blueprint wireframes + orange vertical tabs + ☒ boxes) ---------- */
+/* Task Rows & Glowing Phosphor Checkboxes inside CRT Monitors */
 .grid{gap:14px}
-.panel{padding:15px 16px 13px}
-.panel::after{display:none !important}
-.panel-head{
-  position:relative;
-  padding:0 0 9px 13px;
-  margin-bottom:8px;
-  border-bottom:1px solid var(--line) !important;
-}
-.panel-head::before{
-  content:'';
-  position:absolute;
-  left:0;
-  top:0;
-  bottom:9px;
-  width:4px;
-  border-radius:1px;
-  background:var(--accent);
-  box-shadow:0 0 10px rgba(var(--glow),.55);
-}
-.panel-name{color:var(--ink) !important;font-weight:700;letter-spacing:.14em;font-size:12px}
-.panel-count{color:var(--ink-dim);font-weight:500;font-size:11px}
-.task-row{border-top:1px solid rgba(var(--glow2),.09) !important;padding:7px 0;gap:10px}
-.task-text{font-size:12.5px;font-weight:400;color:var(--ink);line-height:1.45}
-.task-text.done{opacity:.48}
-/* Crisp outlined square checkbox with glowing X cross when checked (Mockup #1 Prayer Team) */
+.task-row{border-top:1px dashed rgba(var(--glow),.16) !important;padding:7px 0;gap:10px}
+.task-text{font-size:13px;font-weight:400;color:var(--ink);line-height:1.4}
+.task-text.done{opacity:.52}
 .task-check{
-  width:16px !important;
-  height:16px !important;
-  border-radius:2px !important;
-  clip-path:none !important;
-  border:1.5px solid rgba(var(--glow2),.65) !important;
-  background:rgba(0,0,0,.35) !important;
-  position:relative;
-  flex-shrink:0;
+  width:17px !important;height:17px !important;
+  border-radius:2px !important;clip-path:none !important;
+  border:1.5px solid var(--accent) !important;
+  background:rgba(var(--glow),.06) !important;
+  box-shadow:0 0 6px rgba(var(--glow),.25);
+  position:relative;flex-shrink:0;
 }
-.task-check:hover{border-color:var(--accent) !important}
 .task-check.done{
-  background:rgba(var(--glow2),.14) !important;
-  border-color:var(--ink) !important;
-  box-shadow:0 0 8px rgba(var(--glow2),.25) !important;
-  opacity:1 !important;
+  background:var(--accent) !important;
+  border-color:var(--accent) !important;
+  box-shadow:0 0 10px rgba(var(--glow),.7) !important;
 }
-.task-check.done::before,
+.task-check.done::before{display:none !important}
 .task-check.done::after{
-  content:'' !important;
-  position:absolute !important;
-  top:50% !important;
-  left:50% !important;
-  width:10px !important;
-  height:1.8px !important;
-  border:0 !important;
-  background:var(--ink) !important;
-  transform-origin:center !important;
+  content:'' !important;position:absolute !important;
+  left:5px !important;top:1px !important;width:4px !important;height:9px !important;
+  border:solid #031208 !important;border-width:0 2px 2px 0 !important;
+  background:transparent !important;transform:rotate(45deg) !important;
 }
-.task-check.done::before{transform:translate(-50%,-50%) rotate(45deg) !important}
-.task-check.done::after{transform:translate(-50%,-50%) rotate(-45deg) !important}
+
+/* Segmented CRT Monitor Footer Bar (e.g. "HABITAT STABLE" / "ALL SYSTEMS NOMINAL") */
+.crt-status-foot{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-top:10px;
+  padding-top:8px;
+  border-top:1px solid rgba(var(--glow),.25);
+  font-size:9.5px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--ink-dim);
+}
+.crt-seg-track{
+  flex:1;
+  height:8px;
+  border:1px solid rgba(var(--glow),.45);
+  background:rgba(0,0,0,.5);
+  overflow:hidden;
+}
+.crt-seg-fill{
+  display:block;
+  height:100%;
+  background:repeating-linear-gradient(90deg,var(--accent) 0 4px,transparent 4px 6px);
+  box-shadow:0 0 8px rgba(var(--glow),.55);
+}
+.crt-status-foot b{color:var(--accent);font-weight:700;white-space:nowrap}
 
 .add-row input,.task-edit-input,.cat-edit-input,input[type=text],input[type=number],textarea,select{
   border-radius:2px !important;
-  background:rgba(0,0,0,.42) !important;
-  border:1px solid var(--line-bright) !important;
+  background:rgba(0,0,0,.55) !important;
+  border:1px solid rgba(var(--glow),.38) !important;
   color:var(--ink) !important;
 }
 .add-row input:focus,.task-edit-input:focus,input:focus,textarea:focus{
   border-color:var(--accent) !important;
-  box-shadow:0 0 0 1px rgba(var(--glow),.3) !important;
+  box-shadow:0 0 10px rgba(var(--glow),.35) !important;
   outline:none;
 }
 
-/* ---------- Side Telemetry & Database Rail (Mockup #1 glowing orange-tab nav) ---------- */
-.side-label,.db-label{color:var(--ink-dim) !important;font-size:8.5px !important;letter-spacing:.16em !important}
+/* Cycle Hardware Console Bar */
+.week-bar{
+  background:linear-gradient(180deg,#202320,#121413) !important;
+  border:2px solid #343934 !important;
+  border-radius:6px !important;
+  padding:10px 14px !important;
+  margin-bottom:14px !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1), 0 6px 16px rgba(0,0,0,.6) !important;
+}
+.week-bar-left{color:#d0d8ce;font-size:11.5px}
+.week-bar-left b{color:var(--accent)}
+
+/* ---------- Flanking CRT Telemetry Monitors & Databases ---------- */
+.side-label,.db-label{color:var(--ink) !important;font-size:9px !important;letter-spacing:.14em !important}
 .db-label{
-  background:rgba(var(--glow2),.08) !important;
-  color:var(--ink) !important;
-  border-bottom:1px solid var(--line-bright);
-  padding:5px 8px !important;
-  margin:-8px -8px 8px !important;
-  font-weight:700;
-  text-align:left;
-}
-.db-btn,.dock-btn{
-  border-radius:2px !important;
-  border:1px solid var(--line) !important;
-  color:var(--ink-dim);
-  background:rgba(0,0,0,.22);
-  box-shadow:none !important;
-  font-weight:500;
-  position:relative;
-}
-.db-btn:hover,.dock-btn:hover{
   background:rgba(var(--glow),.12) !important;
   color:var(--ink) !important;
-  border-color:var(--accent) !important;
-  box-shadow:inset 3px 0 0 var(--accent), 0 0 12px rgba(var(--glow),.2) !important;
+  border:1px solid rgba(var(--glow),.35);
+  border-radius:3px;
+  padding:4px 7px !important;
+  margin:0 0 8px !important;
+  font-weight:700;
+  text-align:center;
+  text-shadow:0 0 8px rgba(var(--glow),.45) !important;
+}
+.db-btn,.dock-btn{
+  border-radius:4px !important;
+  border:1px solid rgba(var(--glow),.3) !important;
+  color:var(--ink-dim);
+  background:radial-gradient(ellipse at 50% 40%,var(--panel-hi),var(--panel)) !important;
+  box-shadow:inset 0 0 12px rgba(0,0,0,.65) !important;
+  font-weight:600;
+}
+.db-btn:hover,.dock-btn:hover{
+  background:linear-gradient(180deg,#ffe8a8,#ffa629) !important;
+  color:#170d02 !important;
+  border-color:#ffdb80 !important;
+  box-shadow:0 0 14px rgba(255,175,55,.65) !important;
   transform:none !important;
 }
+.db-btn:hover svg,.db-btn:hover .db-btn-count,.db-btn:hover .db-btn-name{color:#170d02 !important}
 .db-btn-name,.dock-btn-name{font-size:8.5px !important;letter-spacing:.12em}
-.pip-window{border-radius:2px;border:1px solid var(--line-bright);background:#02060b}
+.pip-window{
+  border-radius:8px !important;
+  border:2px solid #060807 !important;
+  background:#020905 !important;
+  box-shadow:inset 0 0 18px rgba(0,0,0,.9), 0 0 0 1px rgba(var(--glow),.28);
+}
 .pip-label{
   top:0 !important;left:0 !important;max-width:100%;box-sizing:border-box;
-  padding:3px 6px !important;font-size:8.5px !important;letter-spacing:.1em !important;
+  padding:2px 6px !important;font-size:8.5px !important;letter-spacing:.08em !important;
   white-space:nowrap;overflow:hidden;text-overflow:clip;
-  background:rgba(4,9,16,.88) !important;
-  border-right:1px solid var(--line-bright);
-  border-bottom:1px solid var(--line-bright);
-  border-left:3px solid var(--accent);
-  color:var(--ink) !important;border-radius:0 !important;font-weight:700;
+  background:rgba(3,18,9,.9) !important;
+  border-right:1px solid rgba(var(--glow),.45);
+  border-bottom:1px solid rgba(var(--glow),.45);
+  color:var(--accent) !important;border-radius:0 0 4px 0 !important;font-weight:700;
 }
-.side-readout{border-top:1px solid var(--line) !important;color:var(--ink-dim)}
+.side-readout{border-top:1px solid rgba(var(--glow),.22) !important;color:var(--ink-dim);padding-top:6px}
 .pg-error{font-weight:700}
-.eq-bar{background:linear-gradient(180deg,#d8ecf8,var(--accent-2)) !important;opacity:.85}
+.eq-bar{background:linear-gradient(180deg,#aaffbf,var(--accent)) !important;opacity:.9}
 .tele-stack{gap:12px}
 
-/* ---------- Modals ---------- */
-.db-overlay,.def-overlay,.discovery-overlay{background:rgba(2,5,10,.78) !important;backdrop-filter:blur(7px) saturate(.9);-webkit-backdrop-filter:blur(7px) saturate(.9)}
-.db-card,.def-card,.discovery-card{
-  background:linear-gradient(180deg,rgba(12,24,38,.96),rgba(4,9,16,.98)) !important;
-  padding-top:26px !important;
+/* ---------- Modals (Recessed Nostromo CRT Terminal Dialogs) ---------- */
+.db-overlay,.def-overlay,.discovery-overlay{background:rgba(3,6,4,.82) !important;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+:is(.db-card,.def-card,.discovery-card,.mine-panel,.col-card,.ut-item,.ut-detail,.theme-panel,.mix-panel){
+  border:2px solid var(--hw-rim) !important;
+  border-radius:8px !important;
+  clip-path:none !important;
+  background:
+    repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px),
+    radial-gradient(ellipse at 50% 25%,var(--panel-hi),var(--panel) 72%,#020804 100%) !important;
+  box-shadow:0 16px 44px rgba(0,0,0,.88), inset 0 0 28px rgba(0,0,0,.82), inset 0 0 12px rgba(var(--glow),.15) !important;
 }
+.db-card,.def-card,.discovery-card{padding-top:26px !important}
 .db-card::before,.discovery-card::before{
-  inset:auto !important;top:16px !important;left:0 !important;right:auto !important;bottom:auto !important;
-  width:4px !important;height:34px !important;border:0 !important;
-  background:var(--accent) !important;
-  box-shadow:0 0 12px rgba(var(--glow),.6) !important;
+  inset:auto !important;top:6px !important;left:16px !important;right:16px !important;width:auto !important;height:4px !important;border:0 !important;
+  background:linear-gradient(90deg,var(--hw-amber) 0 24px,transparent 24px 30px,var(--hw-red) 30px 38px,transparent 38px 100%) !important;
+  box-shadow:none !important;
 }
-.db-card-title{color:var(--ink) !important;font-size:14px !important;letter-spacing:.16em}
-.db-card-head{border-bottom:1px solid var(--line);padding-bottom:12px}
+.db-card-title{color:var(--ink) !important;font-size:15px !important;letter-spacing:.14em;text-shadow:0 0 10px rgba(var(--glow),.5) !important}
+.db-card-head{border-bottom:1px solid rgba(var(--glow),.3);padding-bottom:12px}
 .db-card-head svg{color:var(--accent)}
-.modal-close{color:var(--ink-dim);font-size:20px;border-radius:2px}
-.modal-close:hover{color:var(--sf-dark);background:var(--accent)}
-.discovery-name{color:var(--ink);letter-spacing:.14em;font-size:16px !important}
-.discovery-tag{color:var(--accent);font-weight:700;letter-spacing:.2em}
+.modal-close{color:var(--ink-dim);font-size:20px;border-radius:3px}
+.modal-close:hover{color:#170d02;background:var(--hw-amber)}
+.discovery-name{color:var(--ink);letter-spacing:.14em;font-size:16px !important;text-shadow:0 0 10px rgba(var(--glow),.5) !important}
+.discovery-tag{color:var(--hw-amber);font-weight:700;letter-spacing:.2em}
 .discovery-visual svg{filter:none !important}
-.discovery-card{box-shadow:0 0 36px rgba(0,0,0,.6) !important;padding-top:28px !important}
+.discovery-card{padding-top:28px !important}
 #hullPanel .hull-window{aspect-ratio:1/1;display:flex;align-items:flex-end;padding:0 8px 8px;box-sizing:border-box}
 #hullPanel .eq-bars{width:100%;height:62%;gap:3px}
 #hullPanel .pg-gap{margin:5px 0 3px}
 #hullPanel.side-panel{min-height:196px}
 .db-card-scroll,.col-scroll{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .db-overlay.fx-in,.discovery-overlay.fx-in,.cond-overlay.fx-in,.def-overlay.fx-in{animation:none !important;clip-path:none !important}
-.db-overlay,.discovery-overlay,.cond-overlay,.def-overlay{backdrop-filter:blur(7px) saturate(.9) !important;-webkit-backdrop-filter:blur(7px) saturate(.9) !important}
+.db-overlay,.discovery-overlay,.cond-overlay,.def-overlay{backdrop-filter:blur(7px) !important;-webkit-backdrop-filter:blur(7px) !important}
 .db-overlay::after,.discovery-overlay::after,.cond-overlay::after,.def-overlay::after,.fx-scan-run::after,.theme-panel::after,.mix-panel::after{animation:none !important;display:none !important}
 #powerGridPanel,#powerGridPanel *,#colonyPanel,#colonyPanel *,#hullPanel,#hullPanel *,#stationStatusPanel,#stationStatusPanel *{cursor:var(--cursor-pointer,pointer) !important}
-#colonyPanel:hover .pip-window,#hullPanel:hover .pip-window,#powerGridPanel:hover .pip-window{border-color:var(--accent)}
-#colonyPanel.pg-fault:hover .pip-window,#powerGridPanel.pg-fault:hover .pip-window{border-color:var(--accent-danger)}
-#hullPanel.hull-foul:hover .pip-window{border-color:var(--gold)}
-#stationStatusPanel:hover{--line-bright:var(--accent)}
+#colonyPanel:hover .pip-window,#hullPanel:hover .pip-window,#powerGridPanel:hover .pip-window{border-color:var(--accent) !important}
+#colonyPanel.pg-fault:hover .pip-window,#powerGridPanel.pg-fault:hover .pip-window{border-color:var(--accent-danger) !important}
+#hullPanel.hull-foul:hover .pip-window{border-color:var(--gold) !important}
+#stationStatusPanel:hover{border-color:var(--hw-amber) !important}
 #powerGridPanel .pip-window,#colonyPanel .pip-window,#hullPanel .pip-window{transition:border-color .15s ease}
 #powerGridPanel.pg-fault,#colonyPanel.pg-fault,#hullPanel.hull-foul{animation:none !important}
 #hullPanel.hull-foul .eq-bar{background:linear-gradient(180deg,#ff6a58,#ff3a28) !important;opacity:1}
 #hullPanel.hull-foul .eq-bars{animation:hullBarsFlash .8s ease-in-out infinite;will-change:opacity}
 @keyframes hullBarsFlash{0%,100%{opacity:1}50%{opacity:.22}}
 @media (prefers-reduced-motion:reduce){#hullPanel.hull-foul .eq-bars{animation:none}}
-.status-chip-row .chip-sector{align-items:flex-start;text-align:left}
-.header-right .ship-clock-chip{display:none !important}
-.side-panel{position:relative;overflow:visible}
-#powerGridPanel.pg-fault::after,#colonyPanel.pg-fault::after{border-radius:2px}
-#powerGridPanel.pg-fault,#colonyPanel.pg-fault{--line-bright:var(--accent-danger);--line:var(--accent-danger)}
-#powerGridPanel.pg-fault::after,#colonyPanel.pg-fault::after{content:'';position:absolute;inset:0;pointer-events:none;background:rgba(255,75,62,.3);animation:sfFaultFlash 1.1s ease-in-out infinite}
+:is(.side-panel,.db-stack){
+  padding:16px 9px 12px !important;
+}
+#powerGridPanel.pg-fault::after,#colonyPanel.pg-fault::after{border-radius:6px}
+#powerGridPanel.pg-fault,#colonyPanel.pg-fault{--hw-rim:var(--accent-danger);border-color:var(--accent-danger) !important}
+#powerGridPanel.pg-fault::after,#colonyPanel.pg-fault::after{content:'';position:absolute;inset:0;pointer-events:none;background:rgba(255,65,48,.26);animation:sfFaultFlash 1.1s ease-in-out infinite}
 @keyframes sfFaultFlash{0%,100%{opacity:.05}50%{opacity:1}}
 @media (prefers-reduced-motion:reduce){#powerGridPanel.pg-fault::after,#colonyPanel.pg-fault::after{animation:none;opacity:.5}}
-.swatch{border-radius:2px;border:1px solid var(--line)}
-.swatch.active{border-color:var(--accent);background:rgba(var(--glow),.14);box-shadow:inset 3px 0 0 var(--accent)}
-.swatch-dot{border-radius:1px}
+.swatch{border-radius:3px;border:1px solid rgba(var(--glow),.3);background:rgba(0,0,0,.4)}
+.swatch.active{border-color:var(--hw-amber);background:rgba(255,182,59,.14);box-shadow:inset 3px 0 0 var(--hw-amber)}
+.swatch-dot{border-radius:2px}
 .theme-panel-title,.theme-hint{letter-spacing:.14em;font-weight:600}
-::-webkit-scrollbar-thumb{border-radius:1px;background:var(--line-bright)}
-::-webkit-scrollbar-thumb:hover{background:var(--accent)}
-.loading{letter-spacing:.3em;color:var(--ink-dim)}
+::-webkit-scrollbar-thumb{border-radius:2px;background:#3a423b}
+::-webkit-scrollbar-thumb:hover{background:var(--hw-amber)}
+.loading{letter-spacing:.3em;color:var(--ink)}
 .chip-clock-narrow,.db-clock{display:none !important}
 .ship-head{flex-wrap:wrap;row-gap:8px}
-.ship-head-right{gap:16px;flex-wrap:wrap;justify-content:flex-end}
-.ship-time{display:flex;flex-direction:column;justify-content:center;gap:1px;padding:2px 0 2px 14px;margin-left:2px;border-left:1px solid var(--line-bright);line-height:1;min-width:92px}
-.ship-time-label{font-size:8px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--ink-faint)}
-.ship-time-value{font-size:14px;font-weight:700;letter-spacing:.06em;color:var(--accent-2);white-space:nowrap}
+.ship-head-right{gap:14px;flex-wrap:wrap;justify-content:flex-end}
+.ship-time{display:flex;flex-direction:column;justify-content:center;gap:1px;padding:2px 0 2px 12px;margin-left:2px;border-left:1px solid rgba(var(--glow),.35);line-height:1;min-width:92px}
+.ship-time-label{font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint)}
+.ship-time-value{font-size:14px;font-weight:700;letter-spacing:.06em;color:var(--accent);white-space:nowrap}
 @media (max-width:560px){.ship-time{display:flex !important;border-left:0;padding-left:0;flex-direction:row;align-items:baseline;gap:8px}}
-@media (max-width:700px){.panel{padding:14px 13px 12px}}
 @media (max-width:600px){.title{white-space:normal !important;line-height:1.2}}
 /* ===== 8-bit additions: Alien Life habitat, surveys, bounty hunt ===== */
 body .px-font, body .px-font *{font-family:'Press Start 2P',ui-monospace,monospace !important;letter-spacing:0 !important}
@@ -2737,39 +2757,11 @@ button:disabled,button:disabled *,[disabled],[disabled] *,.cond-tile.locked,.con
 }
 
 /* =====================================================================
-   MOCKUP #1 — ORBITAL HORIZON WATERMARK + 4-TAB IPHONE COCKPIT
+   MOCKUP #2 — NOSTROMO BACKLIT HARDWARE SWITCH BAR + 4-TAB IPHONE UI
    ===================================================================== */
-.orbital-watermark {
-  position: fixed;
-  right: -28px;
-  bottom: -16px;
-  width: min(390px, 78vw);
-  height: auto;
-  color: var(--accent-2);
-  opacity: 0.36;
-  pointer-events: none;
-  z-index: 0;
-}
-.orbital-motto {
-  position: fixed;
-  right: 18px;
-  bottom: 18px;
-  font-size: 8.5px;
-  line-height: 1.5;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  text-align: right;
-  color: var(--ink-dim);
-  opacity: 0.45;
-  pointer-events: none;
-  z-index: 0;
-}
-@media (max-width: 1359px) {
-  .orbital-watermark { bottom: 48px; opacity: 0.28; }
-  .orbital-motto { display: none; }
-}
+.orbital-watermark, .orbital-motto { display: none !important; }
 
-/* Desktop keeps classic flanking sidebars and hides mobile-only chrome */
+/* Desktop keeps classic flanking CRT sidebars and hides mobile-only chrome */
 .mob-tabbar, .mob-page-head, .mob-alert-strip, .mob-db-shortcuts, .mob-systems-view {
   display: none;
 }
@@ -2846,7 +2838,7 @@ button:disabled,button:disabled *,[disabled],[disabled] *,.cond-tile.locked,.con
     white-space: nowrap;
   }
 
-  /* Apple-HIG 4-Tab Frosted Bottom Bar */
+  /* Nostromo Backlit Amber Mechanical Hardware Switch Bar (Mockup #2) */
   .mob-tabbar {
     position: fixed;
     bottom: 0;
@@ -2855,12 +2847,11 @@ button:disabled,button:disabled *,[disabled],[disabled] *,.cond-tile.locked,.con
     z-index: 90;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 2px;
-    background: color-mix(in srgb, var(--panel) 90%, #000);
-    backdrop-filter: blur(18px) saturate(1.2);
-    -webkit-backdrop-filter: blur(18px) saturate(1.2);
-    border-top: 1px solid var(--line-bright);
-    padding: 4px max(6px, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
+    gap: 6px;
+    background: linear-gradient(180deg, #212522 0%, #111312 100%);
+    border-top: 2px solid #3c423d;
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    padding: 7px max(8px, env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
   }
   .mob-tab-btn {
     position: relative;
@@ -2869,35 +2860,34 @@ button:disabled,button:disabled *,[disabled],[disabled] *,.cond-tile.locked,.con
     align-items: center;
     justify-content: center;
     gap: 3px;
-    min-height: 48px;
-    padding: 4px 2px;
-    background: transparent;
-    border: 0;
-    color: var(--ink-faint);
-    font-size: 9.5px;
-    font-weight: 600;
+    min-height: 46px;
+    padding: 5px 4px;
+    background: linear-gradient(180deg, #2b302c 0%, #181b19 100%);
+    border: 1px solid #3e443e;
+    border-bottom: 2px solid #090a09;
+    border-radius: 4px;
+    color: #9ba89a;
+    font-size: 9px;
+    font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     cursor: pointer;
-    transition: color 0.15s ease;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 2px 5px rgba(0, 0, 0, 0.6);
+    transition: background 0.15s, color 0.15s, box-shadow 0.15s;
   }
-  .mob-tab-btn svg { width: 21px; height: 21px; stroke-width: 1.7; }
-  .mob-tab-btn.active { color: var(--accent); }
-  .mob-tab-btn.active::before {
-    content: '';
-    position: absolute;
-    top: -4px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 34px;
-    height: 2.5px;
-    background: var(--accent);
-    box-shadow: 0 0 8px var(--accent);
+  .mob-tab-btn svg { width: 19px; height: 19px; stroke-width: 1.9; }
+  .mob-tab-btn.active {
+    background: linear-gradient(180deg, #fff0ba 0%, #ffb73b 58%, #cc6d10 100%);
+    border-color: #ffe08a;
+    border-bottom-color: #7c3f05;
+    color: #160c02;
+    box-shadow: 0 0 16px rgba(255, 178, 52, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.8);
   }
+  .mob-tab-btn.active::before { display: none; }
   .mob-tab-dot {
     position: absolute;
-    top: 5px;
-    right: calc(50% - 17px);
+    top: 4px;
+    right: 6px;
     width: 7px;
     height: 7px;
     border-radius: 50%;
@@ -3259,53 +3249,44 @@ button:disabled,button:disabled *,[disabled],[disabled] *,.cond-tile.locked,.con
 
 /* Crisp iPhone Portrait Proportions (<= 680px) */
 @media (max-width: 680px) {
-  .uc-insignia { width: 30px; height: 30px; }
-  .uc-brand-top { font-size: 9.5px; letter-spacing: 0.14em; }
-  .uc-brand-sub { font-size: 7.5px; letter-spacing: 0.12em; }
-  .uc-sys-row, .uc-sys-meta { display: none !important; }
-  .uc-edge-pips { display: inline-flex; }
-  .crt-tag { padding-bottom: 9px; margin-bottom: 12px; }
-  .crt-tag .mob-hide-lbl { display: none; }
-  .header {
-    display: grid !important;
-    grid-template-columns: 74px minmax(0, 1fr);
-    align-items: center;
-    padding: 4px 0 14px !important;
-    gap: 10px 14px !important;
-    margin-bottom: 12px !important;
+  .crt-tag { padding-bottom: 8px; margin-bottom: 10px; }
+  .crt-tag .mob-hide-lbl, .nost-tag-ver { display: none; }
+  .header.bridge-canopy {
+    min-height: 208px;
+    padding: 8px 9px 9px !important;
+    gap: 10px !important;
+    margin-bottom: 10px !important;
+    background-position: center 48% !important;
   }
-  .ring-wrap, .ring { width: 74px !important; height: 74px !important; }
-  .ring { padding: 8px !important; }
-  .ring-level { font-size: 16px !important; }
-  .ring-label { font-size: 7.5px !important; }
-  .header-mid { min-width: 0; }
-  .header-mid .status-chip-row { display: none !important; }
-  .header-mid .xp-bar-track { margin-top: 8px !important; }
-  .xp-meta-line { font-size: 9.5px; }
-  .header-right {
-    grid-column: 1 / -1;
-    width: 100%;
-    align-items: stretch !important;
-    border-top: 1px solid var(--line);
-    padding-top: 10px;
+  .canopy-hud-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
+    gap: 6px;
+    align-items: start;
   }
-  .header-right .ship-clock-chip { display: none !important; }
-  .header-stats {
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    width: 100%;
+  .canopy-hud-card {
+    width: auto;
+    min-width: 0;
+    padding: 6px 8px;
+    background: linear-gradient(180deg, rgba(3,18,9,.72), rgba(2,12,6,.82));
   }
-  .header-stats .stat {
-    padding: 2px 6px !important;
-    text-align: center;
-  }
-  .stat-num { font-size: 18px !important; }
-  .stat-label { font-size: 8.5px !important; }
+  .nost-emblem { display: none; }
+  .header.bridge-canopy .title { font-size: 11.5px !important; letter-spacing: 0.08em !important; }
+  .canopy-sys-line { font-size: 8px; letter-spacing: 0.06em; }
+  .canopy-obj-label { font-size: 8px; letter-spacing: 0.1em; }
+  .canopy-obj-line { font-size: 9.5px; margin-top: 2px; }
+  .canopy-obj-stats { font-size: 8.5px; gap: 6px; margin-top: 4px; padding-top: 4px; }
+  .canopy-chips .status-chip-row { display: none !important; }
+  .canopy-bottom-bar { padding-top: 56px; }
+  .canopy-xp-row { gap: 7px; }
+  .xp-meta-line { font-size: 9px; }
+  .panel { padding: 18px 8px 16px !important; }
+  .crt-glass { padding: 11px 11px 9px; }
   .task-row {
     min-height: 42px;
     padding: 8px 0 !important;
   }
-  .task-text { font-size: 13px !important; line-height: 1.45; }
+  .task-text { font-size: 13px !important; line-height: 1.4; }
   .week-bar {
     flex-direction: row;
     align-items: center !important;
@@ -3525,7 +3506,7 @@ const ICONS = {
    THEME SYSTEM
    ============================================================ */
 const THEMES = {
-  starfield: { name:'Starfield', accent:'#ff8a24', accentDim:'#b3530c', accent2:'#9ed2ec', danger:'#ff4d3d', tertiary:'#f2b84b', quaternary:'#8fd0a8', glow:'255,138,36', glow2:'158,210,236', glowDanger:'255,77,61', bg:'#040910', panel:'#07111c', panelHi:'#0a1724', line:'#1a3247', lineBright:'#2f5675', ink:'#e4f0fa', inkDim:'#8aa8c2', inkFaint:'#4d6f8a', gold:'#f2b84b', glowGold:'242,184,75' },
+  starfield: { name:'Nostromo', accent:'#5cff8a', accentDim:'#248c45', accent2:'#ffbe4f', danger:'#ff4b3a', tertiary:'#ffbe4f', quaternary:'#4fe8c8', glow:'92,255,138', glow2:'255,190,79', glowDanger:'255,75,58', bg:'#0a0c0b', panel:'#041208', panelHi:'#082211', line:'#164424', lineBright:'#2d8648', ink:'#7dff9e', inkDim:'#48b66a', inkFaint:'#2b6f40', gold:'#ffbe4f', glowGold:'255,190,79' },
   amber:   { name: 'Amber',   accent:'#ff9d1c', accentDim:'#b56c14', accent2:'#4fd8e8', danger:'#ff4d3d', tertiary:'#ff6fb3', quaternary:'#8fd83a', glow:'255,157,28',  glow2:'79,216,232',  glowDanger:'255,77,61',  bg:'#050403', panel:'#0c0a06', panelHi:'#14100a', line:'#3a2c14', lineBright:'#6b4f1e', ink:'#f2c879', inkDim:'#b8874a', inkFaint:'#6e5230', gold:'#c9a24b', glowGold:'201,162,75' },
   cyan:    { name: 'Cyan',    accent:'#4fd8e8', accentDim:'#2a8f9c', accent2:'#ff9d1c', danger:'#ff4d3d', tertiary:'#b76bff', quaternary:'#ff6b9d', glow:'79,216,232',  glow2:'255,157,28',  glowDanger:'255,77,61',  bg:'#020608', panel:'#06101a', panelHi:'#0a1826', line:'#14303a', lineBright:'#1e6b6f', ink:'#8fe2f0', inkDim:'#4a9aa6', inkFaint:'#306068', gold:'#9ad3b0', glowGold:'154,211,176' },
   verdant: { name: 'Verdant', accent:'#3dd97a', accentDim:'#1f8a4a', accent2:'#e8d44f', danger:'#ff4d3d', tertiary:'#4fd8e8', quaternary:'#b76bff', glow:'61,217,122',  glow2:'232,212,79',  glowDanger:'255,77,61',  bg:'#040703', panel:'#070d06', panelHi:'#0a1408', line:'#14301a', lineBright:'#1e6b2e', ink:'#9ff0b8', inkDim:'#4a9a6a', inkFaint:'#306048', gold:'#c9d24b', glowGold:'201,210,75' },
@@ -8637,6 +8618,7 @@ async function loadState() {
   }
   if (!state.unlockedThemes || typeof state.unlockedThemes !== 'object') state.unlockedThemes = {};
   if (!state.starfieldMigrated) { state.theme = 'starfield'; state.starfieldMigrated = true; }
+  if (!state.nostromoV2Migrated) { state.theme = 'starfield'; state.nostromoV2Migrated = true; }
   if (!state.theme || !THEMES[state.theme]) state.theme = 'starfield';
   delete state.nostromoOn; delete state.nasaOn;   // retired frame modes
   if (!state.ambientMix || typeof state.ambientMix !== 'object') state.ambientMix = defaultAmbientMix();
@@ -11510,65 +11492,49 @@ function render() {
   const levelCost = li.cost;
 
   let html = '';
-  html += '<div class="tablet-bezel-leds" aria-hidden="true"><i></i><i></i><i></i></div>';
-  const ucInsigniaSvg = '<svg class="uc-insignia" viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="19" stroke="currentColor" stroke-width="1.3" opacity="0.8"/><ellipse cx="24" cy="24" rx="22" ry="7.5" transform="rotate(-24 24 24)" stroke="var(--accent)" stroke-width="1.4"/><path d="M13 31 L24 12 L31 28 L24 23 Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" fill="rgba(158,210,236,0.12)"/><circle cx="35" cy="14" r="1.7" fill="var(--accent)"/></svg>';
-  html += '<div class="crt-tag"><span class="uc-brand">' + ucInsigniaSvg + '<span class="uc-brand-lines"><span class="uc-brand-top">' + escapeHtml(shipName().toUpperCase()) + '</span><span class="uc-brand-sub">COMMAND INTERFACE // VER 3.12</span></span></span><span class="tag-right">';
-  html += '<span class="uc-sys-block"><span class="uc-sys-row"><span>SYS</span><span class="uc-sys-meter"></span></span><span class="uc-sys-meta"><span>UC-' + (state.sector || 1) + '</span><span id="shipClockBoxValue">' + formatHeaderClock() + '</span></span></span>';
+  const hasAlert = !!(state.pirate.active || state.modsOffline || mineAttackedId());
+  html += '<div class="crt-tag"><span class="nost-tag-left"><span class="nost-led-cluster" aria-hidden="true"><i></i><i></i><i class="red"></i></span><span class="nost-tag-name">' + escapeHtml(shipName().toUpperCase()) + '</span><span class="nost-tag-ver"> // BRIDGE DECK</span></span><span class="tag-right">';
   html += '<span class="tag-dropdown"><button type="button" class="theme-btn" onclick="toggleThemePanel(event)">◐<span class="mob-hide-lbl"> Theme</span></button>';
-  html += '<div class="theme-panel' + (tagMenu === 'theme' ? ' open' : '') + '" id="themePanel"><div class="theme-panel-title">// Color scheme</div><div class="theme-swatches">' + themeSwatchesHtml() + '</div><div class="theme-hint" id="themeHint"></div></div></span>';
+  html += '<div class="theme-panel' + (tagMenu === 'theme' ? ' open' : '') + '" id="themePanel"><div class="theme-panel-title">// Phosphor scheme</div><div class="theme-swatches">' + themeSwatchesHtml() + '</div><div class="theme-hint" id="themeHint"></div></div></span>';
   html += '<span class="tag-dropdown"><button type="button" class="ambient-btn' + (ambientMode ? ' on' : '') + '" onclick="toggleMixPanel(event)">♪<span class="mob-hide-lbl"> Ambience' + (ambientMode ? ' · on' : ' · off') + '</span></button>';
   html += '<div class="mix-panel' + (mixPanelOpen || tagMenu === 'mix' ? ' open' : '') + '" id="mixPanel">' + mixPanelHtml() + '</div></span>';
   if (featureUnlocked('pirates') || state.calmMode) html += '<button class="ambient-btn calm-btn' + (state.calmMode ? ' on' : '') + '" onclick="toggleCalmMode()" title="Calm mode: no pirate attacks and no Raid losses">☾ Calm' + (state.calmMode ? ' · on' : ' · off') + '</button>';
-  html += '<span class="uc-edge-pips" aria-hidden="true"><i></i><i></i><i></i></span></span></div>';
-  // The ticker's own interval (startCommsTicker) handles the fade between
-  // lines directly via DOM updates so it doesn't need a full render() per
-  // line — but render() still has to reproduce whatever's currently
-  // showing, since app.innerHTML fully replaces this node on every call.
+  html += '</span></div>';
+
+  // Panoramic Nostromo Bridge Canopy Viewport (Mockup #2)
+  document.title = shipTitle();
+  const flagship = currentFlagship();
+  const crewCount = state.discoveries ? state.discoveries.filter(d => d.category === 'crew').length : 0;
+  const nostEmblem = '<svg class="nost-emblem" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M4 12 L12 28 L20 14 L28 28 L36 12" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M9 12 L16 24 L20 17 L24 24 L31 12" stroke="currentColor" stroke-width="1.2" opacity="0.6"/><rect x="2" y="6" width="36" height="28" rx="3" stroke="currentColor" stroke-width="1.2" opacity="0.5"/></svg>';
+  html += '<div class="header bridge-canopy">';
+  html += '<div class="canopy-hud-row">';
+  html += '<div class="canopy-hud-card canopy-hud-left">' + nostEmblem + '<div class="canopy-hud-meta">';
+  html += '<p class="title ship-name-click" onclick="openShipNamer()" title="Click to rename your ship">' + escapeHtml(shipTitle()) + '</p>';
+  html += '<div class="canopy-sys-line' + (hasAlert ? ' alert' : '') + '">SYS STATUS: <b>' + (hasAlert ? 'ALERT' : 'NOMINAL') + '</b> · ' + escapeHtml(rankTitle(level)) + '</div>';
+  html += '<div class="canopy-sys-line">CREW: <b>' + (crewCount + 1) + '</b> · STREAK: <b>' + state.streak + '</b> · SECTOR ' + (state.sector || 1) + '</div>';
+  html += '</div></div>';
+  html += '<div class="canopy-hud-card canopy-hud-right">';
+  html += '<div class="canopy-obj-label">CURRENT OBJECTIVE:</div>';
+  html += '<div class="canopy-obj-line">' + (done === total && total > 0 ? '☑ All weekly tasks complete' : '☐ Complete weekly tasks') + ' (' + done + '/' + total + ')</div>';
+  html += '<div class="canopy-obj-stats"><span>CREDITS <b data-roll="credits" data-fmt="credits" data-val="' + Math.round(state.credits) + '">' + fmtCredits(state.credits) + '</b></span><span>TIME <b id="shipClockBoxValue">' + formatHeaderClock() + '</b></span>';
+  const hasMines = Object.keys(state.mines || {}).length > 0, atk = mineAttackedId();
+  if (hasMines) html += '<span>MINE <b>+' + fmtRate(mineTotalPM()) + '/m</b></span>';
+  if (atk) html += '<button type="button" class="mine-defend" onclick="openDefense(mineAttackedId())">⚠ DEFEND</button>';
+  html += '</div></div>';
+  html += '</div>';
+  html += '<div class="canopy-bottom-bar">';
+  html += '<div class="canopy-chips"><div class="status-chip-row">';
+  html += '<div class="status-chip chip-clock chip-clock-narrow" id="headerClock"><span class="chip-label">Ship Time</span><span class="chip-value" id="headerClockValue">' + formatHeaderClock() + '</span></div>';
+  html += '<div class="status-chip clickable" onclick="toggleCaptainPanel()"><span class="chip-label">Captain ✎</span><span class="chip-value">' + escapeHtml(state.captainCallsign) + '</span>';
+  html += '<div class="mix-panel captain-line-panel' + (captainPanelOpen ? ' open' : '') + '" id="captainPanel" onclick="event.stopPropagation()">' + captainPanelHtml() + '</div></div>';
+  if (flagship) html += '<div class="status-chip"><span class="chip-label">Flagship</span><span class="chip-value">' + escapeHtml(flagship.name) + '</span></div>';
+  html += '<div class="status-chip"><span class="chip-label">Cycle</span><span class="chip-value">' + fmtWeekRange() + '</span></div>';
+  html += '</div></div>';
+  html += '<div class="canopy-xp-row"><span class="canopy-lv-pill">LV ' + level + '</span><div class="xp-bar-track"><div class="xp-bar-fill" style="width:' + Math.round((intoLevel/levelCost)*100) + '%"></div></div><span class="xp-meta-line"><span data-roll="xp" data-up="1" data-val="' + intoLevel + '">' + intoLevel + '</span>/' + levelCost + ' XP' + ((state.mods.length > 0 || utShipActive() || (state.undertow && state.undertow.hang > 0)) ? ' · ' + xpMultiplier().toFixed(1) + '×' : '') + '</span></div>';
+  html += '</div></div>';
+
   html += '<div class="comms-ticker' + (currentChatterLine ? ' visible' : '') + '" id="commsTicker">' +
     (currentChatterLine ? '<span class="comms-ticker-tag">// COMMS</span> ' + escapeHtml(currentChatterLine) : '') + '</div>';
-
-  html += '<div class="header">';
-  html += '<div class="ring-wrap"><div class="ring" style="--pct:' + pct + '"><div class="ring-inner">';
-  html += '<div class="ring-level">L' + level + '</div><div class="ring-label">' + pct + '% done</div>';
-  html += '</div></div></div>';
-  html += '<div class="header-mid">';
-  document.title = shipTitle();
-  html += '<div class="header-title-frame"><p class="title ship-name-click" onclick="openShipNamer()" title="Click to rename your ship">' + escapeHtml(shipTitle()) + '</p></div>';
-  html += '<div class="header-divider"></div>';
-  html += '<div class="rank-badge">' + escapeHtml(rankTitle(level)) + ' <span class="rank-badge-lv">· LV ' + level + '</span></div>';
-  const flagship = currentFlagship();
-  html += '<div class="status-chip-row">';
-  html += '<div class="status-chip chip-clock chip-clock-narrow" id="headerClock"><span class="chip-label">Ship Time</span><span class="chip-value" id="headerClockValue">' + formatHeaderClock() + '</span></div>';
-  html += '<div class="status-chip clickable" onclick="toggleCaptainPanel()"><span class="chip-label">Captain <span class="captain-line-edit">✎</span></span><span class="chip-value">' + escapeHtml(state.captainCallsign) + '</span>';
-  html += '<div class="mix-panel captain-line-panel' + (captainPanelOpen ? ' open' : '') + '" id="captainPanel" onclick="event.stopPropagation()">' + captainPanelHtml() + '</div>';
-  html += '</div>';
-  if (flagship) html += '<div class="status-chip"><span class="chip-label">Flagship</span><span class="chip-value"><span class="chip-ship" style="color:' + (flagship.color || 'var(--accent)') + '">' + shipIconHtml(flagship) + '</span>' + escapeHtml(flagship.name) + '</span></div>';
-  html += '<div class="status-chip"><span class="chip-label">Cycle</span><span class="chip-value">' + fmtWeekRange() + '</span></div>';
-  html += '<div class="status-chip chip-sector"><span class="chip-label">Sector ' + (state.sector || 1) + '</span><span class="chip-value">' + escapeHtml(state.sectorName || SECTOR_NAMES[0]) + '</span></div>';
-  html += '</div>';
-  html += '<div class="xp-bar-track"><div class="xp-bar-fill" style="width:' + Math.round((intoLevel/levelCost)*100) + '%"></div></div>';
-  html += '<div class="xp-meta-line"><span data-roll="xp" data-up="1" data-val="' + intoLevel + '">' + intoLevel + '</span> / ' + levelCost + ' XP to level ' + (level+1) + ((state.mods.length > 0 || utShipActive() || (state.undertow && state.undertow.hang > 0)) ? ' <span class="xp-mult">· ' + xpMultiplier().toFixed(1) + '× XP (mods active)</span>' : '') + '</div>';
-  html += '</div>';
-  html += '<div class="header-right">';
-  html += '<div class="header-stats">';
-  html += '<div class="stat"><div class="stat-num">' + state.streak + '</div><div class="stat-label">Streak cycles</div></div>';
-  html += '<div class="stat"><div class="stat-num">' + done + '/' + total + '</div><div class="stat-label">Tasks cleared</div></div>';
-  html += '<div class="stat"><div class="stat-num stat-credits" data-roll="credits" data-fmt="credits" data-val="' + Math.round(state.credits) + '">' + fmtCredits(state.credits) + '</div><div class="stat-label">Credits</div>';
-  html += '<div class="stat-credits-rate">◈ = 0.5 XP</div>';
-  const hasMines = Object.keys(state.mines || {}).length > 0, atk = mineAttackedId();
-  if (hasMines || atk) {
-    html += '<div class="stat-chip-row">';
-    if (hasMines) html += '<div class="status-chip chip-mining"><span class="chip-label">Mining</span><span class="chip-value" style="color:var(--gold)">+' + fmtRate(mineTotalPM()) + '/min</span></div>';
-    if (atk) html += '<div class="status-chip clickable alien-alert" onclick="openDefense(mineAttackedId())"><span class="chip-label">Colony</span><span class="chip-value">UNDER ATTACK — DEFEND</span></div>';
-    html += '</div>';
-  }
-  if (state.cycle && state.cycle.interestActiveMultiplier > 1) {
-    html += '<div class="stat-credits-interest">+5% interest active this cycle</div>';
-  }
-  html += '</div>';
-  html += '</div>';
-  html += '</div>';
-  html += '</div>';
 
   // Space pirate alert banner — shown while an attack is active
   if (state.pirate.active) {
@@ -11587,11 +11553,14 @@ function render() {
   html += mobDbShortcutsHtml();
   html += mobAlertStripHtml();
 
-  // Ship status panel — live readings for The Sanctuary
-  html += '<div class="panel ship-panel">';
-  html += '<div class="panel-head ship-head"><div class="panel-name">' + escapeHtml(shipName()) + ' · Ship Status <button class="task-edit-btn ship-name-btn" onclick="openShipNamer()" aria-label="Rename ship" title="Rename your ship">\u270E</button></div><div class="ship-head-right">' + repairBayHtml() + moraleMeterHtml() + '</div></div>';
+  // Ship Engineering CRT Monitor — live readings + green wireframe starship schematic
+  const shipWireSvg = '<svg class="ship-wireframe" viewBox="0 0 280 70" fill="none" aria-hidden="true"><path d="M18 39 L44 26 L94 22 L124 14 L188 18 L236 28 L262 35 L236 44 L184 52 L116 54 L66 48 Z" stroke="currentColor" stroke-width="1.3"/><path d="M44 26 L188 18 M66 48 L184 52 M94 22 L94 51 M148 16 L148 53 M196 20 L196 50 M38 37 L246 35" stroke="currentColor" stroke-width="0.9" opacity="0.65"/><rect x="114" y="26" width="34" height="16" stroke="currentColor" stroke-width="1" opacity="0.8"/><path d="M10 31 L22 31 L22 43 L10 43 Z M10 34 L4 34 M10 40 L4 40" stroke="currentColor" stroke-width="1.1"/><circle cx="218" cy="35" r="4" stroke="currentColor" stroke-width="1"/></svg>';
+  html += '<div class="panel ship-panel"><div class="crt-glass">';
+  html += '<div class="panel-head ship-head"><div class="panel-name">SHIP ENGINEERING · ' + escapeHtml(shipName()) + ' <button class="task-edit-btn ship-name-btn" onclick="openShipNamer()" aria-label="Rename ship" title="Rename your ship">\u270E</button></div><div class="ship-head-right">' + repairBayHtml() + moraleMeterHtml() + '</div></div>';
+  html += '<div class="ship-wireframe-wrap">' + shipWireSvg + '</div>';
   html += '<div class="ship-grid" id="shipGrid">' + shipReadingsHtml() + '</div>';
-  html += '</div>';
+  html += '<div class="crt-status-foot"><div class="crt-seg-track"><i class="crt-seg-fill" style="width:' + Math.round(state.hull || 100) + '%"></i></div><b>' + (hasAlert ? 'ALERT ACTIVE' : 'ALL SYSTEMS NOMINAL') + '</b></div>';
+  html += '</div></div>';
 
   // Cycle-complete rewards live in the week bar (just under Ship Status), pulsing, next to Force new cycle.
   const cycleReady = total > 0 && done === total && !state.cycle.resolved;
@@ -11615,7 +11584,9 @@ function render() {
   html += '<div class="grid">';
   state.categories.forEach(cat => {
     const catDone = cat.tasks.filter(t => t.done).length;
-    html += '<div class="panel" ondragover="handleCatDragOver(event,' + jsArg(cat.id) + ')" ondragleave="handleCatDragLeave(event)" ondrop="handleCatDrop(event,' + jsArg(cat.id) + ')" style="--accent: var(' + (cat.accentVar && cat.accentVar !== '--accent' ? cat.accentVar : '--accent-a') + ')">';
+    const catPct = cat.tasks.length ? Math.round((catDone / cat.tasks.length) * 100) : 0;
+    html += '<div class="panel" ondragover="handleCatDragOver(event,' + jsArg(cat.id) + ')" ondragleave="handleCatDragLeave(event)" ondrop="handleCatDrop(event,' + jsArg(cat.id) + ')">';
+    html += '<div class="crt-glass">';
     html += '<div class="panel-head"><div class="panel-name"><span class="panel-drag-handle" title="Drag to reorder this box" draggable="true" ondragstart="handleCatDragStart(event,' + jsArg(cat.id) + ')" ondragend="handleCatDragEnd(event)">⠿</span>';
     if (cat.id === editingCatId) {
       html += '<input type="text" class="task-edit-input cat-edit-input" id="cat-edit-' + cat.id + '" value="' + escapeAttr(cat.name) + '"';
@@ -11630,7 +11601,8 @@ function render() {
     cat.tasks.forEach(t => { html += renderTaskRow(cat.id, t); });
     html += '<div class="add-row"><input type="text" placeholder="add task…" id="add-' + cat.id + '" onkeydown="if(event.key===\'Enter\'){addTask(\'' + cat.id + '\', this.value); this.value=\'\';}">';
     html += '<button onclick="const i=document.getElementById(\'add-' + cat.id + '\'); addTask(\'' + cat.id + '\', i.value); i.value=\'\';">+</button></div>';
-    html += '</div>';
+    html += '<div class="crt-status-foot"><div class="crt-seg-track"><i class="crt-seg-fill" style="width:' + catPct + '%"></i></div><b>' + (cat.tasks.length && catDone === cat.tasks.length ? 'SYSTEM NOMINAL' : catPct + '% COMPLETE') + '</b></div>';
+    html += '</div></div>';
   });
   html += '</div>';
 
@@ -11638,11 +11610,11 @@ function render() {
   html += '<span class="bonus-title">⚡ Bonus ops</span>';
   html += '<span class="bonus-note">2× XP · does not affect streak</span>';
   html += '</div>';
-  html += '<div class="panel bonus-panel" style="--accent: var(--gold)">';
+  html += '<div class="panel bonus-panel"><div class="crt-glass">';
   state.bonusTasks.forEach(t => { html += renderTaskRow('bonus', t); });
   html += '<div class="add-row"><input type="text" placeholder="add bonus task…" id="add-bonus" onkeydown="if(event.key===\'Enter\'){addTask(\'bonus\', this.value); this.value=\'\';}">';
   html += '<button onclick="const i=document.getElementById(\'add-bonus\'); addTask(\'bonus\', i.value); i.value=\'\';">+</button></div>';
-  html += '</div>';
+  html += '</div></div>';
 
   // Footer — a single RULES button replaces all the old inline footer text
   html += '<div class="rules-footer"><button class="rules-btn" onclick="openRules()">☰ Rules</button> <button class="rules-btn" onclick="openDatabase(\'progress\')">▲ Progress</button></div>';
