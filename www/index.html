@@ -2001,6 +2001,7 @@ body .def-title,body .col-name,body .ut-cash,body .stat-num,body .ship-name,body
 
 /* ---------- Panoramic Nostromo Spaceship Bridge Viewport (Mockup #2 Top Hero!) ---------- */
 .header.bridge-canopy{
+  --canopy-pos:center 42%;
   position:relative;
   display:flex !important;
   flex-direction:column !important;
@@ -2013,15 +2014,81 @@ body .def-title,body .col-name,body .ut-cash,body .stat-num,body .ship-name,body
   border:3px solid #2b302c !important;
   border-radius:8px !important;
   clip-path:none !important;
-  background:
-    linear-gradient(180deg,rgba(5,7,6,.48) 0%,rgba(5,7,6,.08) 38%,rgba(6,8,7,.22) 66%,rgba(11,13,12,.95) 100%),
-    url('./assets/bridge-canopy.jpg') center 42% / cover no-repeat,
-    #080a09 !important;
+  background:#070908 !important;
   box-shadow:inset 0 0 32px rgba(0,0,0,.7), 0 8px 24px rgba(0,0,0,.75) !important;
   overflow:visible;
 }
 .header.bridge-canopy::before{display:none !important}
+.canopy-viewport{
+  position:absolute;
+  inset:0;
+  border-radius:5px;
+  overflow:hidden;
+  z-index:0;
+  pointer-events:none;
+  background:#050706;
+}
+.canopy-vista{
+  position:absolute;
+  inset:0;
+  background-position:var(--canopy-pos);
+  background-size:cover;
+  background-repeat:no-repeat;
+  transition:opacity .24s ease;
+}
+.canopy-fx-host{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+.canopy-fx-canvas{
+  width:100%;
+  height:100%;
+  display:block;
+}
+.canopy-frame{
+  position:absolute;
+  inset:0;
+  background-image:url('./assets/bridge-frame.webp');
+  background-position:var(--canopy-pos);
+  background-size:cover;
+  background-repeat:no-repeat;
+  pointer-events:none;
+}
+.canopy-grade{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,rgba(5,7,6,.5) 0%,rgba(5,7,6,.06) 36%,rgba(6,8,7,.18) 68%,rgba(11,13,12,.92) 100%);
+  pointer-events:none;
+}
+.header.bridge-canopy.alert-active .canopy-grade{
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(255,58,42,.26) 0%,transparent 62%),
+    linear-gradient(180deg,rgba(24,5,5,.56) 0%,rgba(12,5,5,.08) 38%,rgba(14,6,6,.22) 68%,rgba(11,13,12,.94) 100%);
+  animation:canopyAlertPulse 2.4s ease-in-out infinite;
+}
+@keyframes canopyAlertPulse{0%,100%{opacity:.82}50%{opacity:1}}
+.canopy-scan-flash{
+  position:absolute;
+  inset:0;
+  opacity:0;
+  pointer-events:none;
+  background:
+    repeating-linear-gradient(180deg,rgba(var(--glow),.18) 0 2px,transparent 2px 5px),
+    linear-gradient(180deg,transparent 0%,rgba(var(--glow),.34) 50%,transparent 100%);
+}
+.canopy-scan-flash.firing{animation:canopyCamWipe .28s ease-out}
+@keyframes canopyCamWipe{
+  0%{opacity:.88;transform:translateY(-22%)}
+  55%{opacity:.42;transform:translateY(12%)}
+  100%{opacity:0;transform:translateY(32%)}
+}
+@media (prefers-reduced-motion:reduce){
+  .header.bridge-canopy.alert-active .canopy-grade,.canopy-scan-flash.firing{animation:none !important}
+}
 .canopy-hud-row{
+  position:relative;
+  z-index:2;
   display:flex;
   justify-content:space-between;
   align-items:flex-start;
@@ -2074,6 +2141,8 @@ body .def-title,body .col-name,body .ut-cash,body .stat-num,body .ship-name,body
 }
 .canopy-obj-stats b{color:var(--accent2,var(--gold));font-weight:700}
 .canopy-bottom-bar{
+  position:relative;
+  z-index:2;
   display:flex;
   flex-direction:column;
   gap:6px;
@@ -2084,6 +2153,63 @@ body .def-title,body .col-name,body .ut-cash,body .stat-num,body .ship-name,body
   display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between;
 }
 .canopy-chips .status-chip-row{margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.canopy-cam-ctrl{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  margin-left:auto;
+  padding:2px 4px;
+  border-radius:4px;
+  background:rgba(3,16,8,.84);
+  border:1px solid rgba(var(--glow),.45);
+  box-shadow:0 2px 10px rgba(0,0,0,.55), inset 0 0 8px rgba(var(--glow),.12);
+  backdrop-filter:blur(4px);
+  -webkit-backdrop-filter:blur(4px);
+}
+.canopy-cam-btn{
+  width:24px;
+  height:24px;
+  padding:0;
+  border:1px solid rgba(var(--glow),.38);
+  border-radius:3px;
+  background:rgba(var(--glow),.1);
+  color:var(--accent);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  transition:background .15s, border-color .15s, transform .1s;
+  touch-action:manipulation;
+}
+.canopy-cam-btn:hover{background:rgba(var(--glow),.24);border-color:var(--accent)}
+.canopy-cam-btn:active{transform:scale(.92)}
+.canopy-cam-btn svg{width:11px;height:11px;display:block}
+.canopy-cam-readout{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:0 6px;
+  font-family:var(--sf-mono);
+  font-size:9.5px;
+  font-weight:700;
+  letter-spacing:.11em;
+  color:var(--ink);
+  text-transform:uppercase;
+  white-space:nowrap;
+  cursor:pointer;
+  user-select:none;
+  border:0;
+  background:transparent;
+}
+.canopy-cam-dot{
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--hw-amber);
+  box-shadow:0 0 6px rgba(255,176,55,.85);
+  flex-shrink:0;
+}
+.canopy-cam-idx{color:var(--accent);opacity:.92}
 .status-chip,.db-clock{
   border-radius:3px !important;
   background:rgba(3,16,8,.82) !important;
@@ -3252,11 +3378,11 @@ button:disabled,button:disabled *,[disabled],[disabled] *,.cond-tile.locked,.con
   .crt-tag { padding-bottom: 8px; margin-bottom: 10px; }
   .crt-tag .mob-hide-lbl, .nost-tag-ver { display: none; }
   .header.bridge-canopy {
-    min-height: 208px;
+    --canopy-pos: center 48%;
+    min-height: 214px;
     padding: 8px 9px 9px !important;
     gap: 10px !important;
     margin-bottom: 10px !important;
-    background-position: center 48% !important;
   }
   .canopy-hud-row {
     display: grid;
@@ -3276,8 +3402,12 @@ button:disabled,button:disabled *,[disabled],[disabled] *,.cond-tile.locked,.con
   .canopy-obj-label { font-size: 8px; letter-spacing: 0.1em; }
   .canopy-obj-line { font-size: 9.5px; margin-top: 2px; }
   .canopy-obj-stats { font-size: 8.5px; gap: 6px; margin-top: 4px; padding-top: 4px; }
+  .canopy-chips { justify-content: flex-end; }
   .canopy-chips .status-chip-row { display: none !important; }
-  .canopy-bottom-bar { padding-top: 56px; }
+  .canopy-cam-ctrl { padding: 2px 3px; }
+  .canopy-cam-btn { width: 28px; height: 28px; }
+  .canopy-cam-readout { font-size: 9px; padding: 0 5px; gap: 5px; }
+  .canopy-bottom-bar { padding-top: 36px; }
   .canopy-xp-row { gap: 7px; }
   .xp-meta-line { font-size: 9px; }
   .panel { padding: 18px 8px 16px !important; }
@@ -3398,12 +3528,8 @@ button:disabled,button:disabled *,[disabled],[disabled] *,.cond-tile.locked,.con
 <div class="tele-stack tele-right">
 <div class="side-panel" id="extCamPanel">
   <div class="pip-window">
-    <div class="pip-label" id="extCamLabel">EXT. CAM 04</div>
+    <div class="pip-label" id="extCamLabel">AFT · IDLE</div>
     <canvas id="starfieldCanvas" width="128" height="128"></canvas>
-    <div class="pip-cam-nav">
-      <button class="pip-nav-btn" onclick="extCamPrev()" aria-label="Previous camera"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15 4L7 12L15 20Z"/></svg></button>
-      <button class="pip-nav-btn" onclick="extCamNext()" aria-label="Next camera"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 4L17 12L9 20Z"/></svg></button>
-    </div>
   </div>
   <div class="side-readout" id="readoutRight">VEC —<br>DRIFT —</div>
 </div>
@@ -11501,12 +11627,20 @@ function render() {
   if (featureUnlocked('pirates') || state.calmMode) html += '<button class="ambient-btn calm-btn' + (state.calmMode ? ' on' : '') + '" onclick="toggleCalmMode()" title="Calm mode: no pirate attacks and no Raid losses">☾ Calm' + (state.calmMode ? ' · on' : ' · off') + '</button>';
   html += '</span></div>';
 
-  // Panoramic Nostromo Bridge Canopy Viewport (Mockup #2)
+  // Panoramic Nostromo Bridge Canopy Viewport (Mockup #2 + Switchable Space Views)
   document.title = shipTitle();
   const flagship = currentFlagship();
   const crewCount = state.discoveries ? state.discoveries.filter(d => d.category === 'crew').length : 0;
   const nostEmblem = '<svg class="nost-emblem" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M4 12 L12 28 L20 14 L28 28 L36 12" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M9 12 L16 24 L20 17 L24 24 L31 12" stroke="currentColor" stroke-width="1.2" opacity="0.6"/><rect x="2" y="6" width="36" height="28" rx="3" stroke="currentColor" stroke-width="1.2" opacity="0.5"/></svg>';
-  html += '<div class="header bridge-canopy">';
+  const curView = (typeof CANOPY_VIEWS !== 'undefined' && CANOPY_VIEWS[extCamIndex]) ? CANOPY_VIEWS[extCamIndex] : { num: '01/05', name: 'ORBITAL DOCK', img: './assets/bridge-canopy.jpg' };
+  html += '<div class="header bridge-canopy' + (hasAlert ? ' alert-active' : '') + '">';
+  html += '<div class="canopy-viewport" aria-hidden="true">';
+  html += '<div class="canopy-vista" id="canopyVista" style="background-image:url(\'' + curView.img + '\')"></div>';
+  html += '<div class="canopy-fx-host" id="canopyFxHost"></div>';
+  html += '<div class="canopy-frame"></div>';
+  html += '<div class="canopy-grade"></div>';
+  html += '<div class="canopy-scan-flash" id="canopyScanFlash"></div>';
+  html += '</div>';
   html += '<div class="canopy-hud-row">';
   html += '<div class="canopy-hud-card canopy-hud-left">' + nostEmblem + '<div class="canopy-hud-meta">';
   html += '<p class="title ship-name-click" onclick="openShipNamer()" title="Click to rename your ship">' + escapeHtml(shipTitle()) + '</p>';
@@ -11529,6 +11663,11 @@ function render() {
   html += '<div class="mix-panel captain-line-panel' + (captainPanelOpen ? ' open' : '') + '" id="captainPanel" onclick="event.stopPropagation()">' + captainPanelHtml() + '</div></div>';
   if (flagship) html += '<div class="status-chip"><span class="chip-label">Flagship</span><span class="chip-value">' + escapeHtml(flagship.name) + '</span></div>';
   html += '<div class="status-chip"><span class="chip-label">Cycle</span><span class="chip-value">' + fmtWeekRange() + '</span></div>';
+  html += '</div>';
+  html += '<div class="canopy-cam-ctrl" role="group" aria-label="Cockpit viewport camera">';
+  html += '<button type="button" class="canopy-cam-btn" onclick="extCamPrev()" aria-label="Previous viewport"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15 4L7 12L15 20Z"/></svg></button>';
+  html += '<button type="button" class="canopy-cam-readout" id="canopyCamLabel" onclick="extCamNext()" title="Cycle cockpit viewport"><span class="canopy-cam-dot" aria-hidden="true"></span><span class="canopy-cam-idx">' + curView.num + '</span><span>' + curView.name + '</span></button>';
+  html += '<button type="button" class="canopy-cam-btn" onclick="extCamNext()" aria-label="Next viewport"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 4L17 12L9 20Z"/></svg></button>';
   html += '</div></div>';
   html += '<div class="canopy-xp-row"><span class="canopy-lv-pill">LV ' + level + '</span><div class="xp-bar-track"><div class="xp-bar-fill" style="width:' + Math.round((intoLevel/levelCost)*100) + '%"></div></div><span class="xp-meta-line"><span data-roll="xp" data-up="1" data-val="' + intoLevel + '">' + intoLevel + '</span>/' + levelCost + ' XP' + ((state.mods.length > 0 || utShipActive() || (state.undertow && state.undertow.hang > 0)) ? ' · ' + xpMultiplier().toFixed(1) + '×' : '') + '</span></div>';
   html += '</div></div>';
@@ -12152,6 +12291,7 @@ function render() {
   }
 
   app.innerHTML = html;
+  if (typeof syncCanopyViewport === 'function') syncCanopyViewport(false);
   syncModalState();
   fxAfterRender();
   positionModalOverlays();
@@ -12269,19 +12409,70 @@ function jsArg(str) {
 }
 
 /* ============================================================
-   STARFIELD + SIDE TELEMETRY
+   COCKPIT VIEWPORT CAMERAS + LIVE SPACE FX + AFT THRUSTER
    ============================================================ */
-let extCamIndex = 0, extCamStepFn = null;
-const EXT_CAM_LABELS = ['EXT. CAM 04', 'EXT. CAM 11', 'EXT. CAM 17', 'EXT. CAM 22', 'EXT. CAM 29'];
-function extCamPrev() { extCamIndex = (extCamIndex - 1 + EXT_CAM_LABELS.length) % EXT_CAM_LABELS.length; updateExtCamLabel(); if (extCamStepFn) extCamStepFn(performance.now(), 0.016, true); playUIClick('open'); }
-function extCamNext() { extCamIndex = (extCamIndex + 1) % EXT_CAM_LABELS.length; updateExtCamLabel(); if (extCamStepFn) extCamStepFn(performance.now(), 0.016, true); playUIClick('open'); }
-function updateExtCamLabel() {
-  const el = document.getElementById('extCamLabel');
-  if (el) el.textContent = EXT_CAM_LABELS[extCamIndex];
+const CANOPY_VIEWS = [
+  { id: 'dock',      num: '01/05', name: 'ORBITAL DOCK',  aft: 'AFT · IDLE',      img: './assets/bridge-canopy.jpg',    burn: 0.48 },
+  { id: 'warp',      num: '02/05', name: 'WARP CORRIDOR', aft: 'AFT · OVERDRIVE', img: './assets/vista-warp.jpg',       burn: 1.00 },
+  { id: 'asteroids', num: '03/05', name: 'ASTEROID BELT', aft: 'AFT · MANEUVER',  img: './assets/vista-asteroids.jpg',  burn: 0.72 },
+  { id: 'nebula',    num: '04/05', name: 'NEBULA DRIFT',  aft: 'AFT · CRUISE',    img: './assets/vista-nebula.jpg',     burn: 0.64 },
+  { id: 'orbit',     num: '05/05', name: 'PLANET ORBIT',  aft: 'AFT · ORBITAL',   img: './assets/vista-orbit.jpg',      burn: 0.60 }
+];
+let extCamIndex = 0;
+try {
+  const savedCam = parseInt(localStorage.getItem('longHaulCanopyCam') || '0', 10);
+  if (Number.isFinite(savedCam) && savedCam >= 0 && savedCam < CANOPY_VIEWS.length) extCamIndex = savedCam;
+} catch (e) {}
+let extCamStepFn = null, canopyStepFn = null, canopyFxCanvasEl = null;
+
+function setCanopyCam(nextIdx, animate) {
+  extCamIndex = ((nextIdx % CANOPY_VIEWS.length) + CANOPY_VIEWS.length) % CANOPY_VIEWS.length;
+  try { localStorage.setItem('longHaulCanopyCam', String(extCamIndex)); } catch (e) {}
+  updateExtCamLabel();
+  syncCanopyViewport(!!animate);
+  const now = performance.now();
+  if (canopyStepFn) canopyStepFn(now, 0.016, true);
+  if (extCamStepFn) extCamStepFn(now, 0.016, true);
+  playUIClick('open');
 }
-/* Shared 20fps scheduler for the three decorative sidebar telemetry canvases.
+function extCamPrev() { setCanopyCam(extCamIndex - 1, true); }
+function extCamNext() { setCanopyCam(extCamIndex + 1, true); }
+function updateExtCamLabel() {
+  const v = CANOPY_VIEWS[extCamIndex] || CANOPY_VIEWS[0];
+  const aftEl = document.getElementById('extCamLabel');
+  if (aftEl) aftEl.textContent = v.aft;
+  const camEl = document.getElementById('canopyCamLabel');
+  if (camEl) {
+    camEl.innerHTML = '<span class="canopy-cam-dot" aria-hidden="true"></span><span class="canopy-cam-idx">' + v.num + '</span><span>' + v.name + '</span>';
+  }
+}
+function syncCanopyViewport(triggerFlash) {
+  const v = CANOPY_VIEWS[extCamIndex] || CANOPY_VIEWS[0];
+  const vista = document.getElementById('canopyVista');
+  if (vista) {
+    const targetBg = 'url("' + v.img + '")';
+    if (vista.dataset.camImg !== v.img) {
+      vista.style.backgroundImage = targetBg;
+      vista.dataset.camImg = v.img;
+    }
+  }
+  const host = document.getElementById('canopyFxHost');
+  if (host && canopyFxCanvasEl && canopyFxCanvasEl.parentNode !== host) {
+    host.appendChild(canopyFxCanvasEl);
+  }
+  if (triggerFlash) {
+    const flash = document.getElementById('canopyScanFlash');
+    if (flash) {
+      flash.classList.remove('firing');
+      void flash.offsetWidth;
+      flash.classList.add('firing');
+    }
+  }
+}
+
+/* Shared 20fps scheduler for the cockpit viewport FX and decorative sidebar telemetry canvases.
    Pauses automatically when the tab is hidden, when a modal or mini-game covers
-   the viewport, or on narrow screens where the sidebar is hidden (display:none). */
+   the viewport, or on narrow screens where the corresponding view is hidden. */
 const telemetryTasks = [];
 let telemetryRaf = 0, telemetryLast = 0;
 function hasBlockingOverlay() {
@@ -12293,12 +12484,18 @@ function hasBlockingOverlay() {
     document.getElementById('utOverlay') || document.getElementById('shipNameOverlay'));
 }
 let sidebarsVisible = (window.innerWidth || 0) >= 1360 || mobileTab === 'bridge';
+let canopyVisible = (window.innerWidth || 0) >= 1360 || mobileTab === 'board';
 function syncTelemetryVisibility(forceDraw) {
-  sidebarsVisible = (window.innerWidth || 0) >= 1360 || mobileTab === 'bridge';
-  if (sidebarsVisible) {
+  const wide = (window.innerWidth || 0) >= 1360;
+  sidebarsVisible = wide || mobileTab === 'bridge';
+  canopyVisible = wide || mobileTab === 'board';
+  if (sidebarsVisible || canopyVisible) {
     if (forceDraw) {
       const now = performance.now();
-      for (let i = 0; i < telemetryTasks.length; i++) telemetryTasks[i].step(now, 0.05, true);
+      if (sidebarsVisible) {
+        for (let i = 0; i < telemetryTasks.length; i++) telemetryTasks[i].step(now, 0.05, true);
+      }
+      if (canopyVisible && canopyStepFn) canopyStepFn(now, 0.05, true);
     }
     startTelemetryLoop();
   }
@@ -12316,8 +12513,11 @@ function telemetryTick(ts) {
   if (telemetryLast && (ts - telemetryLast) < 50) return;
   const dt = telemetryLast ? Math.min(0.1, (ts - telemetryLast) / 1000) : 0.05;
   telemetryLast = ts;
-  if (syncModalState() || !sidebarsVisible) return;
-  for (let i = 0; i < telemetryTasks.length; i++) telemetryTasks[i].step(ts, dt, false);
+  if (syncModalState() || (!sidebarsVisible && !canopyVisible)) return;
+  if (sidebarsVisible) {
+    for (let i = 0; i < telemetryTasks.length; i++) telemetryTasks[i].step(ts, dt, false);
+  }
+  if (canopyVisible && canopyStepFn) canopyStepFn(ts, dt, false);
 }
 function startTelemetryLoop() {
   if (FX.reduced && FX.reduced()) return;
@@ -12331,119 +12531,309 @@ document.addEventListener('visibilitychange', () => {
   else startTelemetryLoop();
 });
 
+function initCanopyFx() {
+  canopyFxCanvasEl = document.createElement('canvas');
+  canopyFxCanvasEl.className = 'canopy-fx-canvas';
+  canopyFxCanvasEl.width = 540;
+  canopyFxCanvasEl.height = 168;
+  const ctx = canopyFxCanvasEl.getContext('2d');
+  if (!ctx) return;
+  const W = canopyFxCanvasEl.width, H = canopyFxCanvasEl.height;
+
+  // 1. Orbital Dock: subtle twinkling stars + distant passing EVA/shuttle beacon specks
+  const dockStars = [];
+  for (let i = 0; i < 28; i++) {
+    dockStars.push({
+      x: Math.random() * W,
+      y: Math.random() * H * 0.72,
+      r: 0.55 + Math.random() * 1.0,
+      phase: Math.random() * Math.PI * 2,
+      spd: 0.0018 + Math.random() * 0.003
+    });
+  }
+  const dockBeacons = [
+    { x: W * 0.65, y: H * 0.34, col: '255,90,68',  spd: 0.0042, phase: 0.2 },
+    { x: W * 0.65, y: H * 0.58, col: '255,190,90', spd: 0.0032, phase: 1.9 },
+    { x: W * 0.78, y: H * 0.42, col: '255,110,75', spd: 0.0050, phase: 3.5 }
+  ];
+  let shuttleX = W * 0.42, shuttleY = H * 0.26;
+
+  // 2. Warp Corridor: 3D radial starlight streaks passing behind the steel struts
+  const warpStreaks = [];
+  for (let i = 0; i < 72; i++) {
+    const ang = Math.random() * Math.PI * 2;
+    const dist = 6 + Math.random() * 190;
+    warpStreaks.push({
+      x: Math.cos(ang) * dist,
+      y: Math.sin(ang) * dist * 0.52,
+      z: 30 + Math.random() * 240,
+      spd: 2.2 + Math.random() * 3.0,
+      hue: i % 5 === 0 ? '255,205,135' : (i % 2 === 0 ? '160,222,255' : '235,245,255')
+    });
+  }
+
+  // 3. Asteroid Belt: shaded drifting basalt shards + sunlit dust motes
+  const rockShards = [];
+  for (let i = 0; i < 9; i++) {
+    const verts = 6 + (i % 3);
+    const shape = [];
+    for (let k = 0; k < verts; k++) shape.push(0.68 + Math.random() * 0.42);
+    rockShards.push({
+      x: Math.random() * W,
+      y: H * (0.14 + Math.random() * 0.74),
+      r: 3.2 + Math.random() * 5.8,
+      vx: -(0.14 + Math.random() * 0.36),
+      vy: (Math.random() - 0.5) * 0.06,
+      rot: Math.random() * Math.PI * 2,
+      vrot: (Math.random() - 0.5) * 0.012,
+      shape
+    });
+  }
+  const beltDust = [];
+  for (let i = 0; i < 34; i++) {
+    beltDust.push({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: 0.5 + Math.random() * 1.1,
+      vx: -(0.22 + Math.random() * 0.55),
+      a: 0.16 + Math.random() * 0.34
+    });
+  }
+
+  // 4. Nebula Drift: parallax drifting stars + luminous cosmic dust motes
+  const nebStars = [];
+  for (let i = 0; i < 58; i++) {
+    nebStars.push({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: 0.5 + Math.random() * 1.15,
+      vx: -(0.06 + Math.random() * 0.24),
+      phase: Math.random() * Math.PI * 2,
+      col: i % 4 === 0 ? '255,200,130' : (i % 3 === 0 ? '130,235,210' : '220,242,245')
+    });
+  }
+
+  // 5. Planet Orbit: drifting upper stars + ring ice glints + tiny orbital survey satellite
+  const orbStars = [];
+  for (let i = 0; i < 40; i++) {
+    orbStars.push({
+      x: Math.random() * W,
+      y: Math.random() * H * 0.56,
+      r: 0.5 + Math.random() * 0.95,
+      vx: -(0.04 + Math.random() * 0.12),
+      phase: Math.random() * Math.PI * 2
+    });
+  }
+  const ringGlints = [];
+  for (let i = 0; i < 18; i++) {
+    const t0 = Math.random();
+    ringGlints.push({
+      x: W * (0.48 + t0 * 0.48),
+      y: H * (0.34 + t0 * 0.46 + (Math.random() - 0.5) * 0.12),
+      phase: Math.random() * Math.PI * 2,
+      spd: 0.002 + Math.random() * 0.0035
+    });
+  }
+  let satX = W * 0.15;
+
+  function stepCanopy(t, dt) {
+    const sf = dt * 60;
+    ctx.clearRect(0, 0, W, H);
+    const id = (CANOPY_VIEWS[extCamIndex] || CANOPY_VIEWS[0]).id;
+
+    if (id === 'dock') {
+      ctx.globalCompositeOperation = 'lighter';
+      for (let i = 0; i < dockStars.length; i++) {
+        const s = dockStars[i];
+        const a = 0.22 + 0.52 * (0.5 + 0.5 * Math.sin(t * s.spd + s.phase));
+        ctx.fillStyle = 'rgba(215,235,255,' + a.toFixed(2) + ')';
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+      }
+      for (let i = 0; i < dockBeacons.length; i++) {
+        const b = dockBeacons[i];
+        const pulse = Math.pow(0.5 + 0.5 * Math.sin(t * b.spd + b.phase), 3);
+        if (pulse < 0.08) continue;
+        const g = ctx.createRadialGradient(b.x, b.y, 0.5, b.x, b.y, 7 * pulse + 2);
+        g.addColorStop(0, 'rgba(' + b.col + ',' + (0.85 * pulse).toFixed(2) + ')');
+        g.addColorStop(1, 'rgba(' + b.col + ',0)');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(b.x, b.y, 7 * pulse + 2, 0, Math.PI * 2); ctx.fill();
+      }
+      shuttleX += 0.09 * sf;
+      if (shuttleX > W * 0.92) { shuttleX = W * 0.28; shuttleY = H * (0.2 + Math.random() * 0.25); }
+      const sb = 0.45 + 0.55 * Math.sin(t * 0.008);
+      ctx.fillStyle = 'rgba(255,215,140,' + (0.55 * sb).toFixed(2) + ')';
+      ctx.beginPath(); ctx.arc(shuttleX, shuttleY, 1.35, 0, Math.PI * 2); ctx.fill();
+      ctx.globalCompositeOperation = 'source-over';
+    } else if (id === 'warp') {
+      ctx.globalCompositeOperation = 'lighter';
+      const cx = W * 0.5, cy = H * 0.49;
+      for (let i = 0; i < warpStreaks.length; i++) {
+        const s = warpStreaks[i];
+        const prevZ = s.z;
+        s.z -= s.spd * sf;
+        if (s.z <= 8) {
+          const ang = Math.random() * Math.PI * 2;
+          const dist = 8 + Math.random() * 170;
+          s.x = Math.cos(ang) * dist;
+          s.y = Math.sin(ang) * dist * 0.52;
+          s.z = 240 + Math.random() * 40;
+          continue;
+        }
+        const k1 = 175 / prevZ, k2 = 175 / s.z;
+        const x1 = cx + s.x * k1, y1 = cy + s.y * k1;
+        const x2 = cx + s.x * k2, y2 = cy + s.y * k2;
+        if (x2 < -20 || x2 > W + 20 || y2 < -20 || y2 > H + 20) continue;
+        const depth = Math.max(0, Math.min(1, 1 - s.z / 270));
+        ctx.strokeStyle = 'rgba(' + s.hue + ',' + (0.18 + depth * 0.68).toFixed(2) + ')';
+        ctx.lineWidth = 0.6 + depth * 1.45;
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      }
+      ctx.globalCompositeOperation = 'source-over';
+    } else if (id === 'asteroids') {
+      ctx.globalCompositeOperation = 'lighter';
+      for (let i = 0; i < beltDust.length; i++) {
+        const d = beltDust[i];
+        d.x += d.vx * sf;
+        if (d.x < -4) { d.x = W + 4; d.y = Math.random() * H; }
+        ctx.fillStyle = 'rgba(235,205,155,' + d.a.toFixed(2) + ')';
+        ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalCompositeOperation = 'source-over';
+      for (let i = 0; i < rockShards.length; i++) {
+        const a = rockShards[i];
+        a.x += a.vx * sf; a.y += a.vy * sf; a.rot += a.vrot * sf;
+        if (a.x < -16) { a.x = W + 16; a.y = H * (0.14 + Math.random() * 0.74); }
+        ctx.save(); ctx.translate(a.x, a.y); ctx.rotate(a.rot);
+        ctx.beginPath();
+        const n = a.shape.length;
+        for (let k = 0; k < n; k++) {
+          const ang = (k / n) * Math.PI * 2;
+          const rad = a.r * a.shape[k];
+          const px = Math.cos(ang) * rad, py = Math.sin(ang) * rad;
+          if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        const g = ctx.createLinearGradient(a.r, -a.r, -a.r, a.r);
+        g.addColorStop(0, 'rgba(130,112,92,0.85)');
+        g.addColorStop(0.55, 'rgba(42,38,34,0.92)');
+        g.addColorStop(1, 'rgba(14,13,12,0.96)');
+        ctx.fillStyle = g;
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(235,195,135,0.28)';
+        ctx.lineWidth = 0.7;
+        ctx.stroke();
+        ctx.restore();
+      }
+    } else if (id === 'nebula') {
+      ctx.globalCompositeOperation = 'lighter';
+      for (let i = 0; i < nebStars.length; i++) {
+        const s = nebStars[i];
+        s.x += s.vx * sf;
+        if (s.x < -4) { s.x = W + 4; s.y = Math.random() * H; }
+        const tw = 0.35 + 0.55 * (0.5 + 0.5 * Math.sin(t * 0.0022 + s.phase));
+        ctx.fillStyle = 'rgba(' + s.col + ',' + tw.toFixed(2) + ')';
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalCompositeOperation = 'source-over';
+    } else {
+      ctx.globalCompositeOperation = 'lighter';
+      for (let i = 0; i < orbStars.length; i++) {
+        const s = orbStars[i];
+        s.x += s.vx * sf;
+        if (s.x < -2) { s.x = W + 2; s.y = Math.random() * H * 0.56; }
+        const tw = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(t * 0.002 + s.phase));
+        ctx.fillStyle = 'rgba(220,235,255,' + tw.toFixed(2) + ')';
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+      }
+      for (let i = 0; i < ringGlints.length; i++) {
+        const g0 = ringGlints[i];
+        const gl = Math.pow(0.5 + 0.5 * Math.sin(t * g0.spd + g0.phase), 4);
+        if (gl < 0.12) continue;
+        ctx.fillStyle = 'rgba(255,235,195,' + (gl * 0.55).toFixed(2) + ')';
+        ctx.beginPath(); ctx.arc(g0.x, g0.y, 1.15, 0, Math.PI * 2); ctx.fill();
+      }
+      satX += 0.11 * sf;
+      if (satX > W + 10) satX = -10;
+      const blink = 0.35 + 0.65 * Math.sin(t * 0.009);
+      ctx.fillStyle = 'rgba(255,205,130,' + (0.65 * blink).toFixed(2) + ')';
+      ctx.beginPath(); ctx.arc(satX, H * 0.18 + Math.sin(satX * 0.008) * 6, 1.25, 0, Math.PI * 2); ctx.fill();
+      ctx.globalCompositeOperation = 'source-over';
+    }
+  }
+
+  canopyStepFn = stepCanopy;
+  stepCanopy(performance.now(), 0.016);
+  // Gently preload all 5 vista backdrops + armored window frame in background so view swaps are instant
+  setTimeout(() => {
+    const urls = CANOPY_VIEWS.map(v => v.img).concat(['./assets/bridge-frame.webp']);
+    urls.forEach(u => { const im = new Image(); im.src = u; });
+  }, 900);
+}
+
 function initStarfield() {
+  initCanopyFx();
+  updateExtCamLabel();
+
   const canvas = document.getElementById('starfieldCanvas');
   if (!canvas || !canvas.getContext) return;
   const ctx = canvas.getContext('2d');
   const W = canvas.width, H = canvas.height;
 
-  const warpStars = [];
-  for (let i = 0; i < 60; i++) warpStars.push({ x: Math.random() * W - W / 2, y: Math.random() * H - H / 2, z: Math.random() * W });
-
-  const driftStars = [];
-  for (let i = 0; i < 50; i++) driftStars.push({ x: Math.random() * W, y: Math.random() * H, speed: 0.15 + Math.random() * 0.3, size: 0.6 + Math.random() * 1.4 });
-
-  const engineCx = W / 2, engineCy = H * 0.58;
+  const engineCx = W / 2, engineCy = H * 0.56;
   const engineSparks = [];
-  for (let i = 0; i < 22; i++) engineSparks.push({ a: Math.random() * Math.PI * 2, r: 8 + Math.random() * 48, speed: 0.25 + Math.random() * 0.55, size: 0.6 + Math.random() * 1.3 });
-
-  const asteroids = [];
-  for (let i = 0; i < 8; i++) asteroids.push({ x: Math.random() * W, y: Math.random() * H, r: 3 + Math.random() * 6, speed: 0.3 + Math.random() * 0.6, rot: Math.random() * Math.PI * 2, rotSpeed: (Math.random() - 0.5) * 0.02, verts: 5 + Math.floor(Math.random() * 3) });
-
-  let horizonScroll = 0;
-  const horizonCurveY = H * 0.62;
-  const horizonGrad = ctx.createLinearGradient(0, horizonCurveY - 30, 0, horizonCurveY + 10);
-  horizonGrad.addColorStop(0, 'rgba(120,180,255,0)');
-  horizonGrad.addColorStop(1, 'rgba(120,180,255,0.35)');
-
-  function drawWarp(sf) {
-    ctx.fillStyle = 'rgba(5,4,3,0.45)'; ctx.fillRect(0, 0, W, H);
-    ctx.save(); ctx.translate(W / 2, H / 2);
-    warpStars.forEach(s => {
-      s.z -= 1.3 * sf;
-      if (s.z <= 1) { s.x = Math.random() * W - W / 2; s.y = Math.random() * H - H / 2; s.z = W; }
-      const k = 120 / s.z; const px = s.x * k, py = s.y * k;
-      if (Math.abs(px) > W / 2 || Math.abs(py) > H / 2) return;
-      const size = Math.max(0.4, (1 - s.z / W) * 2.1);
-      const alpha = Math.min(1, (1 - s.z / W) * 1.3);
-      ctx.fillStyle = 'rgba(242,200,121,' + alpha + ')';
-      ctx.beginPath(); ctx.arc(px, py, size, 0, Math.PI * 2); ctx.fill();
-    });
-    ctx.restore();
-  }
-  function drawDrift(sf) {
-    ctx.fillStyle = 'rgba(4,6,10,0.5)'; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = 'rgba(180,210,255,0.75)';
-    driftStars.forEach(s => {
-      s.x -= s.speed * sf;
-      if (s.x < 0) s.x = W;
-      ctx.beginPath(); ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2); ctx.fill();
+  for (let i = 0; i < 28; i++) {
+    engineSparks.push({
+      a: Math.random() * Math.PI * 2,
+      r: 8 + Math.random() * 52,
+      speed: 0.3 + Math.random() * 0.65,
+      size: 0.6 + Math.random() * 1.35
     });
   }
+
   function drawEngineFire(t, sf) {
-    ctx.fillStyle = 'rgba(7,3,2,1)'; ctx.fillRect(0, 0, W, H);
-    ctx.strokeStyle = 'rgba(100,80,68,0.55)'; ctx.lineWidth = 3;
+    const view = CANOPY_VIEWS[extCamIndex] || CANOPY_VIEWS[0];
+    const burn = view.burn || 0.6;
+    const isWarp = view.id === 'warp';
+    ctx.fillStyle = isWarp ? 'rgba(3,7,14,1)' : 'rgba(7,3,2,1)';
+    ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = isWarp ? 'rgba(95,140,185,0.5)' : 'rgba(100,80,68,0.55)';
+    ctx.lineWidth = 3;
     ctx.beginPath(); ctx.arc(engineCx, engineCy, 46, 0, Math.PI * 2); ctx.stroke();
-    ctx.strokeStyle = 'rgba(70,55,48,0.4)'; ctx.lineWidth = 1.5;
+    ctx.strokeStyle = isWarp ? 'rgba(65,105,145,0.4)' : 'rgba(70,55,48,0.4)';
+    ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.arc(engineCx, engineCy, 54, 0, Math.PI * 2); ctx.stroke();
-    const pulse = 0.62 + Math.sin(t / 220) * 0.14 + Math.random() * 0.05;
-    const grad = ctx.createRadialGradient(engineCx, engineCy, 2, engineCx, engineCy, 42 * pulse);
-    grad.addColorStop(0, 'rgba(255,242,205,0.95)');
-    grad.addColorStop(0.35, 'rgba(255,150,60,0.85)');
-    grad.addColorStop(0.7, 'rgba(255,60,30,0.4)');
-    grad.addColorStop(1, 'rgba(255,60,30,0)');
+
+    const pulse = (0.44 + burn * 0.44) + Math.sin(t / (isWarp ? 120 : 220)) * (0.08 + burn * 0.08) + Math.random() * 0.04;
+    const rad = 45 * pulse;
+    const grad = ctx.createRadialGradient(engineCx, engineCy, 2, engineCx, engineCy, rad);
+    if (isWarp) {
+      grad.addColorStop(0, 'rgba(235,250,255,0.98)');
+      grad.addColorStop(0.32, 'rgba(110,205,255,0.88)');
+      grad.addColorStop(0.68, 'rgba(45,115,240,0.45)');
+      grad.addColorStop(1, 'rgba(30,70,210,0)');
+    } else {
+      grad.addColorStop(0, 'rgba(255,242,205,0.95)');
+      grad.addColorStop(0.35, 'rgba(255,150,60,0.85)');
+      grad.addColorStop(0.7, 'rgba(255,60,30,0.42)');
+      grad.addColorStop(1, 'rgba(255,60,30,0)');
+    }
     ctx.fillStyle = grad;
-    ctx.beginPath(); ctx.arc(engineCx, engineCy, 42 * pulse, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(engineCx, engineCy, rad, 0, Math.PI * 2); ctx.fill();
+
+    const sparkMult = 0.55 + burn * 1.15;
     engineSparks.forEach(s => {
-      s.r += s.speed * sf;
+      s.r += s.speed * sparkMult * sf;
       if (s.r > 60) { s.r = 6; s.a = Math.random() * Math.PI * 2; }
-      const px = engineCx + Math.cos(s.a) * s.r, py = engineCy + Math.sin(s.a) * s.r * 0.62;
-      const alpha = Math.max(0, 1 - s.r / 60);
-      ctx.fillStyle = 'rgba(255,190,110,' + alpha + ')';
+      const px = engineCx + Math.cos(s.a) * s.r, py = engineCy + Math.sin(s.a) * s.r * 0.64;
+      const alpha = Math.max(0, 1 - s.r / 60) * (0.55 + burn * 0.45);
+      ctx.fillStyle = isWarp ? ('rgba(170,228,255,' + alpha.toFixed(2) + ')') : ('rgba(255,190,110,' + alpha.toFixed(2) + ')');
       ctx.beginPath(); ctx.arc(px, py, s.size, 0, Math.PI * 2); ctx.fill();
     });
   }
-  function drawAsteroids(sf) {
-    ctx.fillStyle = 'rgba(3,3,4,0.35)'; ctx.fillRect(0, 0, W, H);
-    asteroids.forEach(a => {
-      a.x -= a.speed * sf; a.rot += a.rotSpeed * sf;
-      if (a.x < -10) { a.x = W + 10; a.y = Math.random() * H; }
-      ctx.save(); ctx.translate(a.x, a.y); ctx.rotate(a.rot);
-      ctx.beginPath();
-      for (let i = 0; i < a.verts; i++) {
-        const ang = (i / a.verts) * Math.PI * 2;
-        const rad = a.r * (0.75 + Math.sin(i * 2.1) * 0.25);
-        const px = Math.cos(ang) * rad, py = Math.sin(ang) * rad;
-        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-      }
-      ctx.closePath();
-      ctx.fillStyle = 'rgba(120,110,100,0.8)'; ctx.fill();
-      ctx.strokeStyle = 'rgba(200,190,180,0.4)'; ctx.lineWidth = 0.6; ctx.stroke();
-      ctx.restore();
-    });
-  }
-  function drawHorizon(sf) {
-    horizonScroll -= 0.15 * sf;
-    ctx.fillStyle = '#020104'; ctx.fillRect(0, 0, W, H);
-    for (let i = 0; i < 22; i++) {
-      const sx = (i * 37 + horizonScroll * 0.4 + W * 100) % W;
-      const sy = (i * 53) % (H * 0.55);
-      ctx.fillStyle = 'rgba(230,230,255,' + (0.3 + ((i % 5) / 10)) + ')';
-      ctx.fillRect(sx, sy, 1, 1);
-    }
-    ctx.fillStyle = horizonGrad;
-    ctx.beginPath(); ctx.ellipse(W / 2, horizonCurveY + 220, 260, 220, 0, Math.PI, 0); ctx.fill();
-    ctx.fillStyle = '#0c1a12';
-    ctx.beginPath(); ctx.ellipse(W / 2, horizonCurveY + 240, 260, 220, 0, Math.PI, 0); ctx.fill();
-  }
 
   function step(t, dt) {
-    const sf = dt * 60;
-    if (extCamIndex === 0) drawWarp(sf);
-    else if (extCamIndex === 1) drawDrift(sf);
-    else if (extCamIndex === 2) drawEngineFire(t, sf);
-    else if (extCamIndex === 3) drawAsteroids(sf);
-    else drawHorizon(sf);
+    drawEngineFire(t, dt * 60);
   }
   extCamStepFn = step;
   step(performance.now(), 0.016);
